@@ -1,9 +1,9 @@
 name: Docs upstream check
 
-# The tutorial examples call PDOK and CBS. Regular builds replay recorded fixtures so
-# an upstream hiccup can never fail an unrelated pull request. This job is the other
-# half of that deal: once a week it re-records against the live services, so a renamed
-# column or a retired dataset surfaces here instead of silently rotting in the docs.
+# The tutorial examples call PDOK and CBS. The test suite runs them against recorded
+# fixtures so an upstream hiccup can never fail an unrelated pull request. This job is
+# the other half of that deal: once a week it re-records against the live services, so a
+# renamed column or a retired dataset surfaces here instead of silently rotting in the docs.
 
 on:
   schedule:
@@ -23,13 +23,13 @@ jobs:
         with:
           python-version: "3.13"
 
-      - name: Install docs dependencies
-        run: uv sync --group docs
+      - name: Install test dependencies
+        run: uv sync --group test
 
-      - name: Rebuild docs against live upstream services
+      - name: Run the docs examples against live upstream services
         env:
           MAPYTA_DOCS_REFRESH: "1"
-        run: uv run properdocs build --clean --strict
+        run: uv run pytest tests/test_docs_examples.py --no-cov
 
       - name: Report fixture drift
         run: |
@@ -41,5 +41,5 @@ jobs:
           git diff --stat -- docs/_fixtures
           echo
           echo "Refresh them locally with:"
-          echo "  MAPYTA_DOCS_REFRESH=1 uv run --group docs properdocs build --clean --strict"
+          echo "  MAPYTA_DOCS_REFRESH=1 uv run pytest tests/test_docs_examples.py --no-cov"
           exit 1
