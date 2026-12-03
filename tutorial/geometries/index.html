@@ -1,10 +1,16 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
     
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://egarciamendez.github.io/mapyta/tutorial/geometries/">
       
       
       
@@ -19,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.ico">
-      <meta name="generator" content="mkdocs-ProperDocs 1.6.7, mkdocs-material-9.7.6">
+      <meta name="generator" content="zensical-0.1.5">
     
     
       
@@ -27,10 +33,16 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
       
       
 
@@ -44,18 +56,16 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=DM+Sans:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"DM Sans";--md-code-font:"Roboto Mono"}</style>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=DM+Sans:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"DM Sans";--md-code-font:"JetBrains Mono"}</style>
       
     
-    
-      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
     
       <link rel="stylesheet" href="../../assets/stylesheets/extra.css">
     
       <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -76,14 +86,11 @@
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#lines-polygons" class="md-skip">
-          Skip to content
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
     </div>
     <div data-md-component="announce">
       
@@ -98,12 +105,13 @@
   <nav class="md-header__inner md-grid" aria-label="Header">
     <a href="../.." title="Mapyta" class="md-header__button md-logo" aria-label="Mapyta" data-md-component="logo">
       
-  <img src="../../assets/images/logo-dark-mode.svg" alt="logo">
+  <img src="../../assets/images/logo-dark-mode.svg" alt="Mapyta">
 
     </a>
     <label class="md-header__button md-icon" for="__drawer">
       
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -167,62 +175,29 @@
       
         <label class="md-header__button md-icon" for="__search">
           
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
         </label>
-        <div class="md-search" data-md-component="search" role="dialog">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <label class="md-search__icon md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-      </label>
-      <nav class="md-search__options" aria-label="Search">
-        
-          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
-            
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
-          </a>
-        
-        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-        </button>
-      </nav>
-      
-        <div class="md-search__suggest" data-md-component="search-suggest"></div>
-      
-    </form>
-    <div class="md-search__output">
-      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
-        <div class="md-search-result" data-md-component="search-result">
-          <div class="md-search-result__meta">
-            Initializing search
-          </div>
-          <ol class="md-search-result__list" role="presentation"></ol>
-        </div>
-      </div>
-    </div>
-  </div>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
 </div>
       
     
-    
-      <div class="md-header__source">
+    <div class="md-header__source">
+      
         <a href="https://github.com/egarciamendez/mapyta" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
     GitHub
   </div>
 </a>
-      </div>
-    
+      
+    </div>
   </nav>
   
     
@@ -240,9 +215,6 @@
       <a href="../.." class="md-tabs__link">
         
   
-  
-    
-  
   Mapyta
 
       </a>
@@ -259,9 +231,6 @@
       <a href="../../showcase/" class="md-tabs__link">
         
   
-  
-    
-  
   Showcase
 
       </a>
@@ -277,13 +246,61 @@
   
   
     
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item md-tabs__item--active">
         <a href="../" class="md-tabs__link">
           
-  
-  
-    
   
   Tutorial
 
@@ -299,13 +316,21 @@
   
   
     
+      
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../API%20reference/" class="md-tabs__link">
           
-  
-  
-    
   
   API reference
 
@@ -345,7 +370,7 @@
   <label class="md-nav__title" for="__drawer">
     <a href="../.." title="Mapyta" class="md-nav__button md-logo" aria-label="Mapyta" data-md-component="logo">
       
-  <img src="../../assets/images/logo-dark-mode.svg" alt="logo">
+  <img src="../../assets/images/logo-dark-mode.svg" alt="Mapyta">
 
     </a>
     Mapyta
@@ -355,7 +380,7 @@
       <a href="https://github.com/egarciamendez/mapyta" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
     GitHub
@@ -379,8 +404,7 @@
   <span class="md-ellipsis">
     
   
-    Mapyta
-  
+  Mapyta
 
     
   </span>
@@ -406,8 +430,7 @@
   <span class="md-ellipsis">
     
   
-    Showcase
-  
+  Showcase
 
     
   </span>
@@ -503,8 +526,7 @@
   <span class="md-ellipsis">
     
   
-    Tutorial
-  
+  Tutorial
 
     
   </span>
@@ -520,21 +542,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Tutorial
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  Tutorial
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -547,8 +569,7 @@
   <span class="md-ellipsis">
     
   
-    Your First Map
-  
+  Your First Map
 
     
   </span>
@@ -559,10 +580,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
     
@@ -571,7 +592,7 @@
   
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
       
       
         
@@ -584,8 +605,7 @@
   <span class="md-ellipsis">
     
   
-    Lines & Polygons
-  
+  Lines & Polygons
 
     
   </span>
@@ -595,15 +615,14 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
+      <a href="././" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    Lines & Polygons
-  
+  Lines & Polygons
 
     
   </span>
@@ -614,7 +633,8 @@
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -623,16 +643,16 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#how-it-works" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         How it works
-      
+      </span>
     </span>
   </a>
   
@@ -645,10 +665,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -661,8 +681,7 @@
   <span class="md-ellipsis">
     
   
-    Markers
-  
+  Markers
 
     
   </span>
@@ -673,10 +692,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -689,8 +708,7 @@
   <span class="md-ellipsis">
     
   
-    Tooltips & Popups
-  
+  Tooltips & Popups
 
     
   </span>
@@ -701,10 +719,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -717,8 +735,7 @@
   <span class="md-ellipsis">
     
   
-    Feature Groups
-  
+  Feature Groups
 
     
   </span>
@@ -729,10 +746,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -745,8 +762,7 @@
   <span class="md-ellipsis">
     
   
-    Search Control
-  
+  Search Control
 
     
   </span>
@@ -757,10 +773,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -773,8 +789,7 @@
   <span class="md-ellipsis">
     
   
-    Choropleth Maps
-  
+  Choropleth Maps
 
     
   </span>
@@ -785,10 +800,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -801,8 +816,7 @@
   <span class="md-ellipsis">
     
   
-    Heatmaps
-  
+  Heatmaps
 
     
   </span>
@@ -813,10 +827,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -829,8 +843,7 @@
   <span class="md-ellipsis">
     
   
-    Marker Clusters
-  
+  Marker Clusters
 
     
   </span>
@@ -841,10 +854,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -857,8 +870,7 @@
   <span class="md-ellipsis">
     
   
-    Dataframes
-  
+  Dataframes
 
     
   </span>
@@ -869,10 +881,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -885,8 +897,7 @@
   <span class="md-ellipsis">
     
   
-    GeoPandas Integration
-  
+  GeoPandas Integration
 
     
   </span>
@@ -897,10 +908,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -913,8 +924,7 @@
   <span class="md-ellipsis">
     
   
-    Open data (CBS & PDOK)
-  
+  Open data (CBS & PDOK)
 
     
   </span>
@@ -925,10 +935,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -941,8 +951,7 @@
   <span class="md-ellipsis">
     
   
-    Coordinate Detection
-  
+  Coordinate Detection
 
     
   </span>
@@ -953,10 +962,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -969,8 +978,7 @@
   <span class="md-ellipsis">
     
   
-    Map Configuration
-  
+  Map Configuration
 
     
   </span>
@@ -981,10 +989,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -997,8 +1005,7 @@
   <span class="md-ellipsis">
     
   
-    Text Annotations
-  
+  Text Annotations
 
     
   </span>
@@ -1009,10 +1016,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1025,8 +1032,7 @@
   <span class="md-ellipsis">
     
   
-    Export
-  
+  Export
 
     
   </span>
@@ -1037,10 +1043,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1053,8 +1059,7 @@
   <span class="md-ellipsis">
     
   
-    Drawing
-  
+  Drawing
 
     
   </span>
@@ -1065,10 +1070,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1081,8 +1086,7 @@
   <span class="md-ellipsis">
     
   
-    Animated Layers
-  
+  Animated Layers
 
     
   </span>
@@ -1093,10 +1097,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1109,8 +1113,7 @@
   <span class="md-ellipsis">
     
   
-    Advanced
-  
+  Advanced
 
     
   </span>
@@ -1121,10 +1124,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1137,8 +1140,7 @@
   <span class="md-ellipsis">
     
   
-    Zoom-dependent Visibility
-  
+  Zoom-dependent Visibility
 
     
   </span>
@@ -1149,10 +1151,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1165,8 +1167,7 @@
   <span class="md-ellipsis">
     
   
-    FAQ
-  
+  FAQ
 
     
   </span>
@@ -1177,10 +1178,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1188,6 +1190,74 @@
     
       
       
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../API%20reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API reference
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  API reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
   
   
   
@@ -1234,19 +1304,18 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../../API%20reference/" class="md-nav__link ">
+            <a href="../../API%20reference/mapyta/" class="md-nav__link ">
               
   
   
   <span class="md-ellipsis">
     
   
-    API reference
-  
+  <code class="doc-symbol doc-symbol-nav doc-symbol-module"></code>mapyta
 
     
   </span>
@@ -1256,41 +1325,40 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    API reference
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_2">
+              <span class="md-nav__icon md-icon"></span>
               
-            
+  
+  <code class="doc-symbol doc-symbol-nav doc-symbol-module"></code>mapyta
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../API%20reference/config/" class="md-nav__link">
+      <a href="../../API%20reference/mapyta/config/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    config
-  
+  <code class="doc-symbol doc-symbol-nav doc-symbol-module"></code>config
 
     
   </span>
@@ -1301,24 +1369,23 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../API%20reference/coordinates/" class="md-nav__link">
+      <a href="../../API%20reference/mapyta/coordinates/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    coordinates
-  
+  <code class="doc-symbol doc-symbol-nav doc-symbol-module"></code>coordinates
 
     
   </span>
@@ -1329,24 +1396,23 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../API%20reference/dataframe/" class="md-nav__link">
+      <a href="../../API%20reference/mapyta/dataframe/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    dataframe
-  
+  <code class="doc-symbol doc-symbol-nav doc-symbol-module"></code>dataframe
 
     
   </span>
@@ -1357,24 +1423,23 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../API%20reference/export/" class="md-nav__link">
+      <a href="../../API%20reference/mapyta/export/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    export
-  
+  <code class="doc-symbol doc-symbol-nav doc-symbol-module"></code>export
 
     
   </span>
@@ -1385,24 +1450,23 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../API%20reference/geojson/" class="md-nav__link">
+      <a href="../../API%20reference/mapyta/geojson/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    geojson
-  
+  <code class="doc-symbol doc-symbol-nav doc-symbol-module"></code>geojson
 
     
   </span>
@@ -1413,24 +1477,23 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../API%20reference/map/" class="md-nav__link">
+      <a href="../../API%20reference/mapyta/map/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    map
-  
+  <code class="doc-symbol doc-symbol-nav doc-symbol-module"></code>map
 
     
   </span>
@@ -1441,24 +1504,23 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../API%20reference/markdown/" class="md-nav__link">
+      <a href="../../API%20reference/mapyta/markdown/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    markdown
-  
+  <code class="doc-symbol doc-symbol-nav doc-symbol-module"></code>markdown
 
     
   </span>
@@ -1469,24 +1531,23 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../API%20reference/markers/" class="md-nav__link">
+      <a href="../../API%20reference/mapyta/markers/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    markers
-  
+  <code class="doc-symbol doc-symbol-nav doc-symbol-module"></code>markers
 
     
   </span>
@@ -1497,24 +1558,23 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../API%20reference/mouse_position/" class="md-nav__link">
+      <a href="../../API%20reference/mapyta/mouse_position/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    mouse_position
-  
+  <code class="doc-symbol doc-symbol-nav doc-symbol-module"></code>mouse_position
 
     
   </span>
@@ -1525,24 +1585,23 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../API%20reference/style/" class="md-nav__link">
+      <a href="../../API%20reference/mapyta/style/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    style
-  
+  <code class="doc-symbol doc-symbol-nav doc-symbol-module"></code>style
 
     
   </span>
@@ -1553,24 +1612,23 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
   
     <li class="md-nav__item">
-      <a href="../../API%20reference/tiles/" class="md-nav__link">
+      <a href="../../API%20reference/mapyta/tiles/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    tiles
-  
+  <code class="doc-symbol doc-symbol-nav doc-symbol-module"></code>tiles
 
     
   </span>
@@ -1581,10 +1639,20 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1600,10 +1668,24 @@
               
               <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
                 <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -1612,16 +1694,16 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#how-it-works" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         How it works
-      
+      </span>
     </span>
   </a>
   
@@ -1654,6 +1736,7 @@
     <li class="md-path__item">
       <a href="../.." class="md-path__link">
         
+  
   <span class="md-ellipsis">
     Mapyta
   </span>
@@ -1669,9 +1752,61 @@
   
     
     
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
       <li class="md-path__item">
         <a href="../" class="md-path__link">
           
+  
   <span class="md-ellipsis">
     Tutorial
   </span>
@@ -1687,9 +1822,9 @@
 
               
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
                   
-
 
   
   
@@ -1721,7 +1856,7 @@
             &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot; /&gt;
             &lt;style&gt;
-                #map_2bd8423b438a601e6cd547064aae0efd {
+                #map_1cd41b8443e80bc9cb3576434e15f904 {
                     position: relative;
                     width: 100.0%;
                     height: 100.0%;
@@ -1761,14 +1896,14 @@
     
     &lt;div style=&quot;position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:1000;background:rgba(255,255,255,0.9);padding:8px 20px;border-radius:6px;font-family:Arial,sans-serif;font-size:16px;font-weight:bold;box-shadow:0 2px 6px rgba(0,0,0,0.3);pointer-events:none;&quot;&gt;Utrecht Walk&lt;/div&gt;
     
-            &lt;div class=&quot;folium-map&quot; id=&quot;map_2bd8423b438a601e6cd547064aae0efd&quot; &gt;&lt;/div&gt;
+            &lt;div class=&quot;folium-map&quot; id=&quot;map_1cd41b8443e80bc9cb3576434e15f904&quot; &gt;&lt;/div&gt;
         
 &lt;/body&gt;
 &lt;script&gt;
     
     
-            var map_2bd8423b438a601e6cd547064aae0efd = L.map(
-                &quot;map_2bd8423b438a601e6cd547064aae0efd&quot;,
+            var map_1cd41b8443e80bc9cb3576434e15f904 = L.map(
+                &quot;map_1cd41b8443e80bc9cb3576434e15f904&quot;,
                 {
                     center: [0.0, 0.0],
                     crs: L.CRS.EPSG3857,
@@ -1780,21 +1915,21 @@
 
                 }
             );
-            L.control.scale().addTo(map_2bd8423b438a601e6cd547064aae0efd);
+            L.control.scale().addTo(map_1cd41b8443e80bc9cb3576434e15f904);
 
             
 
         
     
-            var tile_layer_49737f7bb4455d1d6cf1b104be151f34 = L.tileLayer(
-                &quot;https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png&quot;,
+            var tile_layer_efe6f0c0dc06249f05da8370e025c575 = L.tileLayer(
+                &quot;https://tile.openstreetmap.org/{z}/{x}/{y}.png&quot;,
                 {
   &quot;minZoom&quot;: 0,
   &quot;maxZoom&quot;: 19,
   &quot;maxNativeZoom&quot;: 19,
   &quot;noWrap&quot;: false,
-  &quot;attribution&quot;: &quot;CartoDB&quot;,
-  &quot;subdomains&quot;: &quot;abcd&quot;,
+  &quot;attribution&quot;: &quot;OpenStreetMap&quot;,
+  &quot;subdomains&quot;: &quot;abc&quot;,
   &quot;detectRetina&quot;: false,
   &quot;tms&quot;: false,
   &quot;opacity&quot;: 1,
@@ -1803,10 +1938,10 @@
             );
         
     
-            tile_layer_49737f7bb4455d1d6cf1b104be151f34.addTo(map_2bd8423b438a601e6cd547064aae0efd);
+            tile_layer_efe6f0c0dc06249f05da8370e025c575.addTo(map_1cd41b8443e80bc9cb3576434e15f904);
         
     
-            var mouse_position_e4c04811ddf959376a4a136ed05eed90 = new L.Control.MousePosition(
+            var mouse_position_17baa500eb1c6dadc81bf218370b4a7e = new L.Control.MousePosition(
                 {
   &quot;position&quot;: &quot;bottomleft&quot;,
   &quot;separator&quot;: &quot; | &quot;,
@@ -1816,20 +1951,20 @@
   &quot;prefix&quot;: &quot;&quot;,
 }
             );
-            mouse_position_e4c04811ddf959376a4a136ed05eed90.options[&quot;latFormatter&quot;] =
+            mouse_position_17baa500eb1c6dadc81bf218370b4a7e.options[&quot;latFormatter&quot;] =
                 undefined;
-            mouse_position_e4c04811ddf959376a4a136ed05eed90.options[&quot;lngFormatter&quot;] =
+            mouse_position_17baa500eb1c6dadc81bf218370b4a7e.options[&quot;lngFormatter&quot;] =
                 undefined;
-            map_2bd8423b438a601e6cd547064aae0efd.addControl(mouse_position_e4c04811ddf959376a4a136ed05eed90);
+            map_1cd41b8443e80bc9cb3576434e15f904.addControl(mouse_position_17baa500eb1c6dadc81bf218370b4a7e);
         
     
-            var poly_line_5fe77bf7e2757ccdc1a1f6f365134fc5 = L.polyline(
+            var poly_line_185215e68fd6008488d7227074bf1d25 = L.polyline(
                 [[52.0894, 5.1097], [52.0934, 5.1133], [52.0919, 5.1197], [52.0908, 5.1213]],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;#e74c3c&quot;, &quot;dashArray&quot;: &quot;10 6&quot;, &quot;dashOffset&quot;: null, &quot;fill&quot;: false, &quot;fillColor&quot;: &quot;#e74c3c&quot;, &quot;fillOpacity&quot;: 0.2, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;noClip&quot;: false, &quot;opacity&quot;: 1.0, &quot;smoothFactor&quot;: 1.0, &quot;stroke&quot;: true, &quot;weight&quot;: 4}
-            ).addTo(map_2bd8423b438a601e6cd547064aae0efd);
+            ).addTo(map_1cd41b8443e80bc9cb3576434e15f904);
         
     
-            poly_line_5fe77bf7e2757ccdc1a1f6f365134fc5.bindTooltip(
+            poly_line_185215e68fd6008488d7227074bf1d25.bindTooltip(
                 `&lt;div&gt;
                      &lt;strong&gt;Walking route&lt;/strong&gt;
 &lt;em&gt;Centraal → Dom Tower&lt;/em&gt;
@@ -1840,13 +1975,13 @@
             );
         
     
-            var polygon_ca28ec88ee5a9fefda37ddae607bb56d = L.polygon(
+            var polygon_8adbe16448ad4065caf34548ca97fb5f = L.polygon(
                 [[[52.0915, 5.1195], [52.0897, 5.1242], [52.0893, 5.1298], [52.0908, 5.1362], [52.0948, 5.1378], [52.0975, 5.1318], [52.097, 5.1252], [52.0952, 5.1208], [52.0915, 5.1195]]],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;#2ecc71&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;#2ecc71&quot;, &quot;fillOpacity&quot;: 0.15, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;noClip&quot;: false, &quot;opacity&quot;: 1.0, &quot;smoothFactor&quot;: 1.0, &quot;stroke&quot;: true, &quot;weight&quot;: 2}
-            ).addTo(map_2bd8423b438a601e6cd547064aae0efd);
+            ).addTo(map_1cd41b8443e80bc9cb3576434e15f904);
         
     
-            polygon_ca28ec88ee5a9fefda37ddae607bb56d.bindTooltip(
+            polygon_8adbe16448ad4065caf34548ca97fb5f.bindTooltip(
                 `&lt;div&gt;
                      &lt;strong&gt;Wittevrouwen&lt;/strong&gt;
 Historic neighbourhood
@@ -1857,16 +1992,16 @@ Historic neighbourhood
             );
         
     
-            map_2bd8423b438a601e6cd547064aae0efd.fitBounds(
+            map_1cd41b8443e80bc9cb3576434e15f904.fitBounds(
                 [[52.0894, 5.1097], [52.0934, 5.1213], [52.0893, 5.1195], [52.0975, 5.1378]],
                 {}
             );
         
     
-            tile_layer_49737f7bb4455d1d6cf1b104be151f34.addTo(map_2bd8423b438a601e6cd547064aae0efd);
+            tile_layer_efe6f0c0dc06249f05da8370e025c575.addTo(map_1cd41b8443e80bc9cb3576434e15f904);
         
     
-            map_2bd8423b438a601e6cd547064aae0efd.fitBounds(
+            map_1cd41b8443e80bc9cb3576434e15f904.fitBounds(
                 [[52.0894, 5.1097], [52.0934, 5.1213], [52.0893, 5.1195], [52.0975, 5.1378]],
                 {}
             );
@@ -1879,7 +2014,7 @@ Historic neighbourhood
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">shapely.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">LineString</span><span class="p">,</span> <span class="n">Polygon</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mapyta</span><span class="w"> </span><span class="kn">import</span> <span class="n">Map</span><span class="p">,</span> <span class="n">StrokeStyle</span><span class="p">,</span> <span class="n">FillStyle</span>
 
-<span class="n">m</span> <span class="o">=</span> <span class="n">Map</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">&quot;Utrecht Walk&quot;</span><span class="p">)</span>
+<span class="n">m</span> <span class="o">=</span> <span class="n">Map</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">"Utrecht Walk"</span><span class="p">)</span>
 
 <span class="n">route</span> <span class="o">=</span> <span class="n">LineString</span><span class="p">([</span>
     <span class="p">(</span><span class="mf">5.1097</span><span class="p">,</span> <span class="mf">52.0894</span><span class="p">),</span>  <span class="c1"># Centraal Station</span>
@@ -1889,8 +2024,8 @@ Historic neighbourhood
 <span class="p">])</span>
 <span class="n">m</span><span class="o">.</span><span class="n">add_linestring</span><span class="p">(</span>
     <span class="n">line</span><span class="o">=</span><span class="n">route</span><span class="p">,</span>
-    <span class="n">tooltip</span><span class="o">=</span><span class="s2">&quot;**Walking route**</span><span class="se">\n</span><span class="s2">*Centraal → Dom Tower*&quot;</span><span class="p">,</span>
-    <span class="n">stroke</span><span class="o">=</span><span class="n">StrokeStyle</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s2">&quot;#e74c3c&quot;</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">dash_array</span><span class="o">=</span><span class="s2">&quot;10 6&quot;</span><span class="p">),</span>
+    <span class="n">tooltip</span><span class="o">=</span><span class="s2">"**Walking route**</span><span class="se">\n</span><span class="s2">*Centraal → Dom Tower*"</span><span class="p">,</span>
+    <span class="n">stroke</span><span class="o">=</span><span class="n">StrokeStyle</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s2">"#e74c3c"</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">dash_array</span><span class="o">=</span><span class="s2">"10 6"</span><span class="p">),</span>
 <span class="p">)</span>
 
 <span class="n">wittevrouwen</span> <span class="o">=</span> <span class="n">Polygon</span><span class="p">([</span>
@@ -1905,12 +2040,12 @@ Historic neighbourhood
 <span class="p">])</span>
 <span class="n">m</span><span class="o">.</span><span class="n">add_polygon</span><span class="p">(</span>
     <span class="n">polygon</span><span class="o">=</span><span class="n">wittevrouwen</span><span class="p">,</span>
-    <span class="n">tooltip</span><span class="o">=</span><span class="s2">&quot;**Wittevrouwen**</span><span class="se">\n</span><span class="s2">Historic neighbourhood&quot;</span><span class="p">,</span>
-    <span class="n">stroke</span><span class="o">=</span><span class="n">StrokeStyle</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s2">&quot;#2ecc71&quot;</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span>
-    <span class="n">fill</span><span class="o">=</span><span class="n">FillStyle</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s2">&quot;#2ecc71&quot;</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.15</span><span class="p">),</span>
+    <span class="n">tooltip</span><span class="o">=</span><span class="s2">"**Wittevrouwen**</span><span class="se">\n</span><span class="s2">Historic neighbourhood"</span><span class="p">,</span>
+    <span class="n">stroke</span><span class="o">=</span><span class="n">StrokeStyle</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s2">"#2ecc71"</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span>
+    <span class="n">fill</span><span class="o">=</span><span class="n">FillStyle</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s2">"#2ecc71"</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.15</span><span class="p">),</span>
 <span class="p">)</span>
 
-<span class="n">m</span><span class="o">.</span><span class="n">to_html</span><span class="p">(</span><span class="s2">&quot;utrecht_walk.html&quot;</span><span class="p">)</span>
+<span class="n">m</span><span class="o">.</span><span class="n">to_html</span><span class="p">(</span><span class="s2">"utrecht_walk.html"</span><span class="p">)</span>
 </code></pre></div>
 </div>
 </div>
@@ -1923,7 +2058,7 @@ Historic neighbourhood
 <div class="admonition info">
 <p class="admonition-title">All geometry types</p>
 <p>Map handles every Shapely geometry: <code>Point</code>, <code>LineString</code>, <code>Polygon</code>, <code>MultiPoint</code>, <code>MultiLineString</code>, <code>MultiPolygon</code>, and <code>LinearRing</code>. Use specific methods or <strong><code>add_geometry()</code></strong> which auto-dispatches by type:</p>
-<div class="highlight"><pre><span></span><code><span class="n">m</span><span class="o">.</span><span class="n">add_geometry</span><span class="p">(</span><span class="n">some_shapely_object</span><span class="p">,</span> <span class="n">tooltip</span><span class="o">=</span><span class="s2">&quot;Works for any type&quot;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><span class="n">m</span><span class="o">.</span><span class="n">add_geometry</span><span class="p">(</span><span class="n">some_shapely_object</span><span class="p">,</span> <span class="n">tooltip</span><span class="o">=</span><span class="s2">"Works for any type"</span><span class="p">)</span>
 </code></pre></div>
 </div>
 <div class="admonition info">
@@ -1935,7 +2070,7 @@ Historic neighbourhood
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">shapely.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Polygon</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mapyta</span><span class="w"> </span><span class="kn">import</span> <span class="n">Map</span>
 
-<span class="n">m</span> <span class="o">=</span> <span class="n">Map</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">&quot;Quick styling&quot;</span><span class="p">)</span>
+<span class="n">m</span> <span class="o">=</span> <span class="n">Map</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">"Quick styling"</span><span class="p">)</span>
 <span class="n">poly</span> <span class="o">=</span> <span class="n">Polygon</span><span class="p">([</span>
     <span class="p">(</span><span class="mf">5.100</span><span class="p">,</span> <span class="mf">52.080</span><span class="p">),</span> <span class="p">(</span><span class="mf">5.120</span><span class="p">,</span> <span class="mf">52.076</span><span class="p">),</span> <span class="p">(</span><span class="mf">5.138</span><span class="p">,</span> <span class="mf">52.083</span><span class="p">),</span>
     <span class="p">(</span><span class="mf">5.133</span><span class="p">,</span> <span class="mf">52.095</span><span class="p">),</span> <span class="p">(</span><span class="mf">5.114</span><span class="p">,</span> <span class="mf">52.099</span><span class="p">),</span> <span class="p">(</span><span class="mf">5.101</span><span class="p">,</span> <span class="mf">52.090</span><span class="p">),</span>
@@ -1943,8 +2078,8 @@ Historic neighbourhood
 
 <span class="n">m</span><span class="o">.</span><span class="n">add_polygon</span><span class="p">(</span>
     <span class="n">poly</span><span class="p">,</span>
-    <span class="n">stroke</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;color&quot;</span><span class="p">:</span> <span class="s2">&quot;red&quot;</span><span class="p">,</span> <span class="s2">&quot;weight&quot;</span><span class="p">:</span> <span class="mi">4</span><span class="p">},</span>
-    <span class="n">fill</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;color&quot;</span><span class="p">:</span> <span class="s2">&quot;red&quot;</span><span class="p">,</span> <span class="s2">&quot;opacity&quot;</span><span class="p">:</span> <span class="mf">0.15</span><span class="p">},</span>
+    <span class="n">stroke</span><span class="o">=</span><span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="s2">"red"</span><span class="p">,</span> <span class="s2">"weight"</span><span class="p">:</span> <span class="mi">4</span><span class="p">},</span>
+    <span class="n">fill</span><span class="o">=</span><span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="s2">"red"</span><span class="p">,</span> <span class="s2">"opacity"</span><span class="p">:</span> <span class="mf">0.15</span><span class="p">},</span>
 <span class="p">)</span>
 </code></pre></div>
 </div>
@@ -1970,7 +2105,7 @@ Historic neighbourhood
             &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot; /&gt;
             &lt;style&gt;
-                #map_ba291bb9f39fafe8c24a9fceb638e589 {
+                #map_c7ac601ec2519be87007bfdd56c7fabe {
                     position: relative;
                     width: 100.0%;
                     height: 100.0%;
@@ -2010,14 +2145,14 @@ Historic neighbourhood
     
     &lt;div style=&quot;position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:1000;background:rgba(255,255,255,0.9);padding:8px 20px;border-radius:6px;font-family:Arial,sans-serif;font-size:16px;font-weight:bold;box-shadow:0 2px 6px rgba(0,0,0,0.3);pointer-events:none;&quot;&gt;Quick styling&lt;/div&gt;
     
-            &lt;div class=&quot;folium-map&quot; id=&quot;map_ba291bb9f39fafe8c24a9fceb638e589&quot; &gt;&lt;/div&gt;
+            &lt;div class=&quot;folium-map&quot; id=&quot;map_c7ac601ec2519be87007bfdd56c7fabe&quot; &gt;&lt;/div&gt;
         
 &lt;/body&gt;
 &lt;script&gt;
     
     
-            var map_ba291bb9f39fafe8c24a9fceb638e589 = L.map(
-                &quot;map_ba291bb9f39fafe8c24a9fceb638e589&quot;,
+            var map_c7ac601ec2519be87007bfdd56c7fabe = L.map(
+                &quot;map_c7ac601ec2519be87007bfdd56c7fabe&quot;,
                 {
                     center: [0.0, 0.0],
                     crs: L.CRS.EPSG3857,
@@ -2029,21 +2164,21 @@ Historic neighbourhood
 
                 }
             );
-            L.control.scale().addTo(map_ba291bb9f39fafe8c24a9fceb638e589);
+            L.control.scale().addTo(map_c7ac601ec2519be87007bfdd56c7fabe);
 
             
 
         
     
-            var tile_layer_dd831bc0f2c6b9bb0884e02358c0edf6 = L.tileLayer(
-                &quot;https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png&quot;,
+            var tile_layer_c8cb157cf2eaab4529712fd86e8b537f = L.tileLayer(
+                &quot;https://tile.openstreetmap.org/{z}/{x}/{y}.png&quot;,
                 {
   &quot;minZoom&quot;: 0,
   &quot;maxZoom&quot;: 19,
   &quot;maxNativeZoom&quot;: 19,
   &quot;noWrap&quot;: false,
-  &quot;attribution&quot;: &quot;CartoDB&quot;,
-  &quot;subdomains&quot;: &quot;abcd&quot;,
+  &quot;attribution&quot;: &quot;OpenStreetMap&quot;,
+  &quot;subdomains&quot;: &quot;abc&quot;,
   &quot;detectRetina&quot;: false,
   &quot;tms&quot;: false,
   &quot;opacity&quot;: 1,
@@ -2052,10 +2187,10 @@ Historic neighbourhood
             );
         
     
-            tile_layer_dd831bc0f2c6b9bb0884e02358c0edf6.addTo(map_ba291bb9f39fafe8c24a9fceb638e589);
+            tile_layer_c8cb157cf2eaab4529712fd86e8b537f.addTo(map_c7ac601ec2519be87007bfdd56c7fabe);
         
     
-            var mouse_position_44eda597dcb1d63b151dd9b36a2f0da8 = new L.Control.MousePosition(
+            var mouse_position_1d045474faa23f98854d91191a54cd1b = new L.Control.MousePosition(
                 {
   &quot;position&quot;: &quot;bottomleft&quot;,
   &quot;separator&quot;: &quot; | &quot;,
@@ -2065,20 +2200,20 @@ Historic neighbourhood
   &quot;prefix&quot;: &quot;&quot;,
 }
             );
-            mouse_position_44eda597dcb1d63b151dd9b36a2f0da8.options[&quot;latFormatter&quot;] =
+            mouse_position_1d045474faa23f98854d91191a54cd1b.options[&quot;latFormatter&quot;] =
                 undefined;
-            mouse_position_44eda597dcb1d63b151dd9b36a2f0da8.options[&quot;lngFormatter&quot;] =
+            mouse_position_1d045474faa23f98854d91191a54cd1b.options[&quot;lngFormatter&quot;] =
                 undefined;
-            map_ba291bb9f39fafe8c24a9fceb638e589.addControl(mouse_position_44eda597dcb1d63b151dd9b36a2f0da8);
+            map_c7ac601ec2519be87007bfdd56c7fabe.addControl(mouse_position_1d045474faa23f98854d91191a54cd1b);
         
     
-            var polygon_169379192dbb1b307f6cca4d1d05c8e3 = L.polygon(
+            var polygon_c6053e58d8e8effb3b7596c8b3e3e7b4 = L.polygon(
                 [[[52.08, 5.1], [52.076, 5.12], [52.083, 5.138], [52.095, 5.133], [52.099, 5.114], [52.09, 5.101], [52.08, 5.1]]],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.15, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;noClip&quot;: false, &quot;opacity&quot;: 1.0, &quot;smoothFactor&quot;: 1.0, &quot;stroke&quot;: true, &quot;weight&quot;: 4}
-            ).addTo(map_ba291bb9f39fafe8c24a9fceb638e589);
+            ).addTo(map_c7ac601ec2519be87007bfdd56c7fabe);
         
     
-            map_ba291bb9f39fafe8c24a9fceb638e589.fitBounds(
+            map_c7ac601ec2519be87007bfdd56c7fabe.fitBounds(
                 [[52.076, 5.1], [52.099, 5.138]],
                 {}
             );
@@ -2096,8 +2231,8 @@ Historic neighbourhood
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">shapely.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Polygon</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mapyta</span><span class="w"> </span><span class="kn">import</span> <span class="n">Map</span><span class="p">,</span> <span class="n">StrokeStyle</span>
 
-<span class="n">m</span> <span class="o">=</span> <span class="n">Map</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">&quot;Reusable styles&quot;</span><span class="p">)</span>
-<span class="n">my_stroke</span> <span class="o">=</span> <span class="n">StrokeStyle</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s2">&quot;red&quot;</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="n">m</span> <span class="o">=</span> <span class="n">Map</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">"Reusable styles"</span><span class="p">)</span>
+<span class="n">my_stroke</span> <span class="o">=</span> <span class="n">StrokeStyle</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s2">"red"</span><span class="p">,</span> <span class="n">weight</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
 
 <span class="n">poly1</span> <span class="o">=</span> <span class="n">Polygon</span><span class="p">([</span>
     <span class="p">(</span><span class="mf">5.100</span><span class="p">,</span> <span class="mf">52.080</span><span class="p">),</span> <span class="p">(</span><span class="mf">5.120</span><span class="p">,</span> <span class="mf">52.076</span><span class="p">),</span> <span class="p">(</span><span class="mf">5.138</span><span class="p">,</span> <span class="mf">52.083</span><span class="p">),</span>
@@ -2133,7 +2268,7 @@ Historic neighbourhood
             &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot; /&gt;
             &lt;style&gt;
-                #map_c19be8040c2498946662b180596db511 {
+                #map_63c1d20d0accc2408be232405a2d7519 {
                     position: relative;
                     width: 100.0%;
                     height: 100.0%;
@@ -2173,14 +2308,14 @@ Historic neighbourhood
     
     &lt;div style=&quot;position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:1000;background:rgba(255,255,255,0.9);padding:8px 20px;border-radius:6px;font-family:Arial,sans-serif;font-size:16px;font-weight:bold;box-shadow:0 2px 6px rgba(0,0,0,0.3);pointer-events:none;&quot;&gt;Reusable styles&lt;/div&gt;
     
-            &lt;div class=&quot;folium-map&quot; id=&quot;map_c19be8040c2498946662b180596db511&quot; &gt;&lt;/div&gt;
+            &lt;div class=&quot;folium-map&quot; id=&quot;map_63c1d20d0accc2408be232405a2d7519&quot; &gt;&lt;/div&gt;
         
 &lt;/body&gt;
 &lt;script&gt;
     
     
-            var map_c19be8040c2498946662b180596db511 = L.map(
-                &quot;map_c19be8040c2498946662b180596db511&quot;,
+            var map_63c1d20d0accc2408be232405a2d7519 = L.map(
+                &quot;map_63c1d20d0accc2408be232405a2d7519&quot;,
                 {
                     center: [0.0, 0.0],
                     crs: L.CRS.EPSG3857,
@@ -2192,21 +2327,21 @@ Historic neighbourhood
 
                 }
             );
-            L.control.scale().addTo(map_c19be8040c2498946662b180596db511);
+            L.control.scale().addTo(map_63c1d20d0accc2408be232405a2d7519);
 
             
 
         
     
-            var tile_layer_0cb083b96e58f8fcec82e629e7a754fd = L.tileLayer(
-                &quot;https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png&quot;,
+            var tile_layer_8d95535a3a1c7a7b32c3709c3a05d078 = L.tileLayer(
+                &quot;https://tile.openstreetmap.org/{z}/{x}/{y}.png&quot;,
                 {
   &quot;minZoom&quot;: 0,
   &quot;maxZoom&quot;: 19,
   &quot;maxNativeZoom&quot;: 19,
   &quot;noWrap&quot;: false,
-  &quot;attribution&quot;: &quot;CartoDB&quot;,
-  &quot;subdomains&quot;: &quot;abcd&quot;,
+  &quot;attribution&quot;: &quot;OpenStreetMap&quot;,
+  &quot;subdomains&quot;: &quot;abc&quot;,
   &quot;detectRetina&quot;: false,
   &quot;tms&quot;: false,
   &quot;opacity&quot;: 1,
@@ -2215,10 +2350,10 @@ Historic neighbourhood
             );
         
     
-            tile_layer_0cb083b96e58f8fcec82e629e7a754fd.addTo(map_c19be8040c2498946662b180596db511);
+            tile_layer_8d95535a3a1c7a7b32c3709c3a05d078.addTo(map_63c1d20d0accc2408be232405a2d7519);
         
     
-            var mouse_position_d01772d5f913d2749ec71542183e659c = new L.Control.MousePosition(
+            var mouse_position_23435e5b1ff26b053f0e46d29d8632c5 = new L.Control.MousePosition(
                 {
   &quot;position&quot;: &quot;bottomleft&quot;,
   &quot;separator&quot;: &quot; | &quot;,
@@ -2228,26 +2363,26 @@ Historic neighbourhood
   &quot;prefix&quot;: &quot;&quot;,
 }
             );
-            mouse_position_d01772d5f913d2749ec71542183e659c.options[&quot;latFormatter&quot;] =
+            mouse_position_23435e5b1ff26b053f0e46d29d8632c5.options[&quot;latFormatter&quot;] =
                 undefined;
-            mouse_position_d01772d5f913d2749ec71542183e659c.options[&quot;lngFormatter&quot;] =
+            mouse_position_23435e5b1ff26b053f0e46d29d8632c5.options[&quot;lngFormatter&quot;] =
                 undefined;
-            map_c19be8040c2498946662b180596db511.addControl(mouse_position_d01772d5f913d2749ec71542183e659c);
+            map_63c1d20d0accc2408be232405a2d7519.addControl(mouse_position_23435e5b1ff26b053f0e46d29d8632c5);
         
     
-            var polygon_c67ce1b83d1f4be05b7a321cc7607616 = L.polygon(
+            var polygon_2b16ec16994986546cf36940dc9bfffd = L.polygon(
                 [[[52.08, 5.1], [52.076, 5.12], [52.083, 5.138], [52.095, 5.133], [52.099, 5.114], [52.09, 5.101], [52.08, 5.1]]],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;#3388ff&quot;, &quot;fillOpacity&quot;: 0.2, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;noClip&quot;: false, &quot;opacity&quot;: 1.0, &quot;smoothFactor&quot;: 1.0, &quot;stroke&quot;: true, &quot;weight&quot;: 4}
-            ).addTo(map_c19be8040c2498946662b180596db511);
+            ).addTo(map_63c1d20d0accc2408be232405a2d7519);
         
     
-            var polygon_7e22952f9470800283ae1d7041e50d9a = L.polygon(
+            var polygon_a367c143b121712ecb28a8456c9b27fa = L.polygon(
                 [[[52.088, 5.082], [52.083, 5.098], [52.091, 5.108], [52.101, 5.102], [52.098, 5.083], [52.093, 5.076], [52.088, 5.082]]],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;#3388ff&quot;, &quot;fillOpacity&quot;: 0.2, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;noClip&quot;: false, &quot;opacity&quot;: 1.0, &quot;smoothFactor&quot;: 1.0, &quot;stroke&quot;: true, &quot;weight&quot;: 4}
-            ).addTo(map_c19be8040c2498946662b180596db511);
+            ).addTo(map_63c1d20d0accc2408be232405a2d7519);
         
     
-            map_c19be8040c2498946662b180596db511.fitBounds(
+            map_63c1d20d0accc2408be232405a2d7519.fitBounds(
                 [[52.076, 5.1], [52.099, 5.138], [52.083, 5.076], [52.101, 5.108]],
                 {}
             );
@@ -2268,7 +2403,7 @@ Historic neighbourhood
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">shapely.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Polygon</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mapyta</span><span class="w"> </span><span class="kn">import</span> <span class="n">Map</span>
 
-<span class="n">m</span> <span class="o">=</span> <span class="n">Map</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">&quot;Wilhelminapark&quot;</span><span class="p">)</span>
+<span class="n">m</span> <span class="o">=</span> <span class="n">Map</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">"Wilhelminapark"</span><span class="p">)</span>
 <span class="n">wilhelminapark</span> <span class="o">=</span> <span class="n">Polygon</span><span class="p">(</span>
     <span class="p">[</span>
         <span class="p">(</span><span class="mf">5.1215</span><span class="p">,</span> <span class="mf">52.0835</span><span class="p">),</span> <span class="p">(</span><span class="mf">5.1252</span><span class="p">,</span> <span class="mf">52.0828</span><span class="p">),</span> <span class="p">(</span><span class="mf">5.1278</span><span class="p">,</span> <span class="mf">52.0838</span><span class="p">),</span>
@@ -2280,7 +2415,7 @@ Historic neighbourhood
         <span class="p">(</span><span class="mf">5.1242</span><span class="p">,</span> <span class="mf">52.0867</span><span class="p">),</span> <span class="p">(</span><span class="mf">5.1222</span><span class="p">,</span> <span class="mf">52.0859</span><span class="p">),</span>
     <span class="p">]],</span>
 <span class="p">)</span>
-<span class="n">m</span><span class="o">.</span><span class="n">add_polygon</span><span class="p">(</span><span class="n">wilhelminapark</span><span class="p">,</span> <span class="n">tooltip</span><span class="o">=</span><span class="s2">&quot;**Wilhelminapark**, the hole is the pond!&quot;</span><span class="p">)</span>
+<span class="n">m</span><span class="o">.</span><span class="n">add_polygon</span><span class="p">(</span><span class="n">wilhelminapark</span><span class="p">,</span> <span class="n">tooltip</span><span class="o">=</span><span class="s2">"**Wilhelminapark**, the hole is the pond!"</span><span class="p">)</span>
 </code></pre></div>
 </div>
 <div class="tabbed-block">
@@ -2305,7 +2440,7 @@ Historic neighbourhood
             &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot; /&gt;
             &lt;style&gt;
-                #map_359583735ead82bcb0abfeccd2b96214 {
+                #map_c3c81a979581b493d2298a15939bd6ce {
                     position: relative;
                     width: 100.0%;
                     height: 100.0%;
@@ -2345,14 +2480,14 @@ Historic neighbourhood
     
     &lt;div style=&quot;position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:1000;background:rgba(255,255,255,0.9);padding:8px 20px;border-radius:6px;font-family:Arial,sans-serif;font-size:16px;font-weight:bold;box-shadow:0 2px 6px rgba(0,0,0,0.3);pointer-events:none;&quot;&gt;Wilhelminapark&lt;/div&gt;
     
-            &lt;div class=&quot;folium-map&quot; id=&quot;map_359583735ead82bcb0abfeccd2b96214&quot; &gt;&lt;/div&gt;
+            &lt;div class=&quot;folium-map&quot; id=&quot;map_c3c81a979581b493d2298a15939bd6ce&quot; &gt;&lt;/div&gt;
         
 &lt;/body&gt;
 &lt;script&gt;
     
     
-            var map_359583735ead82bcb0abfeccd2b96214 = L.map(
-                &quot;map_359583735ead82bcb0abfeccd2b96214&quot;,
+            var map_c3c81a979581b493d2298a15939bd6ce = L.map(
+                &quot;map_c3c81a979581b493d2298a15939bd6ce&quot;,
                 {
                     center: [0.0, 0.0],
                     crs: L.CRS.EPSG3857,
@@ -2364,21 +2499,21 @@ Historic neighbourhood
 
                 }
             );
-            L.control.scale().addTo(map_359583735ead82bcb0abfeccd2b96214);
+            L.control.scale().addTo(map_c3c81a979581b493d2298a15939bd6ce);
 
             
 
         
     
-            var tile_layer_a69e4449868d8d9b8dc4cc5c8d4b5af0 = L.tileLayer(
-                &quot;https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png&quot;,
+            var tile_layer_43b4cb8c0187902bd47f5852b630f7e6 = L.tileLayer(
+                &quot;https://tile.openstreetmap.org/{z}/{x}/{y}.png&quot;,
                 {
   &quot;minZoom&quot;: 0,
   &quot;maxZoom&quot;: 19,
   &quot;maxNativeZoom&quot;: 19,
   &quot;noWrap&quot;: false,
-  &quot;attribution&quot;: &quot;CartoDB&quot;,
-  &quot;subdomains&quot;: &quot;abcd&quot;,
+  &quot;attribution&quot;: &quot;OpenStreetMap&quot;,
+  &quot;subdomains&quot;: &quot;abc&quot;,
   &quot;detectRetina&quot;: false,
   &quot;tms&quot;: false,
   &quot;opacity&quot;: 1,
@@ -2387,10 +2522,10 @@ Historic neighbourhood
             );
         
     
-            tile_layer_a69e4449868d8d9b8dc4cc5c8d4b5af0.addTo(map_359583735ead82bcb0abfeccd2b96214);
+            tile_layer_43b4cb8c0187902bd47f5852b630f7e6.addTo(map_c3c81a979581b493d2298a15939bd6ce);
         
     
-            var mouse_position_6fdbf75b9c46977591a8184f67797d86 = new L.Control.MousePosition(
+            var mouse_position_f3ce0530377d215ce1c78c384f424844 = new L.Control.MousePosition(
                 {
   &quot;position&quot;: &quot;bottomleft&quot;,
   &quot;separator&quot;: &quot; | &quot;,
@@ -2400,20 +2535,20 @@ Historic neighbourhood
   &quot;prefix&quot;: &quot;&quot;,
 }
             );
-            mouse_position_6fdbf75b9c46977591a8184f67797d86.options[&quot;latFormatter&quot;] =
+            mouse_position_f3ce0530377d215ce1c78c384f424844.options[&quot;latFormatter&quot;] =
                 undefined;
-            mouse_position_6fdbf75b9c46977591a8184f67797d86.options[&quot;lngFormatter&quot;] =
+            mouse_position_f3ce0530377d215ce1c78c384f424844.options[&quot;lngFormatter&quot;] =
                 undefined;
-            map_359583735ead82bcb0abfeccd2b96214.addControl(mouse_position_6fdbf75b9c46977591a8184f67797d86);
+            map_c3c81a979581b493d2298a15939bd6ce.addControl(mouse_position_f3ce0530377d215ce1c78c384f424844);
         
     
-            var polygon_c0004d7f6352c52cfe60adac178363b3 = L.polygon(
+            var polygon_6fcfceb24c206ba25dbc8c43b3d3a88d = L.polygon(
                 [[[52.0835, 5.1215], [52.0828, 5.1252], [52.0838, 5.1278], [52.0863, 5.1282], [52.088, 5.1262], [52.0881, 5.1232], [52.0868, 5.1203], [52.0848, 5.1198], [52.0835, 5.1215]], [[52.0848, 5.1228], [52.0845, 5.1255], [52.086, 5.126], [52.0867, 5.1242], [52.0859, 5.1222], [52.0848, 5.1228]]],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;#3388ff&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;#3388ff&quot;, &quot;fillOpacity&quot;: 0.2, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;noClip&quot;: false, &quot;opacity&quot;: 1.0, &quot;smoothFactor&quot;: 1.0, &quot;stroke&quot;: true, &quot;weight&quot;: 3.0}
-            ).addTo(map_359583735ead82bcb0abfeccd2b96214);
+            ).addTo(map_c3c81a979581b493d2298a15939bd6ce);
         
     
-            polygon_c0004d7f6352c52cfe60adac178363b3.bindTooltip(
+            polygon_6fcfceb24c206ba25dbc8c43b3d3a88d.bindTooltip(
                 `&lt;div&gt;
                      &lt;strong&gt;Wilhelminapark&lt;/strong&gt;, the hole is the pond!
                  &lt;/div&gt;`,
@@ -2423,7 +2558,7 @@ Historic neighbourhood
             );
         
     
-            map_359583735ead82bcb0abfeccd2b96214.fitBounds(
+            map_c3c81a979581b493d2298a15939bd6ce.fitBounds(
                 [[52.0828, 5.1198], [52.0881, 5.1282]],
                 {}
             );
@@ -2435,6 +2570,8 @@ Historic neighbourhood
 </div>
 </div>
 </div>
+
+
 
 
 
@@ -2459,7 +2596,7 @@ Historic neighbourhood
         
           <button type="button" class="md-top md-icon" data-md-component="top" hidden>
   
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
   Back to top
 </button>
         
@@ -2475,7 +2612,7 @@ Historic neighbourhood
           <a href="../first-map/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Your First Map">
             <div class="md-footer__button md-icon">
               
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
             </div>
             <div class="md-footer__title">
               <span class="md-footer__direction">
@@ -2500,7 +2637,7 @@ Historic neighbourhood
             </div>
             <div class="md-footer__button md-icon">
               
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </div>
           </a>
         
@@ -2517,8 +2654,8 @@ Historic neighbourhood
   
   
     Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
     </a>
   
 </div>
@@ -2534,7 +2671,7 @@ Historic neighbourhood
       
     
     <a href="https://www.linkedin.com/in/engarcia/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
     </a>
   
     
@@ -2545,7 +2682,7 @@ Historic neighbourhood
       
     
     <a href="https://github.com/egarciamendez/mapyta" target="_blank" rel="noopener" title="github.com" class="md-social__link">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
     </a>
   
 </div>
@@ -2555,7 +2692,7 @@ Historic neighbourhood
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
@@ -2563,10 +2700,17 @@ Historic neighbourhood
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.annotate", "content.code.copy", "content.code.select", "content.footnote.tooltips", "content.tabs.link", "content.tooltips", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.path", "navigation.indexes", "toc.follow", "navigation.top", "navigation.footer", "search.highlight", "search.share", "search.suggest", "announce.dismiss"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      
+      
+        
+        
+          
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.annotate","content.code.copy","content.code.select","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.tracking","navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.indexes","toc.follow","navigation.top","navigation.footer","search.highlight","search.share","search.suggest","announce.dismiss"],"redirect":"../../redirect.json","search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
       
         <script src="../../assets/javascripts/katex.js"></script>
       
@@ -2574,7 +2718,7 @@ Historic neighbourhood
       
         <script src="https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"></script>
       
-        <script src="../../js/open_in_new_tab.js"></script>
+        <script src="../../assets/javascripts/open_in_new_tab.js"></script>
       
     
   </body>
