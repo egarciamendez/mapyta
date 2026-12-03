@@ -5,7 +5,7 @@ import folium
 import pytest
 
 from mapyta import Map, MapConfig
-from mapyta.tiles import CARTO_PROVIDERS, TILE_PROVIDERS, resolve_provider
+from mapyta.tiles import CARTO_PROVIDERS, TILE_PROVIDERS
 
 
 def _tile_urls(m: Map) -> list[str]:
@@ -90,20 +90,44 @@ class TestCartoApiKey:
         # Assert - Then
         assert _tile_urls(m)[-1] == f"{TILE_PROVIDERS['cartodb_dark']['tiles']}?key=my-key"
 
-    def test_other_providers_are_left_alone(self) -> None:
+    @pytest.mark.parametrize(
+        "tile_layer",
+        ["esri_gray", "openstreetmap", "https://tiles.example.com/{z}/{x}/{y}.png"],
+    )
+    def test_key_stays_off_other_tile_urls(self, tile_layer: str) -> None:
         """
-        Scenario: The CARTO key is not added to other providers.
+        Scenario: The CARTO key never reaches a non-CARTO provider or a custom tile host.
 
-        Given: A carto_api_key
-        When: A non-CARTO provider is resolved
-        Then: Its tile URL is unchanged, and an unknown key resolves to None
+        Given: A MapConfig with carto_api_key and a non-CARTO tile layer
+        When: A Map is built
+        Then: The tile URL does not carry the key
         """
         # Arrange - Given
-        api_key = "my-key"
+        config = MapConfig(tile_layer=tile_layer, carto_api_key="my-key", attribution="Example tiles")
 
         # Act - When
-        provider = resolve_provider("esri_gray", api_key)
+        m = Map(config=config)
 
         # Assert - Then
-        assert provider == TILE_PROVIDERS["esri_gray"]
-        assert resolve_provider("https://example.com/{z}/{x}/{y}.png", api_key) is None
+        (url,) = _tile_urls(m)
+        assert "my-key" not in url
+        if tile_layer.startswith("https://"):
+            assert url == tile_layer
+
+    def test_explicit_tiles_url_is_used_as_given(self) -> None:
+        """
+        Scenario: add_tile_layer with an explicit tiles URL does not add the CARTO key.
+
+        Given: A map with carto_api_key
+        When: A layer is added with its own tiles URL
+        Then: That URL is used unchanged
+        """
+        # Arrange - Given
+        m = Map(config=MapConfig(carto_api_key="my-key"))
+        url = "https://tiles.example.com/{z}/{x}/{y}.png"
+
+        # Act - When
+        m.add_tile_layer("Custom", tiles=url, attribution="Example tiles")
+
+        # Assert - Then
+        assert _tile_urls(m)[-1] == url
