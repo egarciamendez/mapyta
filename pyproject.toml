@@ -48,15 +48,12 @@ dev = [
     "types-shapely==2.1.0.20250917",
 ]
 docs = [
-    "properdocs>=1.6.7",
-    "pygments ~= 2.19.1",
-    "mkdocs-open-in-new-tab ~= 1.0.8",
-    "mkdocstrings[python]>=0.29.1,<1.1.0",
-    "mkdocs-awesome-nav>=3.1.2,<3.4.0",
-    "natsort ~= 8.4.0",
-    "markdown-exec[ansi]>=1.11.0",
-    "mkdocs-material>=9.7.6",
-    "mkdocs-gen-files>=0.6.1",
+    "zensical>=0.1.5",
+    "pygments>=2.20",
+    "mkdocstrings[python]>=1.0.8,<1.1.0",
+    "markdown-exec[ansi]>=1.14.0",
+    # 3.7 frees its per-thread PROJ context while Zensical's render threads still use it (segfault)
+    "pyproj>=3.8.0",
     "pandas>=3.0.1",
     "polars>=1.39.3",
     "requests>=2.32.0",
@@ -74,6 +71,7 @@ test = [
     "rich>=13.7.0",
     "pandas>=3.0.1",
     "polars>=1.39.3",
+    "requests>=2.32.0",
 ]
 
 [tool.pytest.ini_options]

@@ -24,16 +24,16 @@ uv run ruff format .
 uv run ty check
 
 # Docs preview (live reload)
-uv run --group docs properdocs serve
+uv run --group docs zensical serve
 
-# Docs production build
-uv run --group docs properdocs build --clean
+# Docs production build (the way CI does it)
+uv run --group docs zensical build --clean --strict
+
+# Run the executable docs examples against the recorded PDOK/CBS responses
+uv run pytest tests/test_docs_examples.py
 
 # Re-record the PDOK/CBS responses used by the tutorial examples
-MAPYTA_DOCS_REFRESH=1 uv run --group docs properdocs build --clean --strict
-
-# Build the way CI does: fail instead of falling back to the network
-MAPYTA_DOCS_OFFLINE=1 uv run --group docs properdocs build --clean --strict
+MAPYTA_DOCS_REFRESH=1 uv run pytest tests/test_docs_examples.py --no-cov
 ```
 
 ## Architecture
@@ -55,18 +55,26 @@ which wraps Leaflet.js). The public API is a single `Map` class; everything else
 | `style.py`       | `resolve_style()` helper that coerces `dict                                                                                                                        | dataclass | None` to a typed dataclass |
 | `export.py`      | PNG/SVG export via headless Chrome (Selenium); guarded by `check_selenium()` which raises `ImportError` if the `export` optional dependency group is not installed |
 
+### Documentation site
+
+The site is built with [Zensical](https://zensical.org) from `zensical.toml`; the nav lives there too. The API reference pages are generated
+from the docstrings by the built-in `api-autonav` plugin, and the `redirects` plugin keeps the old API reference URLs working.
+`tests/test_docs_config.py` checks that every nav page exists, every page is in the nav, and every redirect target exists.
+
+Zensical does not run MkDocs hooks. Code blocks with `exec="true"` are executed by markdown-exec during the build, which renders an exception as
+the block's output instead of failing. `tests/test_docs_examples.py` runs every such block, so a broken example fails the test suite.
+
 ### Documentation network fixtures
 
-The tutorial pages under `docs/tutorial/open-data.md` execute live PDOK and CBS calls. `docs/_hooks/network_cache.py` records
-each response once into `docs/_fixtures/` and replays it on every later build, so CI never depends on an upstream service being
-reachable or stable. A missing fixture fails the build rather than silently dropping a map from the page.
+The examples in `docs/tutorial/open-data.md` call PDOK and CBS. During a docs build those calls go to the live services. In
+`tests/test_docs_examples.py` they replay the responses recorded in `docs/_fixtures/`, and a request without a recording fails the test, so the
+test suite never depends on an upstream service being reachable or stable.
 
 The weekly `docs-upstream-check` workflow re-records against the live services and fails when a response changed — that is the
 signal to refresh the fixtures and update the affected example.
 
-`docs/_hooks/example_output.py` redirects the `to_html()` / `to_geojson()` / `to_image()` calls in the examples to a temporary
-directory. The examples keep showing realistic paths like `m.to_html("provincies.html")` without littering the working tree.
-Absolute paths are left alone.
+The examples write files such as `m.to_html("provincies.html")`. The tests run them in a temporary directory; a docs build writes them to the
+repository root, where `.gitignore` keeps them out of git.
 
 ### Key design patterns
 

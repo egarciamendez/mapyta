@@ -192,7 +192,7 @@ class MapConfig:
     Parameters
     ----------
     tile_layer : TileProviderKey | str | list[TileProviderKey | str]
-        Built-in provider key (e.g. ``"cartodb_positron"``) or a raw tile
+        Built-in provider key (e.g. ``"openstreetmap"``) or a raw tile
         URL string.  Pass a list to add multiple base layers (use
         :meth:`Map.add_layer_control` to toggle between them).
         Built-in keys are auto-completed by IDEs; arbitrary URLs are also
@@ -242,9 +242,13 @@ class MapConfig:
         CRS for the cursor-coordinate readout, e.g. ``"EPSG:28992"`` for
         Dutch RD New.  ``None`` (default) shows WGS84 lat/lon.  Ignored
         when ``mouse_position`` is ``False``.
+    carto_api_key : str | None
+        CARTO basemaps API key for the ``cartodb_*`` tile layers.  CARTO
+        shows an "API key required" watermark on tiles requested without
+        one; a free key is available at https://carto.com/basemaps/apikey.
     """
 
-    tile_layer: TileProviderKey | str | list[TileProviderKey | str] = "cartodb_positron"
+    tile_layer: TileProviderKey | str | list[TileProviderKey | str] = "openstreetmap"
     zoom_start: int = 12
     min_zoom: int = 0
     max_zoom: int = 19
@@ -259,6 +263,7 @@ class MapConfig:
     home_button: bool = False
     mouse_position: bool = True
     mouse_position_crs: str | None = None
+    carto_api_key: str | None = None
 
 
 class RawJS:

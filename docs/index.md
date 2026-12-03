@@ -51,7 +51,7 @@ but rather to provide a simple way to create interactive maps without needing to
     m = Map(
         title="Amsterdam Overview",
         config=MapConfig(
-            tile_layer=["cartodb_positron", "cartodb_dark"],
+            tile_layer=["openstreetmap", "esri_gray"],
             fullscreen=True,
             minimap=True,
             measure_control=True,

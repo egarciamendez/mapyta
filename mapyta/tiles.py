@@ -1,5 +1,6 @@
 """Tile provider definitions for Mapyta."""
 
+import warnings
 from typing import Literal
 
 TileProviderKey = Literal[
@@ -26,8 +27,16 @@ TileProviderKey = Literal[
 
 TILE_PROVIDERS: dict[str, dict[str, str]] = {
     "openstreetmap": {"tiles": "OpenStreetMap", "attr": "OpenStreetMap", "name": "OpenStreetMap"},
-    "cartodb_positron": {"tiles": "CartoDB positron", "attr": "CartoDB", "name": "CartoDB Positron"},
-    "cartodb_dark": {"tiles": "CartoDB dark_matter", "attr": "CartoDB", "name": "CartoDB Dark"},
+    "cartodb_positron": {
+        "tiles": "https://basemaps.cartocdn.com/rastertiles/light_all/{z}/{x}/{y}{r}.png",
+        "attr": "&copy; OpenStreetMap contributors &copy; CARTO",
+        "name": "CartoDB Positron",
+    },
+    "cartodb_dark": {
+        "tiles": "https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}{r}.png",
+        "attr": "&copy; OpenStreetMap contributors &copy; CARTO",
+        "name": "CartoDB Dark",
+    },
     "esri_satellite": {
         "tiles": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
         "attr": "Esri World Imagery",
@@ -65,7 +74,7 @@ TILE_PROVIDERS: dict[str, dict[str, str]] = {
     },
     # --- Additional providers ---
     "cartodb_voyager": {
-        "tiles": "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
+        "tiles": "https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
         "attr": "&copy; OpenStreetMap contributors &copy; CARTO",
         "name": "CartoDB Voyager",
     },
@@ -105,3 +114,42 @@ TILE_PROVIDERS: dict[str, dict[str, str]] = {
         "name": "Stadia Alidade Dark",
     },
 }
+
+#: Providers served by CARTO, which shows an "API key required" watermark on every tile requested without a key.
+CARTO_PROVIDERS = frozenset({"cartodb_positron", "cartodb_dark", "cartodb_voyager"})
+
+
+def resolve_provider(key: str, carto_api_key: str | None = None, stacklevel: int = 2) -> dict[str, str] | None:
+    """Look up a built-in tile provider, adding the CARTO API key to CARTO tile URLs.
+
+    Parameters
+    ----------
+    key : str
+        Provider key, case-insensitive (e.g. ``"cartodb_positron"``).
+    carto_api_key : str | None
+        CARTO basemaps API key, appended as ``?key=...`` to CARTO tile URLs.
+        Without one, CARTO serves a watermark and a warning is emitted.
+    stacklevel : int
+        Stack level of that warning, counted from the caller of this function, so it can point at the user's code.
+
+    Returns
+    -------
+    dict[str, str] | None
+        A copy of the provider entry, or ``None`` when ``key`` is not a built-in provider.
+    """
+    provider = TILE_PROVIDERS.get(key.lower())
+    if provider is None:
+        return None
+    provider = dict(provider)
+    if key.lower() in CARTO_PROVIDERS:
+        if carto_api_key:
+            provider["tiles"] = f"{provider['tiles']}?key={carto_api_key}"
+        else:
+            warnings.warn(
+                f"The {key!r} tiles show an 'API key required' watermark without a CARTO API key. "
+                "Get a free key at https://carto.com/basemaps/apikey and pass it as MapConfig(carto_api_key=...), "
+                "or choose another tile_layer.",
+                UserWarning,
+                stacklevel=stacklevel + 1,
+            )
+    return provider
