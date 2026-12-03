@@ -1,0 +1,3766 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://egarciamendez.github.io/mapyta/tutorial/clusters/">
+      
+      
+      
+      
+        <link rel="prev" href="../heatmaps/">
+      
+      
+        <link rel="next" href="../dataframe/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.ico">
+      <meta name="generator" content="zensical-0.1.5">
+    
+    
+      
+        <title>Marker Clusters - Mapyta</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.5cb9f1ba.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=DM+Sans:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"DM Sans";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="https://unpkg.com/katex@0/dist/katex.min.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Mapyta" class="md-header__button md-logo" aria-label="Mapyta" data-md-component="logo">
+      
+  <img src="../../assets/images/logo-dark-mode.svg" alt="Mapyta">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Mapyta
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Marker Clusters
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/egarciamendez/mapyta" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  Mapyta
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../showcase/" class="md-tabs__link">
+        
+  
+  Showcase
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  Tutorial
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../API%20reference/" class="md-tabs__link">
+          
+  
+  API reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Mapyta" class="md-nav__button md-logo" aria-label="Mapyta" data-md-component="logo">
+      
+  <img src="../../assets/images/logo-dark-mode.svg" alt="Mapyta">
+
+    </a>
+    Mapyta
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/egarciamendez/mapyta" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Mapyta
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../showcase/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Showcase
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tutorial
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Tutorial
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../first-map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Your First Map
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../geometries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Lines & Polygons
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../markers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Markers
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tooltips-popups/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tooltips & Popups
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../layers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Feature Groups
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Search Control
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../choropleth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Choropleth Maps
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../heatmaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Heatmaps
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Marker Clusters
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Marker Clusters
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Parameters
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dataframe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dataframes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../geodataframe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GeoPandas Integration
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../open-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Open data (CBS & PDOK)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coordinates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Coordinate Detection
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Map Configuration
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../text-annotations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Text Annotations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Export
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../drawing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Drawing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../animated/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Animated Layers
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../advanced/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Advanced
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../min-zoom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Zoom-dependent Visibility
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  FAQ
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../API%20reference/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API reference
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  API reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../API%20reference/mapyta/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  <code class="doc-symbol doc-symbol-nav doc-symbol-module"></code>mapyta
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  <code class="doc-symbol doc-symbol-nav doc-symbol-module"></code>mapyta
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../API%20reference/mapyta/config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  <code class="doc-symbol doc-symbol-nav doc-symbol-module"></code>config
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../API%20reference/mapyta/coordinates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  <code class="doc-symbol doc-symbol-nav doc-symbol-module"></code>coordinates
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../API%20reference/mapyta/dataframe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  <code class="doc-symbol doc-symbol-nav doc-symbol-module"></code>dataframe
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../API%20reference/mapyta/export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  <code class="doc-symbol doc-symbol-nav doc-symbol-module"></code>export
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../API%20reference/mapyta/geojson/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  <code class="doc-symbol doc-symbol-nav doc-symbol-module"></code>geojson
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../API%20reference/mapyta/map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  <code class="doc-symbol doc-symbol-nav doc-symbol-module"></code>map
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../API%20reference/mapyta/markdown/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  <code class="doc-symbol doc-symbol-nav doc-symbol-module"></code>markdown
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../API%20reference/mapyta/markers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  <code class="doc-symbol doc-symbol-nav doc-symbol-module"></code>markers
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../API%20reference/mapyta/mouse_position/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  <code class="doc-symbol doc-symbol-nav doc-symbol-module"></code>mouse_position
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../API%20reference/mapyta/style/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  <code class="doc-symbol doc-symbol-nav doc-symbol-module"></code>style
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../API%20reference/mapyta/tiles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  <code class="doc-symbol doc-symbol-nav doc-symbol-module"></code>tiles
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Parameters
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  
+  <span class="md-ellipsis">
+    Mapyta
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  
+  <span class="md-ellipsis">
+    Tutorial
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="marker-clusters">Marker Clusters</h1>
+<p>When you have hundreds of markers, the map becomes unreadable at low zoom. Marker clusters group nearby points into numbered bubbles that expand as you zoom in.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="exec-27--__tabbed_1_1" name="exec-27--__tabbed_1" type="radio" /><input id="exec-27--__tabbed_1_2" name="exec-27--__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="exec-27--__tabbed_1_1">Result</label><label for="exec-27--__tabbed_1_2">Source</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><div style="width:100%;"><div style="position:relative;width:100%;height:0;padding-bottom:60%;"><span style="color:#565656">Make this Notebook Trusted to load map: File -> Trust Notebook</span><iframe srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    
+    &lt;meta http-equiv=&quot;content-type&quot; content=&quot;text/html; charset=UTF-8&quot; /&gt;
+    &lt;meta name=&quot;referrer&quot; content=&quot;origin&quot;&gt;
+    &lt;style&gt;.leaflet-control-layers-toggle,.leaflet-control-measure .leaflet-control-measure-toggle{width:26px!important;height:26px!important;background-size:16px 16px!important;}.leaflet-touch .leaflet-control-layers-toggle,.leaflet-touch .leaflet-control-measure .leaflet-control-measure-toggle{width:30px!important;height:30px!important;background-size:18px 18px!important;}.leaflet-control-measure .leaflet-control-measure-toggle{background-color:#fff!important;background-image:url(&quot;data:image/svg+xml,&lt;svg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 24 24&#x27; fill=&#x27;none&#x27; stroke=&#x27;%23333&#x27; stroke-width=&#x27;2&#x27; stroke-linecap=&#x27;round&#x27; stroke-linejoin=&#x27;round&#x27;&gt;&lt;rect x=&#x27;2&#x27; y=&#x27;7&#x27; width=&#x27;20&#x27; height=&#x27;10&#x27; rx=&#x27;1&#x27;/&gt;&lt;path d=&#x27;M7 7v4M12 7v5M17 7v4&#x27;/&gt;&lt;/svg&gt;&quot;)!important;}.leaflet-control-measure{box-shadow:0 1px 5px rgba(0,0,0,0.4)!important;border-radius:5px!important;background:#fff!important;}.leaflet-control-measure .leaflet-control-measure-toggle{border-radius:5px!important;}.leaflet-touch .leaflet-control-measure{box-shadow:none!important;border:2px solid rgba(0,0,0,0.2)!important;background-clip:padding-box!important;}&lt;/style&gt;
+    &lt;script src=&quot;https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://code.jquery.com/jquery-3.7.1.min.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js&quot;&gt;&lt;/script&gt;
+    &lt;script src=&quot;https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js&quot;&gt;&lt;/script&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/css/bootstrap.min.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css&quot;/&gt;
+    
+            &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot; /&gt;
+            &lt;style&gt;
+                #map_9e2c7cee50d6ba82e0cb7092fab4cee3 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            &lt;/style&gt;
+
+            &lt;style&gt;html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            &lt;/style&gt;
+
+            &lt;style&gt;#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            &lt;/style&gt;
+
+            &lt;script&gt;
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            &lt;/script&gt;
+
+        
+    &lt;script src=&quot;https://cdn.jsdelivr.net/gh/ardhi/Leaflet.MousePosition/src/L.Control.MousePosition.min.js&quot;&gt;&lt;/script&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/ardhi/Leaflet.MousePosition/src/L.Control.MousePosition.min.css&quot;/&gt;
+    &lt;script src=&quot;https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js&quot;&gt;&lt;/script&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css&quot;/&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css&quot;/&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    
+    &lt;div style=&quot;position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:1000;background:rgba(255,255,255,0.9);padding:8px 20px;border-radius:6px;font-family:Arial,sans-serif;font-size:16px;font-weight:bold;box-shadow:0 2px 6px rgba(0,0,0,0.3);pointer-events:none;&quot;&gt;Utrecht Cafés&lt;/div&gt;
+    
+            &lt;div class=&quot;folium-map&quot; id=&quot;map_9e2c7cee50d6ba82e0cb7092fab4cee3&quot; &gt;&lt;/div&gt;
+        
+&lt;/body&gt;
+&lt;script&gt;
+    
+    
+            var map_9e2c7cee50d6ba82e0cb7092fab4cee3 = L.map(
+                &quot;map_9e2c7cee50d6ba82e0cb7092fab4cee3&quot;,
+                {
+                    center: [0.0, 0.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  &quot;zoom&quot;: 1,
+  &quot;zoomControl&quot;: true,
+  &quot;preferCanvas&quot;: false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_9e2c7cee50d6ba82e0cb7092fab4cee3);
+
+            
+
+        
+    
+            var tile_layer_4974d0deb321291746a43f8500a3fe58 = L.tileLayer(
+                &quot;https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png&quot;,
+                {
+  &quot;minZoom&quot;: 0,
+  &quot;maxZoom&quot;: 19,
+  &quot;maxNativeZoom&quot;: 19,
+  &quot;noWrap&quot;: false,
+  &quot;attribution&quot;: &quot;CartoDB&quot;,
+  &quot;subdomains&quot;: &quot;abcd&quot;,
+  &quot;detectRetina&quot;: false,
+  &quot;tms&quot;: false,
+  &quot;opacity&quot;: 1,
+}
+
+            );
+        
+    
+            tile_layer_4974d0deb321291746a43f8500a3fe58.addTo(map_9e2c7cee50d6ba82e0cb7092fab4cee3);
+        
+    
+            var mouse_position_b1251d0c69316572356a75f2e46f3c5c = new L.Control.MousePosition(
+                {
+  &quot;position&quot;: &quot;bottomleft&quot;,
+  &quot;separator&quot;: &quot; | &quot;,
+  &quot;emptyString&quot;: &quot;Unavailable&quot;,
+  &quot;lngFirst&quot;: false,
+  &quot;numDigits&quot;: 6,
+  &quot;prefix&quot;: &quot;&quot;,
+}
+            );
+            mouse_position_b1251d0c69316572356a75f2e46f3c5c.options[&quot;latFormatter&quot;] =
+                undefined;
+            mouse_position_b1251d0c69316572356a75f2e46f3c5c.options[&quot;lngFormatter&quot;] =
+                undefined;
+            map_9e2c7cee50d6ba82e0cb7092fab4cee3.addControl(mouse_position_b1251d0c69316572356a75f2e46f3c5c);
+        
+    
+            var marker_cluster_8a1e4d0494cbad57015573e78871e99a = L.markerClusterGroup(
+                {
+}
+            );
+        
+    
+            var marker_fe4dd4bb182469525a907c49fed3a74a = L.marker(
+                [52.08050021510446, 5.125577071938316],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_64444710c0c0ab26975b167d58c97009 = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_fe4dd4bb182469525a907c49fed3a74a.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #1&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_fe4dd4bb182469525a907c49fed3a74a.setIcon(div_icon_64444710c0c0ab26975b167d58c97009);
+            
+    
+            var marker_0c19405132d11088809e217b2f39a251 = L.marker(
+                [52.08446421476298, 5.111001172734765],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_c59f47b46f14c0a55e711f836aeff9c0 = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_0c19405132d11088809e217b2f39a251.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #2&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_0c19405132d11088809e217b2f39a251.setIcon(div_icon_c59f47b46f14c0a55e711f836aeff9c0);
+            
+    
+            var marker_6dd94bb47e0ed98a387a60521d07d73d = L.marker(
+                [52.09353398974846, 5.129458848566561],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_ec99be62472c10bc51a48621a73ec44e = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_6dd94bb47e0ed98a387a60521d07d73d.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #3&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_6dd94bb47e0ed98a387a60521d07d73d.setIcon(div_icon_ec99be62472c10bc51a48621a73ec44e);
+            
+    
+            var marker_66ba23a15ad391ef94bee46882acbcd1 = L.marker(
+                [52.08173877665259, 5.135687182708194],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_98f674dedc90b6beca2c8e3a88740d8d = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_66ba23a15ad391ef94bee46882acbcd1.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #4&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_66ba23a15ad391ef94bee46882acbcd1.setIcon(div_icon_98f674dedc90b6beca2c8e3a88740d8d);
+            
+    
+            var marker_476ab5fb80a006f499cabeb79960c221 = L.marker(
+                [52.08059594438876, 5.116876872787411],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_3fe9efbe1443627234d8feeb5f144df6 = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_476ab5fb80a006f499cabeb79960c221.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #5&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_476ab5fb80a006f499cabeb79960c221.setIcon(div_icon_3fe9efbe1443627234d8feeb5f144df6);
+            
+    
+            var marker_741b92cef92d81659afc1f4c67b63750 = L.marker(
+                [52.09010710576207, 5.108745518992144],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_bf2fb1c0b8b267d8386e0e05e4cc2441 = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_741b92cef92d81659afc1f4c67b63750.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #6&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_741b92cef92d81659afc1f4c67b63750.setIcon(div_icon_bf2fb1c0b8b267d8386e0e05e4cc2441);
+            
+    
+            var marker_09ab58edb71c3fb1356629094df8e781 = L.marker(
+                [52.08397675301374, 5.1010614387873545],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_5597448d453280128a148d972d77f156 = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_09ab58edb71c3fb1356629094df8e781.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #7&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_09ab58edb71c3fb1356629094df8e781.setIcon(div_icon_5597448d453280128a148d972d77f156);
+            
+    
+            var marker_59ae944f6c21cfb93d4c1f42db09e4d8 = L.marker(
+                [52.090898829612065, 5.125995377511181],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_fd6a95e5fc0432c7be1228c824e7b5c7 = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_59ae944f6c21cfb93d4c1f42db09e4d8.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #8&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_59ae944f6c21cfb93d4c1f42db09e4d8.setIcon(div_icon_fd6a95e5fc0432c7be1228c824e7b5c7);
+            
+    
+            var marker_7d9c8cbd397bf8f424ea6d35757142d5 = L.marker(
+                [52.09178531367752, 5.108817624881628],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_43df4be9b1ce4eca42abe1e9982795ca = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_7d9c8cbd397bf8f424ea6d35757142d5.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #9&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_7d9c8cbd397bf8f424ea6d35757142d5.setIcon(div_icon_43df4be9b1ce4eca42abe1e9982795ca);
+            
+    
+            var marker_5bc2df0ca4c826abb3e5a8576ca8b14f = L.marker(
+                [52.080129975193564, 5.132377218267113],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_837f5e269d0df4cb9f5b65d99924b2fe = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_5bc2df0ca4c826abb3e5a8576ca8b14f.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #10&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_5bc2df0ca4c826abb3e5a8576ca8b14f.setIcon(div_icon_837f5e269d0df4cb9f5b65d99924b2fe);
+            
+    
+            var marker_e381eff026bb002ed9f000b2956abc5c = L.marker(
+                [52.09396278789977, 5.132232770073313],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_c41901eddd394ed67a0ddd6cb3c63f4d = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_e381eff026bb002ed9f000b2956abc5c.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #11&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_e381eff026bb002ed9f000b2956abc5c.setIcon(div_icon_c41901eddd394ed67a0ddd6cb3c63f4d);
+            
+    
+            var marker_62ef6aa680fca69d307f89eb15cad3cf = L.marker(
+                [52.08310958999624, 5.11361002066072],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_6835a4144a5f587d9798209ef684decc = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_62ef6aa680fca69d307f89eb15cad3cf.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #12&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_62ef6aa680fca69d307f89eb15cad3cf.setIcon(div_icon_6835a4144a5f587d9798209ef684decc);
+            
+    
+            var marker_e81ba3533c4b12cfce7491e39bcfa0bd = L.marker(
+                [52.08673189090226, 5.1382885228882715],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_afbb2a62d6f9023400b4375d9d4785b7 = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_e81ba3533c4b12cfce7491e39bcfa0bd.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #13&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_e81ba3533c4b12cfce7491e39bcfa0bd.setIcon(div_icon_afbb2a62d6f9023400b4375d9d4785b7);
+            
+    
+            var marker_1652f7e457b654ba72f0d4ba860724da = L.marker(
+                [52.08193432753667, 5.103709833735206],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_c997e1e36802d1c1d5b10de04f8d8da5 = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_1652f7e457b654ba72f0d4ba860724da.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #14&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_1652f7e457b654ba72f0d4ba860724da.setIcon(div_icon_c997e1e36802d1c1d5b10de04f8d8da5);
+            
+    
+            var marker_f1e3f188b4533484b16015c1dea2848a = L.marker(
+                [52.09207452062734, 5.133899774653899],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_859886b7ca5f2c9f0d89d34d56d3f3be = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_f1e3f188b4533484b16015c1dea2848a.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #15&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_f1e3f188b4533484b16015c1dea2848a.setIcon(div_icon_859886b7ca5f2c9f0d89d34d56d3f3be);
+            
+    
+            var marker_811d0b647a6face0803bf3ebfc5dd2ea = L.marker(
+                [52.09459463573388, 5.132285130930975],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_13782e70800458082c37a1f0d7ec2617 = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_811d0b647a6face0803bf3ebfc5dd2ea.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #16&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_811d0b647a6face0803bf3ebfc5dd2ea.setIcon(div_icon_13782e70800458082c37a1f0d7ec2617);
+            
+    
+            var marker_a69f84ddd5c504a903517989c9c828a2 = L.marker(
+                [52.09946231527959, 5.121449123658188],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_741cc4eff7e56f119c8ed6ef4b04f82e = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_a69f84ddd5c504a903517989c9c828a2.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #17&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_a69f84ddd5c504a903517989c9c828a2.setIcon(div_icon_741cc4eff7e56f119c8ed6ef4b04f82e);
+            
+    
+            var marker_cf60efaee3f3dbc9492eec186b03adeb = L.marker(
+                [52.091040812625465, 5.115141375088334],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_647f766a7df3f9529b55871ab19989e4 = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_cf60efaee3f3dbc9492eec186b03adeb.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #18&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_cf60efaee3f3dbc9492eec186b03adeb.setIcon(div_icon_647f766a7df3f9529b55871ab19989e4);
+            
+    
+            var marker_3cd3b185b02118ab7ab4fc42278c2f71 = L.marker(
+                [52.09237039504729, 5.13317618657012],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_bde76956eb3d66a2be27f9b181aab8ff = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_3cd3b185b02118ab7ab4fc42278c2f71.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #19&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_3cd3b185b02118ab7ab4fc42278c2f71.setIcon(div_icon_bde76956eb3d66a2be27f9b181aab8ff);
+            
+    
+            var marker_0616c4cd2bcccf28bdeff271fda404bd = L.marker(
+                [52.09154704290514, 5.134468276012432],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_4d94a246eee3760b19bb694458cb8f9f = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_0616c4cd2bcccf28bdeff271fda404bd.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #20&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_0616c4cd2bcccf28bdeff271fda404bd.setIcon(div_icon_4d94a246eee3760b19bb694458cb8f9f);
+            
+    
+            var marker_fcd3b49812384534362c0523a4b86c17 = L.marker(
+                [52.080916487673115, 5.128182873448597],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_d6bf628d35eb86380d865e94435be4bf = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_fcd3b49812384534362c0523a4b86c17.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #21&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_fcd3b49812384534362c0523a4b86c17.setIcon(div_icon_d6bf628d35eb86380d865e94435be4bf);
+            
+    
+            var marker_43f8f5ff9e8230360b5360148ac82b67 = L.marker(
+                [52.085787759272044, 5.109115931026062],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_ac5b9a156c10e1f4be09fc6df2f03f40 = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_43f8f5ff9e8230360b5360148ac82b67.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #22&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_43f8f5ff9e8230360b5360148ac82b67.setIcon(div_icon_ac5b9a156c10e1f4be09fc6df2f03f40);
+            
+    
+            var marker_b1da6003956d95aeb0453a442f1b7651 = L.marker(
+                [52.084655817727224, 5.103191679076946],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_4ca2a71d5635cd364ae9c5a65d7bf7b7 = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_b1da6003956d95aeb0453a442f1b7651.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #23&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_b1da6003956d95aeb0453a442f1b7651.setIcon(div_icon_4ca2a71d5635cd364ae9c5a65d7bf7b7);
+            
+    
+            var marker_5e65754a39cfdeb5cb20c9af9c107dc7 = L.marker(
+                [52.08555947206221, 5.104040057176389],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_776b8bb995eb32347732d26158696f6b = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_5e65754a39cfdeb5cb20c9af9c107dc7.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #24&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_5e65754a39cfdeb5cb20c9af9c107dc7.setIcon(div_icon_776b8bb995eb32347732d26158696f6b);
+            
+    
+            var marker_ba85d177264751312953f21ccaad8b82 = L.marker(
+                [52.08729664357941, 5.125427377770576],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_6a4273f2d935c4a52a52091e1656bf4b = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_ba85d177264751312953f21ccaad8b82.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #25&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_ba85d177264751312953f21ccaad8b82.setIcon(div_icon_6a4273f2d935c4a52a52091e1656bf4b);
+            
+    
+            var marker_00ac322133de18b78dbff0dd165e0710 = L.marker(
+                [52.08419014061543, 5.1148072386846755],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_d051c91d9e11a2292128e9a49807d4b7 = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_00ac322133de18b78dbff0dd165e0710.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #26&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_00ac322133de18b78dbff0dd165e0710.setIcon(div_icon_d051c91d9e11a2292128e9a49807d4b7);
+            
+    
+            var marker_d8388ff4abae45de660c9b8a94a4755b = L.marker(
+                [52.098733091754255, 5.110679112881964],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_724ca4d6c1630dd2238fad26d0d55045 = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_d8388ff4abae45de660c9b8a94a4755b.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #27&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_d8388ff4abae45de660c9b8a94a4755b.setIcon(div_icon_724ca4d6c1630dd2238fad26d0d55045);
+            
+    
+            var marker_9d0ac9675bf562f5b072997b7b364bdb = L.marker(
+                [52.09218262011334, 5.125921415409864],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_6de87849248242316850e1c15b426b7f = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_9d0ac9675bf562f5b072997b7b364bdb.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #28&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_9d0ac9675bf562f5b072997b7b364bdb.setIcon(div_icon_6de87849248242316850e1c15b426b7f);
+            
+    
+            var marker_6eca5f04b46ca936067d9b7016613846 = L.marker(
+                [52.09458253595901, 5.106845545927924],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_4e79230038b225ec89234e47f41cd73b = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_6eca5f04b46ca936067d9b7016613846.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #29&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_6eca5f04b46ca936067d9b7016613846.setIcon(div_icon_4e79230038b225ec89234e47f41cd73b);
+            
+    
+            var marker_7c4e225a7ac54fe4e23825d04bdab232 = L.marker(
+                [52.087589108835154, 5.106536099750477],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_90861c3b37d7aff6f2eb9b9b738e7b56 = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_7c4e225a7ac54fe4e23825d04bdab232.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #30&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_7c4e225a7ac54fe4e23825d04bdab232.setIcon(div_icon_90861c3b37d7aff6f2eb9b9b738e7b56);
+            
+    
+            var marker_eb5dd1f57f7155cbfe174e692b9c4cb2 = L.marker(
+                [52.09279999519708, 5.139580934025464],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_352979fade2a3b4911878866030e399d = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_eb5dd1f57f7155cbfe174e692b9c4cb2.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #31&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_eb5dd1f57f7155cbfe174e692b9c4cb2.setIcon(div_icon_352979fade2a3b4911878866030e399d);
+            
+    
+            var marker_9d3e63b296f33b7d7fcd319de82f9952 = L.marker(
+                [52.0936922850198, 5.122277989750986],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_3f9db4f1f8f4ce04db6834f9a49fa1fb = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_9d3e63b296f33b7d7fcd319de82f9952.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #32&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_9d3e63b296f33b7d7fcd319de82f9952.setIcon(div_icon_3f9db4f1f8f4ce04db6834f9a49fa1fb);
+            
+    
+            var marker_f3d9e124fa38ef13a1fe4db5f6f10206 = L.marker(
+                [52.09551999823093, 5.133714076807593],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_72feb38afd1596cc7834600c212e282a = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_f3d9e124fa38ef13a1fe4db5f6f10206.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #33&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_f3d9e124fa38ef13a1fe4db5f6f10206.setIcon(div_icon_72feb38afd1596cc7834600c212e282a);
+            
+    
+            var marker_c4b8ea623fc3343a7196194b0faba020 = L.marker(
+                [52.08064200487809, 5.109161922878564],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_d165f7b9d3ba4327f36a8d9c5ff4c17e = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_c4b8ea623fc3343a7196194b0faba020.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #34&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_c4b8ea623fc3343a7196194b0faba020.setIcon(div_icon_d165f7b9d3ba4327f36a8d9c5ff4c17e);
+            
+    
+            var marker_66376d11bf59c40e516fd65b611dce39 = L.marker(
+                [52.085354817519516, 5.112618121922363],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_651cb55010f0efe43615f27ae03744f4 = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_66376d11bf59c40e516fd65b611dce39.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #35&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_66376d11bf59c40e516fd65b611dce39.setIcon(div_icon_651cb55010f0efe43615f27ae03744f4);
+            
+    
+            var marker_71694a2c63a2b97f83ddff02a4bd15d3 = L.marker(
+                [52.098858194286706, 5.108439313743453],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_c7ab9637106bef83630c395844a7e407 = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_71694a2c63a2b97f83ddff02a4bd15d3.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #36&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_71694a2c63a2b97f83ddff02a4bd15d3.setIcon(div_icon_c7ab9637106bef83630c395844a7e407);
+            
+    
+            var marker_9bd5f021ecf3bbf37d9bf740c42cd542 = L.marker(
+                [52.086293557615974, 5.135054705058907],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_aee3b5240bcbdbb8b74ccaec72ff7e3a = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_9bd5f021ecf3bbf37d9bf740c42cd542.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #37&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_9bd5f021ecf3bbf37d9bf740c42cd542.setIcon(div_icon_aee3b5240bcbdbb8b74ccaec72ff7e3a);
+            
+    
+            var marker_efbb83e9e755ef281d9ff476fadaeddd = L.marker(
+                [52.087912638021216, 5.126217546611795],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_daf99adf7eb36bef7cd7cbde3def364b = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_efbb83e9e755ef281d9ff476fadaeddd.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #38&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_efbb83e9e755ef281d9ff476fadaeddd.setIcon(div_icon_daf99adf7eb36bef7cd7cbde3def364b);
+            
+    
+            var marker_8b7ca257820fc5a5600f17bd61874278 = L.marker(
+                [52.089177037051755, 5.136581903589621],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_ed2d710d8d41b9453e2b1cf9ff70cf54 = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_8b7ca257820fc5a5600f17bd61874278.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #39&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_8b7ca257820fc5a5600f17bd61874278.setIcon(div_icon_ed2d710d8d41b9453e2b1cf9ff70cf54);
+            
+    
+            var marker_fa675bc4e3fd11d045170eba972c3bf3 = L.marker(
+                [52.08493255015388, 5.110595206659922],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_251c04ef726fb24f3c1a5f6dc1beba0c = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_fa675bc4e3fd11d045170eba972c3bf3.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #40&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_fa675bc4e3fd11d045170eba972c3bf3.setIcon(div_icon_251c04ef726fb24f3c1a5f6dc1beba0c);
+            
+    
+            var marker_d9a0fc1788883984d55513e0c5670a08 = L.marker(
+                [52.08525483217046, 5.122454725366526],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_b86eade47a4fe30767dff1eb7a5b4d3a = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_d9a0fc1788883984d55513e0c5670a08.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #41&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_d9a0fc1788883984d55513e0c5670a08.setIcon(div_icon_b86eade47a4fe30767dff1eb7a5b4d3a);
+            
+    
+            var marker_c0e2b23f2b1c7408be7eff5484a2dde8 = L.marker(
+                [52.097956457672055, 5.123383439608942],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_f8507d7956735e57978d05ec9404df2c = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_c0e2b23f2b1c7408be7eff5484a2dde8.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #42&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_c0e2b23f2b1c7408be7eff5484a2dde8.setIcon(div_icon_f8507d7956735e57978d05ec9404df2c);
+            
+    
+            var marker_4b21685931b6ca90eb4ddf65ac78f47f = L.marker(
+                [52.08438641518315, 5.115976020205616],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_5e065a2567dc0b6dfea7336a905b2b15 = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_4b21685931b6ca90eb4ddf65ac78f47f.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #43&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_4b21685931b6ca90eb4ddf65ac78f47f.setIcon(div_icon_5e065a2567dc0b6dfea7336a905b2b15);
+            
+    
+            var marker_7b62d29e22457b1d86ee453e70eb0ed1 = L.marker(
+                [52.09019052587353, 5.139901504259805],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_49025d3c1eade3d448756f944b537d48 = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_7b62d29e22457b1d86ee453e70eb0ed1.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #44&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_7b62d29e22457b1d86ee453e70eb0ed1.setIcon(div_icon_49025d3c1eade3d448756f944b537d48);
+            
+    
+            var marker_feb6a6ef2420b1fa9808aac4e39c411d = L.marker(
+                [52.080942327508495, 5.103636376486952],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_a7522fdfda40f895db7ccd1a374317d0 = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_feb6a6ef2420b1fa9808aac4e39c411d.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #45&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_feb6a6ef2420b1fa9808aac4e39c411d.setIcon(div_icon_a7522fdfda40f895db7ccd1a374317d0);
+            
+    
+            var marker_07c00f2d198da091e1220e331c7d093c = L.marker(
+                [52.09254892083406, 5.104385965214027],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_3a3e19d8bf8a5dfd6c6604166f411fe4 = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_07c00f2d198da091e1220e331c7d093c.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #46&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_07c00f2d198da091e1220e331c7d093c.setIcon(div_icon_3a3e19d8bf8a5dfd6c6604166f411fe4);
+            
+    
+            var marker_93915f3f6048e04057f2e776a45f03b7 = L.marker(
+                [52.088443199336, 5.131683174574519],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_80c626e44ee00f34accfce6b5f238059 = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_93915f3f6048e04057f2e776a45f03b7.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #47&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_93915f3f6048e04057f2e776a45f03b7.setIcon(div_icon_80c626e44ee00f34accfce6b5f238059);
+            
+    
+            var marker_3f633c3f756987ef2a23247dcb5e9ad7 = L.marker(
+                [52.08763238573013, 5.102541108246078],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_a60dad932b417b3b1341030ed04fec51 = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_3f633c3f756987ef2a23247dcb5e9ad7.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #48&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_3f633c3f756987ef2a23247dcb5e9ad7.setIcon(div_icon_a60dad932b417b3b1341030ed04fec51);
+            
+    
+            var marker_085b44a0213d701e182e91cdf1e44e93 = L.marker(
+                [52.090582286901984, 5.139844855209604],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_5b15298bcec24136bfe4402a2820edba = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_085b44a0213d701e182e91cdf1e44e93.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #49&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_085b44a0213d701e182e91cdf1e44e93.setIcon(div_icon_5b15298bcec24136bfe4402a2820edba);
+            
+    
+            var marker_f65466366a9548973da1de8deec898a4 = L.marker(
+                [52.09721559404469, 5.138843135104545],
+                {
+}
+            ).addTo(marker_cluster_8a1e4d0494cbad57015573e78871e99a);
+        
+    
+            var div_icon_bf4c4d12775cd3f5d6f548f1aa605947 = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\u2615\u003c/div\u003e\u003c/div\u003e&quot;,
+  &quot;iconSize&quot;: [26, 26],
+  &quot;iconAnchor&quot;: [13, 13],
+  &quot;className&quot;: &quot;empty&quot;,
+});
+        
+    
+            marker_f65466366a9548973da1de8deec898a4.bindTooltip(
+                `&lt;div&gt;
+                     &lt;strong&gt;Café #50&lt;/strong&gt;
+                 &lt;/div&gt;`,
+                {
+  &quot;sticky&quot;: true,
+}
+            );
+        
+    
+                marker_f65466366a9548973da1de8deec898a4.setIcon(div_icon_bf4c4d12775cd3f5d6f548f1aa605947);
+            
+    
+            marker_cluster_8a1e4d0494cbad57015573e78871e99a.addTo(map_9e2c7cee50d6ba82e0cb7092fab4cee3);
+        
+    
+            map_9e2c7cee50d6ba82e0cb7092fab4cee3.fitBounds(
+                [[52.08050021510446, 5.125577071938316], [52.08050021510446, 5.125577071938316], [52.08446421476298, 5.111001172734765], [52.08446421476298, 5.111001172734765], [52.09353398974846, 5.129458848566561], [52.09353398974846, 5.129458848566561], [52.08173877665259, 5.135687182708194], [52.08173877665259, 5.135687182708194], [52.08059594438876, 5.116876872787411], [52.08059594438876, 5.116876872787411], [52.09010710576207, 5.108745518992144], [52.09010710576207, 5.108745518992144], [52.08397675301374, 5.1010614387873545], [52.08397675301374, 5.1010614387873545], [52.090898829612065, 5.125995377511181], [52.090898829612065, 5.125995377511181], [52.09178531367752, 5.108817624881628], [52.09178531367752, 5.108817624881628], [52.080129975193564, 5.132377218267113], [52.080129975193564, 5.132377218267113], [52.09396278789977, 5.132232770073313], [52.09396278789977, 5.132232770073313], [52.08310958999624, 5.11361002066072], [52.08310958999624, 5.11361002066072], [52.08673189090226, 5.1382885228882715], [52.08673189090226, 5.1382885228882715], [52.08193432753667, 5.103709833735206], [52.08193432753667, 5.103709833735206], [52.09207452062734, 5.133899774653899], [52.09207452062734, 5.133899774653899], [52.09459463573388, 5.132285130930975], [52.09459463573388, 5.132285130930975], [52.09946231527959, 5.121449123658188], [52.09946231527959, 5.121449123658188], [52.091040812625465, 5.115141375088334], [52.091040812625465, 5.115141375088334], [52.09237039504729, 5.13317618657012], [52.09237039504729, 5.13317618657012], [52.09154704290514, 5.134468276012432], [52.09154704290514, 5.134468276012432], [52.080916487673115, 5.128182873448597], [52.080916487673115, 5.128182873448597], [52.085787759272044, 5.109115931026062], [52.085787759272044, 5.109115931026062], [52.084655817727224, 5.103191679076946], [52.084655817727224, 5.103191679076946], [52.08555947206221, 5.104040057176389], [52.08555947206221, 5.104040057176389], [52.08729664357941, 5.125427377770576], [52.08729664357941, 5.125427377770576], [52.08419014061543, 5.1148072386846755], [52.08419014061543, 5.1148072386846755], [52.098733091754255, 5.110679112881964], [52.098733091754255, 5.110679112881964], [52.09218262011334, 5.125921415409864], [52.09218262011334, 5.125921415409864], [52.09458253595901, 5.106845545927924], [52.09458253595901, 5.106845545927924], [52.087589108835154, 5.106536099750477], [52.087589108835154, 5.106536099750477], [52.09279999519708, 5.139580934025464], [52.09279999519708, 5.139580934025464], [52.0936922850198, 5.122277989750986], [52.0936922850198, 5.122277989750986], [52.09551999823093, 5.133714076807593], [52.09551999823093, 5.133714076807593], [52.08064200487809, 5.109161922878564], [52.08064200487809, 5.109161922878564], [52.085354817519516, 5.112618121922363], [52.085354817519516, 5.112618121922363], [52.098858194286706, 5.108439313743453], [52.098858194286706, 5.108439313743453], [52.086293557615974, 5.135054705058907], [52.086293557615974, 5.135054705058907], [52.087912638021216, 5.126217546611795], [52.087912638021216, 5.126217546611795], [52.089177037051755, 5.136581903589621], [52.089177037051755, 5.136581903589621], [52.08493255015388, 5.110595206659922], [52.08493255015388, 5.110595206659922], [52.08525483217046, 5.122454725366526], [52.08525483217046, 5.122454725366526], [52.097956457672055, 5.123383439608942], [52.097956457672055, 5.123383439608942], [52.08438641518315, 5.115976020205616], [52.08438641518315, 5.115976020205616], [52.09019052587353, 5.139901504259805], [52.09019052587353, 5.139901504259805], [52.080942327508495, 5.103636376486952], [52.080942327508495, 5.103636376486952], [52.09254892083406, 5.104385965214027], [52.09254892083406, 5.104385965214027], [52.088443199336, 5.131683174574519], [52.088443199336, 5.131683174574519], [52.08763238573013, 5.102541108246078], [52.08763238573013, 5.102541108246078], [52.090582286901984, 5.139844855209604], [52.090582286901984, 5.139844855209604], [52.09721559404469, 5.138843135104545], [52.09721559404469, 5.138843135104545]],
+                {}
+            );
+        
+    
+            tile_layer_4974d0deb321291746a43f8500a3fe58.addTo(map_9e2c7cee50d6ba82e0cb7092fab4cee3);
+        
+    
+                marker_fe4dd4bb182469525a907c49fed3a74a.setIcon(div_icon_64444710c0c0ab26975b167d58c97009);
+            
+    
+                marker_0c19405132d11088809e217b2f39a251.setIcon(div_icon_c59f47b46f14c0a55e711f836aeff9c0);
+            
+    
+                marker_6dd94bb47e0ed98a387a60521d07d73d.setIcon(div_icon_ec99be62472c10bc51a48621a73ec44e);
+            
+    
+                marker_66ba23a15ad391ef94bee46882acbcd1.setIcon(div_icon_98f674dedc90b6beca2c8e3a88740d8d);
+            
+    
+                marker_476ab5fb80a006f499cabeb79960c221.setIcon(div_icon_3fe9efbe1443627234d8feeb5f144df6);
+            
+    
+                marker_741b92cef92d81659afc1f4c67b63750.setIcon(div_icon_bf2fb1c0b8b267d8386e0e05e4cc2441);
+            
+    
+                marker_09ab58edb71c3fb1356629094df8e781.setIcon(div_icon_5597448d453280128a148d972d77f156);
+            
+    
+                marker_59ae944f6c21cfb93d4c1f42db09e4d8.setIcon(div_icon_fd6a95e5fc0432c7be1228c824e7b5c7);
+            
+    
+                marker_7d9c8cbd397bf8f424ea6d35757142d5.setIcon(div_icon_43df4be9b1ce4eca42abe1e9982795ca);
+            
+    
+                marker_5bc2df0ca4c826abb3e5a8576ca8b14f.setIcon(div_icon_837f5e269d0df4cb9f5b65d99924b2fe);
+            
+    
+                marker_e381eff026bb002ed9f000b2956abc5c.setIcon(div_icon_c41901eddd394ed67a0ddd6cb3c63f4d);
+            
+    
+                marker_62ef6aa680fca69d307f89eb15cad3cf.setIcon(div_icon_6835a4144a5f587d9798209ef684decc);
+            
+    
+                marker_e81ba3533c4b12cfce7491e39bcfa0bd.setIcon(div_icon_afbb2a62d6f9023400b4375d9d4785b7);
+            
+    
+                marker_1652f7e457b654ba72f0d4ba860724da.setIcon(div_icon_c997e1e36802d1c1d5b10de04f8d8da5);
+            
+    
+                marker_f1e3f188b4533484b16015c1dea2848a.setIcon(div_icon_859886b7ca5f2c9f0d89d34d56d3f3be);
+            
+    
+                marker_811d0b647a6face0803bf3ebfc5dd2ea.setIcon(div_icon_13782e70800458082c37a1f0d7ec2617);
+            
+    
+                marker_a69f84ddd5c504a903517989c9c828a2.setIcon(div_icon_741cc4eff7e56f119c8ed6ef4b04f82e);
+            
+    
+                marker_cf60efaee3f3dbc9492eec186b03adeb.setIcon(div_icon_647f766a7df3f9529b55871ab19989e4);
+            
+    
+                marker_3cd3b185b02118ab7ab4fc42278c2f71.setIcon(div_icon_bde76956eb3d66a2be27f9b181aab8ff);
+            
+    
+                marker_0616c4cd2bcccf28bdeff271fda404bd.setIcon(div_icon_4d94a246eee3760b19bb694458cb8f9f);
+            
+    
+                marker_fcd3b49812384534362c0523a4b86c17.setIcon(div_icon_d6bf628d35eb86380d865e94435be4bf);
+            
+    
+                marker_43f8f5ff9e8230360b5360148ac82b67.setIcon(div_icon_ac5b9a156c10e1f4be09fc6df2f03f40);
+            
+    
+                marker_b1da6003956d95aeb0453a442f1b7651.setIcon(div_icon_4ca2a71d5635cd364ae9c5a65d7bf7b7);
+            
+    
+                marker_5e65754a39cfdeb5cb20c9af9c107dc7.setIcon(div_icon_776b8bb995eb32347732d26158696f6b);
+            
+    
+                marker_ba85d177264751312953f21ccaad8b82.setIcon(div_icon_6a4273f2d935c4a52a52091e1656bf4b);
+            
+    
+                marker_00ac322133de18b78dbff0dd165e0710.setIcon(div_icon_d051c91d9e11a2292128e9a49807d4b7);
+            
+    
+                marker_d8388ff4abae45de660c9b8a94a4755b.setIcon(div_icon_724ca4d6c1630dd2238fad26d0d55045);
+            
+    
+                marker_9d0ac9675bf562f5b072997b7b364bdb.setIcon(div_icon_6de87849248242316850e1c15b426b7f);
+            
+    
+                marker_6eca5f04b46ca936067d9b7016613846.setIcon(div_icon_4e79230038b225ec89234e47f41cd73b);
+            
+    
+                marker_7c4e225a7ac54fe4e23825d04bdab232.setIcon(div_icon_90861c3b37d7aff6f2eb9b9b738e7b56);
+            
+    
+                marker_eb5dd1f57f7155cbfe174e692b9c4cb2.setIcon(div_icon_352979fade2a3b4911878866030e399d);
+            
+    
+                marker_9d3e63b296f33b7d7fcd319de82f9952.setIcon(div_icon_3f9db4f1f8f4ce04db6834f9a49fa1fb);
+            
+    
+                marker_f3d9e124fa38ef13a1fe4db5f6f10206.setIcon(div_icon_72feb38afd1596cc7834600c212e282a);
+            
+    
+                marker_c4b8ea623fc3343a7196194b0faba020.setIcon(div_icon_d165f7b9d3ba4327f36a8d9c5ff4c17e);
+            
+    
+                marker_66376d11bf59c40e516fd65b611dce39.setIcon(div_icon_651cb55010f0efe43615f27ae03744f4);
+            
+    
+                marker_71694a2c63a2b97f83ddff02a4bd15d3.setIcon(div_icon_c7ab9637106bef83630c395844a7e407);
+            
+    
+                marker_9bd5f021ecf3bbf37d9bf740c42cd542.setIcon(div_icon_aee3b5240bcbdbb8b74ccaec72ff7e3a);
+            
+    
+                marker_efbb83e9e755ef281d9ff476fadaeddd.setIcon(div_icon_daf99adf7eb36bef7cd7cbde3def364b);
+            
+    
+                marker_8b7ca257820fc5a5600f17bd61874278.setIcon(div_icon_ed2d710d8d41b9453e2b1cf9ff70cf54);
+            
+    
+                marker_fa675bc4e3fd11d045170eba972c3bf3.setIcon(div_icon_251c04ef726fb24f3c1a5f6dc1beba0c);
+            
+    
+                marker_d9a0fc1788883984d55513e0c5670a08.setIcon(div_icon_b86eade47a4fe30767dff1eb7a5b4d3a);
+            
+    
+                marker_c0e2b23f2b1c7408be7eff5484a2dde8.setIcon(div_icon_f8507d7956735e57978d05ec9404df2c);
+            
+    
+                marker_4b21685931b6ca90eb4ddf65ac78f47f.setIcon(div_icon_5e065a2567dc0b6dfea7336a905b2b15);
+            
+    
+                marker_7b62d29e22457b1d86ee453e70eb0ed1.setIcon(div_icon_49025d3c1eade3d448756f944b537d48);
+            
+    
+                marker_feb6a6ef2420b1fa9808aac4e39c411d.setIcon(div_icon_a7522fdfda40f895db7ccd1a374317d0);
+            
+    
+                marker_07c00f2d198da091e1220e331c7d093c.setIcon(div_icon_3a3e19d8bf8a5dfd6c6604166f411fe4);
+            
+    
+                marker_93915f3f6048e04057f2e776a45f03b7.setIcon(div_icon_80c626e44ee00f34accfce6b5f238059);
+            
+    
+                marker_3f633c3f756987ef2a23247dcb5e9ad7.setIcon(div_icon_a60dad932b417b3b1341030ed04fec51);
+            
+    
+                marker_085b44a0213d701e182e91cdf1e44e93.setIcon(div_icon_5b15298bcec24136bfe4402a2820edba);
+            
+    
+                marker_f65466366a9548973da1de8deec898a4.setIcon(div_icon_bf4c4d12775cd3f5d6f548f1aa605947);
+            
+    
+            marker_cluster_8a1e4d0494cbad57015573e78871e99a.addTo(map_9e2c7cee50d6ba82e0cb7092fab4cee3);
+        
+    
+            map_9e2c7cee50d6ba82e0cb7092fab4cee3.fitBounds(
+                [[52.08050021510446, 5.125577071938316], [52.08050021510446, 5.125577071938316], [52.08446421476298, 5.111001172734765], [52.08446421476298, 5.111001172734765], [52.09353398974846, 5.129458848566561], [52.09353398974846, 5.129458848566561], [52.08173877665259, 5.135687182708194], [52.08173877665259, 5.135687182708194], [52.08059594438876, 5.116876872787411], [52.08059594438876, 5.116876872787411], [52.09010710576207, 5.108745518992144], [52.09010710576207, 5.108745518992144], [52.08397675301374, 5.1010614387873545], [52.08397675301374, 5.1010614387873545], [52.090898829612065, 5.125995377511181], [52.090898829612065, 5.125995377511181], [52.09178531367752, 5.108817624881628], [52.09178531367752, 5.108817624881628], [52.080129975193564, 5.132377218267113], [52.080129975193564, 5.132377218267113], [52.09396278789977, 5.132232770073313], [52.09396278789977, 5.132232770073313], [52.08310958999624, 5.11361002066072], [52.08310958999624, 5.11361002066072], [52.08673189090226, 5.1382885228882715], [52.08673189090226, 5.1382885228882715], [52.08193432753667, 5.103709833735206], [52.08193432753667, 5.103709833735206], [52.09207452062734, 5.133899774653899], [52.09207452062734, 5.133899774653899], [52.09459463573388, 5.132285130930975], [52.09459463573388, 5.132285130930975], [52.09946231527959, 5.121449123658188], [52.09946231527959, 5.121449123658188], [52.091040812625465, 5.115141375088334], [52.091040812625465, 5.115141375088334], [52.09237039504729, 5.13317618657012], [52.09237039504729, 5.13317618657012], [52.09154704290514, 5.134468276012432], [52.09154704290514, 5.134468276012432], [52.080916487673115, 5.128182873448597], [52.080916487673115, 5.128182873448597], [52.085787759272044, 5.109115931026062], [52.085787759272044, 5.109115931026062], [52.084655817727224, 5.103191679076946], [52.084655817727224, 5.103191679076946], [52.08555947206221, 5.104040057176389], [52.08555947206221, 5.104040057176389], [52.08729664357941, 5.125427377770576], [52.08729664357941, 5.125427377770576], [52.08419014061543, 5.1148072386846755], [52.08419014061543, 5.1148072386846755], [52.098733091754255, 5.110679112881964], [52.098733091754255, 5.110679112881964], [52.09218262011334, 5.125921415409864], [52.09218262011334, 5.125921415409864], [52.09458253595901, 5.106845545927924], [52.09458253595901, 5.106845545927924], [52.087589108835154, 5.106536099750477], [52.087589108835154, 5.106536099750477], [52.09279999519708, 5.139580934025464], [52.09279999519708, 5.139580934025464], [52.0936922850198, 5.122277989750986], [52.0936922850198, 5.122277989750986], [52.09551999823093, 5.133714076807593], [52.09551999823093, 5.133714076807593], [52.08064200487809, 5.109161922878564], [52.08064200487809, 5.109161922878564], [52.085354817519516, 5.112618121922363], [52.085354817519516, 5.112618121922363], [52.098858194286706, 5.108439313743453], [52.098858194286706, 5.108439313743453], [52.086293557615974, 5.135054705058907], [52.086293557615974, 5.135054705058907], [52.087912638021216, 5.126217546611795], [52.087912638021216, 5.126217546611795], [52.089177037051755, 5.136581903589621], [52.089177037051755, 5.136581903589621], [52.08493255015388, 5.110595206659922], [52.08493255015388, 5.110595206659922], [52.08525483217046, 5.122454725366526], [52.08525483217046, 5.122454725366526], [52.097956457672055, 5.123383439608942], [52.097956457672055, 5.123383439608942], [52.08438641518315, 5.115976020205616], [52.08438641518315, 5.115976020205616], [52.09019052587353, 5.139901504259805], [52.09019052587353, 5.139901504259805], [52.080942327508495, 5.103636376486952], [52.080942327508495, 5.103636376486952], [52.09254892083406, 5.104385965214027], [52.09254892083406, 5.104385965214027], [52.088443199336, 5.131683174574519], [52.088443199336, 5.131683174574519], [52.08763238573013, 5.102541108246078], [52.08763238573013, 5.102541108246078], [52.090582286901984, 5.139844855209604], [52.090582286901984, 5.139844855209604], [52.09721559404469, 5.138843135104545], [52.09721559404469, 5.138843135104545]],
+                {}
+            );
+        
+&lt;/script&gt;
+&lt;/html&gt;" style="position:absolute;width:100%;height:100%;left:0;top:0;border:none !important;" allowfullscreen webkitallowfullscreen mozallowfullscreen></iframe></div></div>
+</p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">shapely.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mapyta</span><span class="w"> </span><span class="kn">import</span> <span class="n">Map</span>
+
+<span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">cafes</span> <span class="o">=</span> <span class="p">[</span><span class="n">Point</span><span class="p">(</span><span class="mf">5.12</span> <span class="o">+</span> <span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="o">-</span><span class="mf">0.02</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">),</span> <span class="mf">52.09</span> <span class="o">+</span> <span class="n">random</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="o">-</span><span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">))</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">50</span><span class="p">)]</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"☕"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">50</span>
+<span class="n">tooltips</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"**Café #</span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">**"</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">50</span><span class="p">)]</span>
+
+<span class="n">m</span> <span class="o">=</span> <span class="n">Map</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">"Utrecht Cafés"</span><span class="p">)</span>
+<span class="n">m</span><span class="o">.</span><span class="n">add_marker_cluster</span><span class="p">(</span><span class="n">points</span><span class="o">=</span><span class="n">cafes</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="n">labels</span><span class="p">,</span> <span class="n">tooltips</span><span class="o">=</span><span class="n">tooltips</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Cafés"</span><span class="p">)</span>
+
+<span class="n">m</span><span class="o">.</span><span class="n">to_html</span><span class="p">(</span><span class="s2">"clusters.html"</span><span class="p">)</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<p>At low zoom you'll see cluster bubbles with counts. Zoom in and they split into individual ☕ markers.</p>
+<h2 id="parameters">Parameters</h2>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>points</code></td>
+<td>List of Shapely <code>Point</code> objects</td>
+</tr>
+<tr>
+<td><code>labels</code></td>
+<td>Marker text per point (emoji, text, or FA icon name)</td>
+</tr>
+<tr>
+<td><code>tooltips</code></td>
+<td>Markdown tooltip per point</td>
+</tr>
+<tr>
+<td><code>popups</code></td>
+<td>Markdown popup per point</td>
+</tr>
+<tr>
+<td><code>captions</code></td>
+<td>Text label below each marker</td>
+</tr>
+<tr>
+<td><code>marker_style</code></td>
+<td>CSS dict applied to all markers</td>
+</tr>
+<tr>
+<td><code>caption_style</code></td>
+<td>CSS dict for captions</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>Cluster group name</td>
+</tr>
+<tr>
+<td><code>min_zoom</code></td>
+<td>Zoom level at which markers appear individually</td>
+</tr>
+<tr>
+<td><code>popup_style</code></td>
+<td><code>PopupStyle</code> or dict for popup dimensions</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../heatmaps/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Heatmaps">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Heatmaps
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../dataframe/" class="md-footer__link md-footer__link--next" aria-label="Next: Dataframes">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Dataframes
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      2026 &copy; Mapyta - Enrique García
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://www.linkedin.com/in/engarcia/" target="_blank" rel="noopener" title="www.linkedin.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zM102.2 96a38.5 38.5 0 1 1 0 77 38.5 38.5 0 1 1 0-77m282.1 320h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/egarciamendez/mapyta" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5v52c0 15 12.5 23.5 27.5 17.5C441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5v-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+          
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.annotate","content.code.copy","content.code.select","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.tracking","navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.path","navigation.indexes","toc.follow","navigation.top","navigation.footer","search.highlight","search.share","search.suggest","announce.dismiss"],"redirect":"../../redirect.json","search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
+      
+        <script src="../../assets/javascripts/katex.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/katex.min.js"></script>
+      
+        <script src="https://unpkg.com/katex@0/dist/contrib/auto-render.min.js"></script>
+      
+        <script src="../../assets/javascripts/open_in_new_tab.js"></script>
+      
+    
+  </body>
+</html>
