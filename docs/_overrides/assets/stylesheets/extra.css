@@ -95,3 +95,24 @@
 .md-source {
     color: var(--md-primary-bg-color);
 }
+
+/* Zensical styles the search button for a light header; on the brown one it needs white text and a darker field. */
+.md-header .md-search__button {
+    color: var(--md-primary-bg-color);
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+.md-header .md-search__button:focus,
+.md-header .md-search__button:hover {
+    color: var(--md-primary-bg-color);
+    background-color: rgba(0, 0, 0, 0.45);
+}
+
+.md-header .md-search__button::before {
+    background-color: var(--md-primary-bg-color);
+}
+
+.md-header .md-search__button::after {
+    color: var(--md-primary-fg-color);
+    background: rgba(255, 255, 255, 0.9);
+}
