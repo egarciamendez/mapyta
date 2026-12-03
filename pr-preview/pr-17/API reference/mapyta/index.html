@@ -10415,9 +10415,9 @@ take that layer's hover and swallow a pan started on top of the label.</p>
 <span class="sd">    """</span>
     <span class="n">cfg</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_config</span>
     <span class="n">max_native_zoom</span> <span class="o">=</span> <span class="n">cfg</span><span class="o">.</span><span class="n">max_native_zoom</span> <span class="k">if</span> <span class="n">cfg</span><span class="o">.</span><span class="n">max_native_zoom</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">cfg</span><span class="o">.</span><span class="n">max_zoom</span>
-    <span class="n">provider</span> <span class="o">=</span> <span class="n">TILE_PROVIDERS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">())</span>
+    <span class="n">provider</span> <span class="o">=</span> <span class="n">resolve_provider</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">cfg</span><span class="o">.</span><span class="n">carto_api_key</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span> <span class="k">if</span> <span class="n">tiles</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
     <span class="n">display_name</span> <span class="o">=</span> <span class="n">name</span>
-    <span class="k">if</span> <span class="n">provider</span> <span class="ow">and</span> <span class="n">tiles</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">provider</span><span class="p">:</span>
         <span class="n">tiles</span> <span class="o">=</span> <span class="n">provider</span><span class="p">[</span><span class="s2">"tiles"</span><span class="p">]</span>
         <span class="n">attribution</span> <span class="o">=</span> <span class="n">attribution</span> <span class="ow">or</span> <span class="n">provider</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"attr"</span><span class="p">)</span>
         <span class="n">display_name</span> <span class="o">=</span> <span class="n">provider</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"name"</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
@@ -12878,7 +12878,7 @@ image at <code>width * 2</code> × <code>height * 2</code> pixels. Defaults to <
 
   &lt;span class=&quot;doc doc-labels&quot;&gt;
       &lt;small class=&quot;doc doc-label doc-label-module-attribute&quot;&gt;&lt;code&gt;module-attribute&lt;/code&gt;&lt;/small&gt;
-  &lt;/span&gt;" href="tiles/#mapyta.tiles.TileProviderKey">TileProviderKey</a></span> <span class="o">|</span> <span class="n"><span title="str">str</span></span><span class="p">]</span> <span class="o">=</span> <span class="s2">"cartodb_positron"</span><span class="p">,</span>
+  &lt;/span&gt;" href="tiles/#mapyta.tiles.TileProviderKey">TileProviderKey</a></span> <span class="o">|</span> <span class="n"><span title="str">str</span></span><span class="p">]</span> <span class="o">=</span> <span class="s2">"openstreetmap"</span><span class="p">,</span>
     <span class="n">zoom_start</span><span class="p">:</span> <span class="n"><span title="int">int</span></span> <span class="o">=</span> <span class="mi">12</span><span class="p">,</span>
     <span class="n">min_zoom</span><span class="p">:</span> <span class="n"><span title="int">int</span></span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
     <span class="n">max_zoom</span><span class="p">:</span> <span class="n"><span title="int">int</span></span> <span class="o">=</span> <span class="mi">19</span><span class="p">,</span>
@@ -12893,6 +12893,7 @@ image at <code>width * 2</code> × <code>height * 2</code> pixels. Defaults to <
     <span class="n">home_button</span><span class="p">:</span> <span class="n"><span title="bool">bool</span></span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
     <span class="n">mouse_position</span><span class="p">:</span> <span class="n"><span title="bool">bool</span></span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
     <span class="n">mouse_position_crs</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="n">carto_api_key</span><span class="p">:</span> <span class="n"><span title="str">str</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span>
 </code></pre></div>
 
@@ -12918,11 +12919,11 @@ image at <code>width * 2</code> × <code>height * 2</code> pixels. Defaults to <
   &lt;span class=&quot;doc doc-labels&quot;&gt;
       &lt;small class=&quot;doc doc-label doc-label-module-attribute&quot;&gt;&lt;code&gt;module-attribute&lt;/code&gt;&lt;/small&gt;
   &lt;/span&gt;" href="tiles/#mapyta.tiles.TileProviderKey">TileProviderKey</a> | <span title="str">str</span>]</code>, default:
-                  <code>&#39;cartodb_positron&#39;</code>
+                  <code>&#39;openstreetmap&#39;</code>
 )
           –
           <div class="doc-md-description">
-            <p>Built-in provider key (e.g. <code>"cartodb_positron"</code>) or a raw tile
+            <p>Built-in provider key (e.g. <code>"openstreetmap"</code>) or a raw tile
 URL string.  Pass a list to add multiple base layers (use
 :meth:<code>Map.add_layer_control</code> to toggle between them).
 Built-in keys are auto-completed by IDEs; arbitrary URLs are also
@@ -13084,6 +13085,18 @@ top-right, above the measure control when both are enabled.</p>
             <p>CRS for the cursor-coordinate readout, e.g. <code>"EPSG:28992"</code> for
 Dutch RD New.  <code>None</code> (default) shows WGS84 lat/lon.  Ignored
 when <code>mouse_position</code> is <code>False</code>.</p>
+          </div>
+        </li>
+        <li class="doc-section-item field-body">
+            <b><code>carto_api_key</code></b>
+              (<code><span title="str">str</span> | None</code>, default:
+                  <code>None</code>
+)
+          –
+          <div class="doc-md-description">
+            <p>CARTO basemaps API key for the <code>cartodb_*</code> tile layers.  CARTO
+shows an "API key required" watermark on tiles requested without
+one; a free key is available at https://carto.com/basemaps/apikey.</p>
           </div>
         </li>
     </ul>
@@ -13328,8 +13341,8 @@ parameters on any <code>add_*</code> method.</p>
 
                   <details class="mkdocstrings-source">
                     <summary>Source code in <code>mapyta/config.py</code></summary>
-                    <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">274</span>
-<span class="normal">275</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">js</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+                    <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">279</span>
+<span class="normal">280</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">js</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
     <span class="bp">self</span><span class="o">.</span><span class="n">js</span> <span class="o">=</span> <span class="n">js</span>
 </code></pre></div></td></tr></table></div>
                   </details>

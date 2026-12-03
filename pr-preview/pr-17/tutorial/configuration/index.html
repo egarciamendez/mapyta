@@ -991,6 +991,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Available tile providers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#carto-api-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        CARTO API key
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stadia-maps" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Stadia Maps
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1773,6 +1801,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Available tile providers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#carto-api-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        CARTO API key
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stadia-maps" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Stadia Maps
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1966,7 +2022,7 @@
             &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot; /&gt;
             &lt;style&gt;
-                #map_6b0f3dfe6be374282bb737953953590c {
+                #map_d6ec82a396571a769d92bdacb90b8739 {
                     position: relative;
                     width: 100.0%;
                     height: 100.0%;
@@ -2010,16 +2066,16 @@
 &lt;/head&gt;
 &lt;body&gt;
     
-    &lt;div style=&quot;position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:1000;background:rgba(255,255,255,0.9);padding:8px 20px;border-radius:6px;font-family:Arial,sans-serif;font-size:16px;font-weight:bold;box-shadow:0 2px 6px rgba(0,0,0,0.3);pointer-events:none;&quot;&gt;Dark Mode&lt;/div&gt;
+    &lt;div style=&quot;position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:1000;background:rgba(255,255,255,0.9);padding:8px 20px;border-radius:6px;font-family:Arial,sans-serif;font-size:16px;font-weight:bold;box-shadow:0 2px 6px rgba(0,0,0,0.3);pointer-events:none;&quot;&gt;Gray Canvas&lt;/div&gt;
     
-            &lt;div class=&quot;folium-map&quot; id=&quot;map_6b0f3dfe6be374282bb737953953590c&quot; &gt;&lt;/div&gt;
+            &lt;div class=&quot;folium-map&quot; id=&quot;map_d6ec82a396571a769d92bdacb90b8739&quot; &gt;&lt;/div&gt;
         
 &lt;/body&gt;
 &lt;script&gt;
     
     
-            var map_6b0f3dfe6be374282bb737953953590c = L.map(
-                &quot;map_6b0f3dfe6be374282bb737953953590c&quot;,
+            var map_d6ec82a396571a769d92bdacb90b8739 = L.map(
+                &quot;map_d6ec82a396571a769d92bdacb90b8739&quot;,
                 {
                     center: [0.0, 0.0],
                     crs: L.CRS.EPSG3857,
@@ -2031,21 +2087,21 @@
 
                 }
             );
-            L.control.scale().addTo(map_6b0f3dfe6be374282bb737953953590c);
+            L.control.scale().addTo(map_d6ec82a396571a769d92bdacb90b8739);
 
             
 
         
     
-            var tile_layer_28193b0bb7ef0b7900bdafaae51ab1f4 = L.tileLayer(
-                &quot;https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png&quot;,
+            var tile_layer_57c9bae6740ff361c5d7bd1157fd2434 = L.tileLayer(
+                &quot;https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}&quot;,
                 {
   &quot;minZoom&quot;: 0,
   &quot;maxZoom&quot;: 19,
   &quot;maxNativeZoom&quot;: 19,
   &quot;noWrap&quot;: false,
-  &quot;attribution&quot;: &quot;CartoDB&quot;,
-  &quot;subdomains&quot;: &quot;abcd&quot;,
+  &quot;attribution&quot;: &quot;Esri Light Gray Canvas&quot;,
+  &quot;subdomains&quot;: &quot;abc&quot;,
   &quot;detectRetina&quot;: false,
   &quot;tms&quot;: false,
   &quot;opacity&quot;: 1,
@@ -2054,7 +2110,7 @@
             );
         
     
-            tile_layer_28193b0bb7ef0b7900bdafaae51ab1f4.addTo(map_6b0f3dfe6be374282bb737953953590c);
+            tile_layer_57c9bae6740ff361c5d7bd1157fd2434.addTo(map_d6ec82a396571a769d92bdacb90b8739);
         
     
             L.control.fullscreen(
@@ -2064,15 +2120,15 @@
   &quot;titleCancel&quot;: &quot;Exit Full Screen&quot;,
   &quot;forceSeparateButton&quot;: false,
 }
-            ).addTo(map_6b0f3dfe6be374282bb737953953590c);
+            ).addTo(map_d6ec82a396571a769d92bdacb90b8739);
         
     
-            var tile_layer_af1232199e5a248ee4942e5ad98499fc = L.tileLayer(
+            var tile_layer_65cdea04a6cd3aada6330c373cd32993 = L.tileLayer(
                 &quot;https://tile.openstreetmap.org/{z}/{x}/{y}.png&quot;,
                 {&quot;attribution&quot;: &quot;\u0026copy; \u003ca href=\&quot;https://www.openstreetmap.org/copyright\&quot;\u003eOpenStreetMap\u003c/a\u003e contributors&quot;, &quot;detect_retina&quot;: false, &quot;max_native_zoom&quot;: 19, &quot;max_zoom&quot;: 19, &quot;min_zoom&quot;: 0, &quot;no_wrap&quot;: false, &quot;opacity&quot;: 1, &quot;subdomains&quot;: &quot;abc&quot;, &quot;tms&quot;: false}
             );
-            var mini_map_3443170ad36b51329ee2b6959bc7df67 = new L.Control.MiniMap(
-                tile_layer_af1232199e5a248ee4942e5ad98499fc,
+            var mini_map_f5d8f9bf14ae979bd12a196376d0ed3d = new L.Control.MiniMap(
+                tile_layer_65cdea04a6cd3aada6330c373cd32993,
                 {
   &quot;position&quot;: &quot;bottomright&quot;,
   &quot;width&quot;: 150,
@@ -2087,10 +2143,10 @@
   &quot;minimized&quot;: false,
 }
             );
-            map_6b0f3dfe6be374282bb737953953590c.addControl(mini_map_3443170ad36b51329ee2b6959bc7df67);
+            map_d6ec82a396571a769d92bdacb90b8739.addControl(mini_map_f5d8f9bf14ae979bd12a196376d0ed3d);
         
     
-            var measure_control_b8738e718a56858166e24d8db2125547 = new L.Control.Measure(
+            var measure_control_eaf267a18db8a6949430695b31220702 = new L.Control.Measure(
                 {
   &quot;position&quot;: &quot;topright&quot;,
   &quot;primaryLengthUnit&quot;: &quot;meters&quot;,
@@ -2098,7 +2154,7 @@
   &quot;primaryAreaUnit&quot;: &quot;sqmeters&quot;,
   &quot;secondaryAreaUnit&quot;: &quot;acres&quot;,
 });
-            map_6b0f3dfe6be374282bb737953953590c.addControl(measure_control_b8738e718a56858166e24d8db2125547);
+            map_d6ec82a396571a769d92bdacb90b8739.addControl(measure_control_eaf267a18db8a6949430695b31220702);
 
             // Workaround for using this plugin with Leaflet&gt;=1.8.0
             // https://github.com/ljagis/leaflet-measure/issues/171
@@ -2117,7 +2173,7 @@
 
         
     
-            var mouse_position_1b587a9bcb806a022a86811d544dc114 = new L.Control.MousePosition(
+            var mouse_position_4bbe493f9a4f154bd75c72fa4ca9aa3a = new L.Control.MousePosition(
                 {
   &quot;position&quot;: &quot;bottomleft&quot;,
   &quot;separator&quot;: &quot; | &quot;,
@@ -2127,31 +2183,31 @@
   &quot;prefix&quot;: &quot;&quot;,
 }
             );
-            mouse_position_1b587a9bcb806a022a86811d544dc114.options[&quot;latFormatter&quot;] =
+            mouse_position_4bbe493f9a4f154bd75c72fa4ca9aa3a.options[&quot;latFormatter&quot;] =
                 undefined;
-            mouse_position_1b587a9bcb806a022a86811d544dc114.options[&quot;lngFormatter&quot;] =
+            mouse_position_4bbe493f9a4f154bd75c72fa4ca9aa3a.options[&quot;lngFormatter&quot;] =
                 undefined;
-            map_6b0f3dfe6be374282bb737953953590c.addControl(mouse_position_1b587a9bcb806a022a86811d544dc114);
+            map_d6ec82a396571a769d92bdacb90b8739.addControl(mouse_position_4bbe493f9a4f154bd75c72fa4ca9aa3a);
         
     
-            var marker_29e00c8c5cfd4d0cc2e70d471fb47626 = L.marker(
+            var marker_2a7299234630ae5a550688129c2b68df = L.marker(
                 [52.0908, 5.1213],
                 {
 }
-            ).addTo(map_6b0f3dfe6be374282bb737953953590c);
+            ).addTo(map_d6ec82a396571a769d92bdacb90b8739);
         
     
-            var div_icon_0e0ccb328963ac74777474d55c9baa56 = L.divIcon({
-  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\ud83c\udf03\u003c/div\u003e\u003c/div\u003e&quot;,
+            var div_icon_d4bc046bbadb83d1865452700275130b = L.divIcon({
+  &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\ud83d\udccd\u003c/div\u003e\u003c/div\u003e&quot;,
   &quot;iconSize&quot;: [26, 26],
   &quot;iconAnchor&quot;: [13, 13],
   &quot;className&quot;: &quot;empty&quot;,
 });
         
     
-            marker_29e00c8c5cfd4d0cc2e70d471fb47626.bindTooltip(
+            marker_2a7299234630ae5a550688129c2b68df.bindTooltip(
                 `&lt;div&gt;
-                     &lt;strong&gt;Night Utrecht&lt;/strong&gt;
+                     &lt;strong&gt;Utrecht&lt;/strong&gt;
                  &lt;/div&gt;`,
                 {
   &quot;sticky&quot;: true,
@@ -2159,22 +2215,22 @@
             );
         
     
-                marker_29e00c8c5cfd4d0cc2e70d471fb47626.setIcon(div_icon_0e0ccb328963ac74777474d55c9baa56);
+                marker_2a7299234630ae5a550688129c2b68df.setIcon(div_icon_d4bc046bbadb83d1865452700275130b);
             
     
-            map_6b0f3dfe6be374282bb737953953590c.fitBounds(
+            map_d6ec82a396571a769d92bdacb90b8739.fitBounds(
                 [[52.0908, 5.1213], [52.0908, 5.1213]],
                 {}
             );
         
     
-            tile_layer_28193b0bb7ef0b7900bdafaae51ab1f4.addTo(map_6b0f3dfe6be374282bb737953953590c);
+            tile_layer_57c9bae6740ff361c5d7bd1157fd2434.addTo(map_d6ec82a396571a769d92bdacb90b8739);
         
     
-                marker_29e00c8c5cfd4d0cc2e70d471fb47626.setIcon(div_icon_0e0ccb328963ac74777474d55c9baa56);
+                marker_2a7299234630ae5a550688129c2b68df.setIcon(div_icon_d4bc046bbadb83d1865452700275130b);
             
     
-            map_6b0f3dfe6be374282bb737953953590c.fitBounds(
+            map_d6ec82a396571a769d92bdacb90b8739.fitBounds(
                 [[52.0908, 5.1213], [52.0908, 5.1213]],
                 {}
             );
@@ -2188,7 +2244,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">mapyta</span><span class="w"> </span><span class="kn">import</span> <span class="n">Map</span><span class="p">,</span> <span class="n">MapConfig</span>
 
 <span class="n">config</span> <span class="o">=</span> <span class="n">MapConfig</span><span class="p">(</span>
-    <span class="n">tile_layer</span><span class="o">=</span><span class="s2">"cartodb_dark"</span><span class="p">,</span>
+    <span class="n">tile_layer</span><span class="o">=</span><span class="s2">"esri_gray"</span><span class="p">,</span>
     <span class="n">zoom_start</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span>
     <span class="n">fullscreen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
     <span class="n">minimap</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
@@ -2196,10 +2252,10 @@
     <span class="n">mouse_position</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
 <span class="p">)</span>
 
-<span class="n">m</span> <span class="o">=</span> <span class="n">Map</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">"Dark Mode"</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">)</span>
-<span class="n">m</span><span class="o">.</span><span class="n">add_point</span><span class="p">(</span><span class="n">Point</span><span class="p">(</span><span class="mf">5.1213</span><span class="p">,</span> <span class="mf">52.0908</span><span class="p">),</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"🌃"</span><span class="p">,</span> <span class="n">tooltip</span><span class="o">=</span><span class="s2">"**Night Utrecht**"</span><span class="p">)</span>
+<span class="n">m</span> <span class="o">=</span> <span class="n">Map</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">"Gray Canvas"</span><span class="p">,</span> <span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">)</span>
+<span class="n">m</span><span class="o">.</span><span class="n">add_point</span><span class="p">(</span><span class="n">Point</span><span class="p">(</span><span class="mf">5.1213</span><span class="p">,</span> <span class="mf">52.0908</span><span class="p">),</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"📍"</span><span class="p">,</span> <span class="n">tooltip</span><span class="o">=</span><span class="s2">"**Utrecht**"</span><span class="p">)</span>
 
-<span class="n">m</span><span class="o">.</span><span class="n">to_html</span><span class="p">(</span><span class="s2">"dark_mode.html"</span><span class="p">)</span>
+<span class="n">m</span><span class="o">.</span><span class="n">to_html</span><span class="p">(</span><span class="s2">"gray_canvas.html"</span><span class="p">)</span>
 </code></pre></div>
 </div>
 </div>
@@ -2216,7 +2272,7 @@
 <tbody>
 <tr>
 <td><code>tile_layer</code></td>
-<td><code>"cartodb_positron"</code></td>
+<td><code>"openstreetmap"</code></td>
 <td>Tile provider key or list of keys</td>
 </tr>
 <tr>
@@ -2289,6 +2345,11 @@
 <td><code>None</code></td>
 <td>CRS for the cursor readout, e.g. <code>"EPSG:28992"</code> for RD New. <code>None</code> shows WGS84 lat/lon. Ignored when <code>mouse_position</code> is <code>False</code>.</td>
 </tr>
+<tr>
+<td><code>carto_api_key</code></td>
+<td><code>None</code></td>
+<td>CARTO basemaps API key for the <code>cartodb_*</code> tile layers, see <a href="#carto-api-key">CARTO API key</a></td>
+</tr>
 </tbody>
 </table>
 <h2 id="available-tile-providers">Available tile providers</h2>
@@ -2297,83 +2358,115 @@
 <tr>
 <th>Key</th>
 <th>Description</th>
+<th>Needs</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>openstreetmap</code></td>
-<td>Default OpenStreetMap</td>
+<td>OpenStreetMap (default)</td>
+<td></td>
 </tr>
 <tr>
 <td><code>cartodb_positron</code></td>
-<td>Light, minimal CartoDB (default)</td>
+<td>Light, minimal CartoDB</td>
+<td><a href="#carto-api-key">CARTO API key</a></td>
 </tr>
 <tr>
 <td><code>cartodb_dark</code></td>
 <td>Dark CartoDB</td>
+<td><a href="#carto-api-key">CARTO API key</a></td>
 </tr>
 <tr>
 <td><code>cartodb_voyager</code></td>
 <td>CartoDB Voyager, colourful, detailed</td>
+<td><a href="#carto-api-key">CARTO API key</a></td>
 </tr>
 <tr>
 <td><code>esri_satellite</code></td>
 <td>Esri satellite imagery</td>
+<td></td>
 </tr>
 <tr>
 <td><code>esri_topo</code></td>
 <td>Esri topographic</td>
+<td></td>
 </tr>
 <tr>
 <td><code>esri_streets</code></td>
 <td>Esri street map</td>
+<td></td>
 </tr>
 <tr>
 <td><code>esri_gray</code></td>
 <td>Esri light gray canvas</td>
+<td></td>
 </tr>
 <tr>
 <td><code>esri_ocean</code></td>
 <td>Esri ocean basemap</td>
+<td></td>
 </tr>
 <tr>
 <td><code>opentopomap</code></td>
 <td>OpenTopoMap, topographic with contour lines</td>
+<td></td>
 </tr>
 <tr>
 <td><code>stamen_terrain</code></td>
 <td>Stamen terrain with hillshading</td>
+<td><a href="#stadia-maps">Stadia Maps account</a></td>
 </tr>
 <tr>
 <td><code>stamen_toner</code></td>
 <td>Stamen high-contrast B&amp;W</td>
+<td><a href="#stadia-maps">Stadia Maps account</a></td>
 </tr>
 <tr>
 <td><code>stamen_watercolor</code></td>
 <td>Stamen watercolor, artistic style</td>
+<td><a href="#stadia-maps">Stadia Maps account</a></td>
 </tr>
 <tr>
 <td><code>stadia_alidade</code></td>
 <td>Stadia Alidade Smooth, clean, light</td>
+<td><a href="#stadia-maps">Stadia Maps account</a></td>
 </tr>
 <tr>
 <td><code>stadia_dark</code></td>
 <td>Stadia Alidade Dark, modern dark theme</td>
+<td><a href="#stadia-maps">Stadia Maps account</a></td>
 </tr>
 <tr>
 <td><code>kadaster_brt</code></td>
 <td>Dutch Kadaster topographic</td>
+<td></td>
 </tr>
 <tr>
 <td><code>kadaster_luchtfoto</code></td>
 <td>Dutch Kadaster aerial photos</td>
+<td></td>
 </tr>
 <tr>
 <td><code>kadaster_grijs</code></td>
 <td>Dutch Kadaster greyscale</td>
+<td></td>
 </tr>
 </tbody>
 </table>
+<h3 id="carto-api-key">CARTO API key</h3>
+<p>CARTO serves its basemaps only with an API key; without one, every tile shows an "API key required" watermark and mapyta
+warns when you pick a <code>cartodb_*</code> layer. A key is free for limited use: request one at
+<a href="https://carto.com/basemaps/apikey">carto.com/basemaps/apikey</a> and pass it in the config. mapyta adds it to the CARTO
+tile URLs, also for layers added later with <code>add_tile_layer()</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">mapyta</span><span class="w"> </span><span class="kn">import</span> <span class="n">Map</span><span class="p">,</span> <span class="n">MapConfig</span>
+
+<span class="n">m</span> <span class="o">=</span> <span class="n">Map</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="n">MapConfig</span><span class="p">(</span><span class="n">tile_layer</span><span class="o">=</span><span class="s2">"cartodb_positron"</span><span class="p">,</span> <span class="n">carto_api_key</span><span class="o">=</span><span class="s2">"your-carto-key"</span><span class="p">))</span>
+</code></pre></div>
+<h3 id="stadia-maps">Stadia Maps</h3>
+<p>The <code>stamen_*</code> and <code>stadia_*</code> tiles are served by Stadia Maps. They work without setup on <code>localhost</code>. On a website,
+Stadia Maps refuses the tiles unless the site's domain is registered in a Stadia Maps account, or the tile URL carries a
+Stadia Maps API key. See <a href="https://docs.stadiamaps.com/authentication/">Stadia Maps authentication</a>.</p>
 <h2 id="zooming-beyond-native-tile-resolution">Zooming beyond native tile resolution</h2>
 <p>Every tile provider has a maximum zoom level at which it actually serves tiles. OpenStreetMap, for example, caps at zoom
 19. If <code>max_zoom</code> is set higher than that, Leaflet requests tiles that don't exist and renders blank gray placeholders
@@ -2404,7 +2497,7 @@ that level, Leaflet upscales the last available tile rather than showing a blank
             &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot; /&gt;
             &lt;style&gt;
-                #map_f95bb06b721aea7fbc9de113f9a28020 {
+                #map_228a96d9a03814d96275d3f000c39cd9 {
                     position: relative;
                     width: 100.0%;
                     height: 100.0%;
@@ -2444,14 +2537,14 @@ that level, Leaflet upscales the last available tile rather than showing a blank
     
     &lt;div style=&quot;position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:1000;background:rgba(255,255,255,0.9);padding:8px 20px;border-radius:6px;font-family:Arial,sans-serif;font-size:16px;font-weight:bold;box-shadow:0 2px 6px rgba(0,0,0,0.3);pointer-events:none;&quot;&gt;Zooming beyond native resolution&lt;/div&gt;
     
-            &lt;div class=&quot;folium-map&quot; id=&quot;map_f95bb06b721aea7fbc9de113f9a28020&quot; &gt;&lt;/div&gt;
+            &lt;div class=&quot;folium-map&quot; id=&quot;map_228a96d9a03814d96275d3f000c39cd9&quot; &gt;&lt;/div&gt;
         
 &lt;/body&gt;
 &lt;script&gt;
     
     
-            var map_f95bb06b721aea7fbc9de113f9a28020 = L.map(
-                &quot;map_f95bb06b721aea7fbc9de113f9a28020&quot;,
+            var map_228a96d9a03814d96275d3f000c39cd9 = L.map(
+                &quot;map_228a96d9a03814d96275d3f000c39cd9&quot;,
                 {
                     center: [52.09, 5.121],
                     crs: L.CRS.EPSG3857,
@@ -2463,13 +2556,13 @@ that level, Leaflet upscales the last available tile rather than showing a blank
 
                 }
             );
-            L.control.scale().addTo(map_f95bb06b721aea7fbc9de113f9a28020);
+            L.control.scale().addTo(map_228a96d9a03814d96275d3f000c39cd9);
 
             
 
         
     
-            var tile_layer_bad55956be2e9e3eee0bdee672155268 = L.tileLayer(
+            var tile_layer_e53fd8f57b2b0fb304a972de0097f66a = L.tileLayer(
                 &quot;https://tile.openstreetmap.org/{z}/{x}/{y}.png&quot;,
                 {
   &quot;minZoom&quot;: 0,
@@ -2486,10 +2579,10 @@ that level, Leaflet upscales the last available tile rather than showing a blank
             );
         
     
-            tile_layer_bad55956be2e9e3eee0bdee672155268.addTo(map_f95bb06b721aea7fbc9de113f9a28020);
+            tile_layer_e53fd8f57b2b0fb304a972de0097f66a.addTo(map_228a96d9a03814d96275d3f000c39cd9);
         
     
-            var mouse_position_269283c301e68375a84a7b7428acd618 = new L.Control.MousePosition(
+            var mouse_position_84b3445f7b6e66f33e747975b2f017a9 = new L.Control.MousePosition(
                 {
   &quot;position&quot;: &quot;bottomleft&quot;,
   &quot;separator&quot;: &quot; | &quot;,
@@ -2499,21 +2592,21 @@ that level, Leaflet upscales the last available tile rather than showing a blank
   &quot;prefix&quot;: &quot;&quot;,
 }
             );
-            mouse_position_269283c301e68375a84a7b7428acd618.options[&quot;latFormatter&quot;] =
+            mouse_position_84b3445f7b6e66f33e747975b2f017a9.options[&quot;latFormatter&quot;] =
                 undefined;
-            mouse_position_269283c301e68375a84a7b7428acd618.options[&quot;lngFormatter&quot;] =
+            mouse_position_84b3445f7b6e66f33e747975b2f017a9.options[&quot;lngFormatter&quot;] =
                 undefined;
-            map_f95bb06b721aea7fbc9de113f9a28020.addControl(mouse_position_269283c301e68375a84a7b7428acd618);
+            map_228a96d9a03814d96275d3f000c39cd9.addControl(mouse_position_84b3445f7b6e66f33e747975b2f017a9);
         
     
-            var marker_cfff4a88638d18ad0f5a74a2fb8cd024 = L.marker(
+            var marker_6aa9062d292d47eab9972aeef3281327 = L.marker(
                 [52.0908, 5.1213],
                 {
 }
-            ).addTo(map_f95bb06b721aea7fbc9de113f9a28020);
+            ).addTo(map_228a96d9a03814d96275d3f000c39cd9);
         
     
-            var div_icon_b26b544a6856d37750f54bcf1306c00a = L.divIcon({
+            var div_icon_139453477e455fd4930f955d79e27d09 = L.divIcon({
   &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\ud83d\udccd\u003c/div\u003e\u003c/div\u003e&quot;,
   &quot;iconSize&quot;: [26, 26],
   &quot;iconAnchor&quot;: [13, 13],
@@ -2521,7 +2614,7 @@ that level, Leaflet upscales the last available tile rather than showing a blank
 });
         
     
-            marker_cfff4a88638d18ad0f5a74a2fb8cd024.bindTooltip(
+            marker_6aa9062d292d47eab9972aeef3281327.bindTooltip(
                 `&lt;div&gt;
                      &lt;strong&gt;Dom Tower&lt;/strong&gt;
                  &lt;/div&gt;`,
@@ -2531,13 +2624,13 @@ that level, Leaflet upscales the last available tile rather than showing a blank
             );
         
     
-                marker_cfff4a88638d18ad0f5a74a2fb8cd024.setIcon(div_icon_b26b544a6856d37750f54bcf1306c00a);
+                marker_6aa9062d292d47eab9972aeef3281327.setIcon(div_icon_139453477e455fd4930f955d79e27d09);
             
     
-            tile_layer_bad55956be2e9e3eee0bdee672155268.addTo(map_f95bb06b721aea7fbc9de113f9a28020);
+            tile_layer_e53fd8f57b2b0fb304a972de0097f66a.addTo(map_228a96d9a03814d96275d3f000c39cd9);
         
     
-                marker_cfff4a88638d18ad0f5a74a2fb8cd024.setIcon(div_icon_b26b544a6856d37750f54bcf1306c00a);
+                marker_6aa9062d292d47eab9972aeef3281327.setIcon(div_icon_139453477e455fd4930f955d79e27d09);
             
 &lt;/script&gt;
 &lt;/html&gt;" style="position:absolute;width:100%;height:100%;left:0;top:0;border:none !important;" allowfullscreen webkitallowfullscreen mozallowfullscreen></iframe></div></div>
@@ -2595,7 +2688,7 @@ serves.</p>
             &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot; /&gt;
             &lt;style&gt;
-                #map_1ce5f9cf62c7950002fd5d59fca83d59 {
+                #map_c428b82649933f34104bd294ed4d67c3 {
                     position: relative;
                     width: 100.0%;
                     height: 100.0%;
@@ -2635,14 +2728,14 @@ serves.</p>
     
     &lt;div style=&quot;position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:1000;background:rgba(255,255,255,0.9);padding:8px 20px;border-radius:6px;font-family:Arial,sans-serif;font-size:16px;font-weight:bold;box-shadow:0 2px 6px rgba(0,0,0,0.3);pointer-events:none;&quot;&gt;Multiple Tile Layers&lt;/div&gt;
     
-            &lt;div class=&quot;folium-map&quot; id=&quot;map_1ce5f9cf62c7950002fd5d59fca83d59&quot; &gt;&lt;/div&gt;
+            &lt;div class=&quot;folium-map&quot; id=&quot;map_c428b82649933f34104bd294ed4d67c3&quot; &gt;&lt;/div&gt;
         
 &lt;/body&gt;
 &lt;script&gt;
     
     
-            var map_1ce5f9cf62c7950002fd5d59fca83d59 = L.map(
-                &quot;map_1ce5f9cf62c7950002fd5d59fca83d59&quot;,
+            var map_c428b82649933f34104bd294ed4d67c3 = L.map(
+                &quot;map_c428b82649933f34104bd294ed4d67c3&quot;,
                 {
                     center: [0.0, 0.0],
                     crs: L.CRS.EPSG3857,
@@ -2654,21 +2747,21 @@ serves.</p>
 
                 }
             );
-            L.control.scale().addTo(map_1ce5f9cf62c7950002fd5d59fca83d59);
+            L.control.scale().addTo(map_c428b82649933f34104bd294ed4d67c3);
 
             
 
         
     
-            var tile_layer_05f8acb8774fc99746e9ddcdb89ca346 = L.tileLayer(
-                &quot;https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png&quot;,
+            var tile_layer_0789aa2bbbcd2cdb79ba9bf3014a9c27 = L.tileLayer(
+                &quot;https://tile.openstreetmap.org/{z}/{x}/{y}.png&quot;,
                 {
   &quot;minZoom&quot;: 0,
   &quot;maxZoom&quot;: 19,
   &quot;maxNativeZoom&quot;: 19,
   &quot;noWrap&quot;: false,
-  &quot;attribution&quot;: &quot;CartoDB&quot;,
-  &quot;subdomains&quot;: &quot;abcd&quot;,
+  &quot;attribution&quot;: &quot;OpenStreetMap&quot;,
+  &quot;subdomains&quot;: &quot;abc&quot;,
   &quot;detectRetina&quot;: false,
   &quot;tms&quot;: false,
   &quot;opacity&quot;: 1,
@@ -2677,18 +2770,18 @@ serves.</p>
             );
         
     
-            tile_layer_05f8acb8774fc99746e9ddcdb89ca346.addTo(map_1ce5f9cf62c7950002fd5d59fca83d59);
+            tile_layer_0789aa2bbbcd2cdb79ba9bf3014a9c27.addTo(map_c428b82649933f34104bd294ed4d67c3);
         
     
-            var tile_layer_ccdd23c9d373a105015352735ecc3fd5 = L.tileLayer(
-                &quot;https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png&quot;,
+            var tile_layer_c66eb7460431f0310dcf047237a0396c = L.tileLayer(
+                &quot;https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}&quot;,
                 {
   &quot;minZoom&quot;: 0,
   &quot;maxZoom&quot;: 19,
   &quot;maxNativeZoom&quot;: 19,
   &quot;noWrap&quot;: false,
-  &quot;attribution&quot;: &quot;CartoDB&quot;,
-  &quot;subdomains&quot;: &quot;abcd&quot;,
+  &quot;attribution&quot;: &quot;Esri Light Gray Canvas&quot;,
+  &quot;subdomains&quot;: &quot;abc&quot;,
   &quot;detectRetina&quot;: false,
   &quot;tms&quot;: false,
   &quot;opacity&quot;: 1,
@@ -2697,7 +2790,7 @@ serves.</p>
             );
         
     
-            var tile_layer_c07444a0e4fff31245c7668542c86755 = L.tileLayer(
+            var tile_layer_4b6a43b6fb0194b612b076032a0975aa = L.tileLayer(
                 &quot;https://service.pdok.nl/brt/achtergrondkaart/wmts/v2_0/standaard/EPSG:3857/{z}/{x}/{y}.png&quot;,
                 {
   &quot;minZoom&quot;: 0,
@@ -2714,7 +2807,7 @@ serves.</p>
             );
         
     
-            var mouse_position_eee62b5cf5849498b114a8335e71a50a = new L.Control.MousePosition(
+            var mouse_position_832befaf53fc4a29068e923fda763561 = new L.Control.MousePosition(
                 {
   &quot;position&quot;: &quot;bottomleft&quot;,
   &quot;separator&quot;: &quot; | &quot;,
@@ -2724,21 +2817,21 @@ serves.</p>
   &quot;prefix&quot;: &quot;&quot;,
 }
             );
-            mouse_position_eee62b5cf5849498b114a8335e71a50a.options[&quot;latFormatter&quot;] =
+            mouse_position_832befaf53fc4a29068e923fda763561.options[&quot;latFormatter&quot;] =
                 undefined;
-            mouse_position_eee62b5cf5849498b114a8335e71a50a.options[&quot;lngFormatter&quot;] =
+            mouse_position_832befaf53fc4a29068e923fda763561.options[&quot;lngFormatter&quot;] =
                 undefined;
-            map_1ce5f9cf62c7950002fd5d59fca83d59.addControl(mouse_position_eee62b5cf5849498b114a8335e71a50a);
+            map_c428b82649933f34104bd294ed4d67c3.addControl(mouse_position_832befaf53fc4a29068e923fda763561);
         
     
-            var marker_b709ee0ecbbc4f99f2f28c355364a24a = L.marker(
+            var marker_e6c97fb764d7cb51e59e2ec07c1bd810 = L.marker(
                 [52.0908, 5.1213],
                 {
 }
-            ).addTo(map_1ce5f9cf62c7950002fd5d59fca83d59);
+            ).addTo(map_c428b82649933f34104bd294ed4d67c3);
         
     
-            var div_icon_dcbba9133f6de5eb2b45c3bd637ac1de = L.divIcon({
+            var div_icon_a1c352577ca9f8ce6dc3a01e975dbf9e = L.divIcon({
   &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\ud83d\udccd\u003c/div\u003e\u003c/div\u003e&quot;,
   &quot;iconSize&quot;: [26, 26],
   &quot;iconAnchor&quot;: [13, 13],
@@ -2746,7 +2839,7 @@ serves.</p>
 });
         
     
-            marker_b709ee0ecbbc4f99f2f28c355364a24a.bindTooltip(
+            marker_e6c97fb764d7cb51e59e2ec07c1bd810.bindTooltip(
                 `&lt;div&gt;
                      &lt;strong&gt;Utrecht&lt;/strong&gt;
                  &lt;/div&gt;`,
@@ -2756,31 +2849,31 @@ serves.</p>
             );
         
     
-                marker_b709ee0ecbbc4f99f2f28c355364a24a.setIcon(div_icon_dcbba9133f6de5eb2b45c3bd637ac1de);
+                marker_e6c97fb764d7cb51e59e2ec07c1bd810.setIcon(div_icon_a1c352577ca9f8ce6dc3a01e975dbf9e);
             
     
-            var layer_control_2ef19efc0c2bb5a3b4b0c144923c4eed_layers = {
+            var layer_control_57e6c2e664d965ba9ef89797abf841bf_layers = {
                 base_layers : {
-                    &quot;CartoDB Positron&quot; : tile_layer_05f8acb8774fc99746e9ddcdb89ca346,
-                    &quot;CartoDB Dark&quot; : tile_layer_ccdd23c9d373a105015352735ecc3fd5,
-                    &quot;Kadaster BRT&quot; : tile_layer_c07444a0e4fff31245c7668542c86755,
+                    &quot;OpenStreetMap&quot; : tile_layer_0789aa2bbbcd2cdb79ba9bf3014a9c27,
+                    &quot;Esri Gray&quot; : tile_layer_c66eb7460431f0310dcf047237a0396c,
+                    &quot;Kadaster BRT&quot; : tile_layer_4b6a43b6fb0194b612b076032a0975aa,
                 },
                 overlays :  {
                 },
             };
-            let layer_control_2ef19efc0c2bb5a3b4b0c144923c4eed = L.control.layers(
-                layer_control_2ef19efc0c2bb5a3b4b0c144923c4eed_layers.base_layers,
-                layer_control_2ef19efc0c2bb5a3b4b0c144923c4eed_layers.overlays,
+            let layer_control_57e6c2e664d965ba9ef89797abf841bf = L.control.layers(
+                layer_control_57e6c2e664d965ba9ef89797abf841bf_layers.base_layers,
+                layer_control_57e6c2e664d965ba9ef89797abf841bf_layers.overlays,
                 {
   &quot;position&quot;: &quot;topright&quot;,
   &quot;collapsed&quot;: false,
   &quot;autoZIndex&quot;: true,
 }
-            ).addTo(map_1ce5f9cf62c7950002fd5d59fca83d59);
+            ).addTo(map_c428b82649933f34104bd294ed4d67c3);
 
         
     
-            map_1ce5f9cf62c7950002fd5d59fca83d59.fitBounds(
+            map_c428b82649933f34104bd294ed4d67c3.fitBounds(
                 [[52.0908, 5.1213], [52.0908, 5.1213]],
                 {}
             );
@@ -2796,7 +2889,7 @@ serves.</p>
 <span class="n">m</span> <span class="o">=</span> <span class="n">Map</span><span class="p">(</span>
     <span class="n">title</span><span class="o">=</span><span class="s2">"Multiple Tile Layers"</span><span class="p">,</span>
     <span class="n">config</span><span class="o">=</span><span class="n">MapConfig</span><span class="p">(</span>
-        <span class="n">tile_layer</span><span class="o">=</span><span class="p">[</span><span class="s2">"cartodb_positron"</span><span class="p">,</span> <span class="s2">"cartodb_dark"</span><span class="p">,</span> <span class="s2">"kadaster_brt"</span><span class="p">],</span>
+        <span class="n">tile_layer</span><span class="o">=</span><span class="p">[</span><span class="s2">"openstreetmap"</span><span class="p">,</span> <span class="s2">"esri_gray"</span><span class="p">,</span> <span class="s2">"kadaster_brt"</span><span class="p">],</span>
     <span class="p">),</span>
 <span class="p">)</span>
 <span class="n">m</span><span class="o">.</span><span class="n">add_point</span><span class="p">(</span><span class="n">Point</span><span class="p">(</span><span class="mf">5.1213</span><span class="p">,</span> <span class="mf">52.0908</span><span class="p">),</span> <span class="n">marker</span><span class="o">=</span><span class="s2">"📍"</span><span class="p">,</span> <span class="n">tooltip</span><span class="o">=</span><span class="s2">"**Utrecht**"</span><span class="p">)</span>
@@ -2808,7 +2901,7 @@ serves.</p>
 <p>The first layer in the list is shown by default. You can also add layers after construction with <code>add_tile_layer()</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="n">m</span> <span class="o">=</span> <span class="n">Map</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">"Multiple Tile Layers"</span><span class="p">)</span>
 <span class="n">m</span><span class="o">.</span><span class="n">add_tile_layer</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"esri_satellite"</span><span class="p">)</span>
-<span class="n">m</span><span class="o">.</span><span class="n">add_tile_layer</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"cartodb_dark"</span><span class="p">)</span>
+<span class="n">m</span><span class="o">.</span><span class="n">add_tile_layer</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"kadaster_brt"</span><span class="p">)</span>
 <span class="n">m</span><span class="o">.</span><span class="n">add_layer_control</span><span class="p">(</span><span class="n">collapsed</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 </code></pre></div>
 <h2 id="reset-view-button">Reset-view button</h2>
@@ -2838,7 +2931,7 @@ or the data bounds Mapyta auto-fitted.</p>
             &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot; /&gt;
             &lt;style&gt;
-                #map_dfc9ca0e6c5c7f25b19cacee61772925 {
+                #map_2dc889b82300c2b2f2c79084f3e80ced {
                     position: relative;
                     width: 100.0%;
                     height: 100.0%;
@@ -2880,14 +2973,14 @@ or the data bounds Mapyta auto-fitted.</p>
     
     &lt;div style=&quot;position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:1000;background:rgba(255,255,255,0.9);padding:8px 20px;border-radius:6px;font-family:Arial,sans-serif;font-size:16px;font-weight:bold;box-shadow:0 2px 6px rgba(0,0,0,0.3);pointer-events:none;&quot;&gt;Reset view&lt;/div&gt;
     
-            &lt;div class=&quot;folium-map&quot; id=&quot;map_dfc9ca0e6c5c7f25b19cacee61772925&quot; &gt;&lt;/div&gt;
+            &lt;div class=&quot;folium-map&quot; id=&quot;map_2dc889b82300c2b2f2c79084f3e80ced&quot; &gt;&lt;/div&gt;
         
 &lt;/body&gt;
 &lt;script&gt;
     
     
-            var map_dfc9ca0e6c5c7f25b19cacee61772925 = L.map(
-                &quot;map_dfc9ca0e6c5c7f25b19cacee61772925&quot;,
+            var map_2dc889b82300c2b2f2c79084f3e80ced = L.map(
+                &quot;map_2dc889b82300c2b2f2c79084f3e80ced&quot;,
                 {
                     center: [52.09, 5.121],
                     crs: L.CRS.EPSG3857,
@@ -2899,21 +2992,21 @@ or the data bounds Mapyta auto-fitted.</p>
 
                 }
             );
-            L.control.scale().addTo(map_dfc9ca0e6c5c7f25b19cacee61772925);
+            L.control.scale().addTo(map_2dc889b82300c2b2f2c79084f3e80ced);
 
             
 
         
     
-            var tile_layer_044f71d794d21437a3e1977ec0f8206d = L.tileLayer(
-                &quot;https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png&quot;,
+            var tile_layer_e5c79d2141a3121d58c6a8b021a02869 = L.tileLayer(
+                &quot;https://tile.openstreetmap.org/{z}/{x}/{y}.png&quot;,
                 {
   &quot;minZoom&quot;: 0,
   &quot;maxZoom&quot;: 19,
   &quot;maxNativeZoom&quot;: 19,
   &quot;noWrap&quot;: false,
-  &quot;attribution&quot;: &quot;CartoDB&quot;,
-  &quot;subdomains&quot;: &quot;abcd&quot;,
+  &quot;attribution&quot;: &quot;OpenStreetMap&quot;,
+  &quot;subdomains&quot;: &quot;abc&quot;,
   &quot;detectRetina&quot;: false,
   &quot;tms&quot;: false,
   &quot;opacity&quot;: 1,
@@ -2922,11 +3015,11 @@ or the data bounds Mapyta auto-fitted.</p>
             );
         
     
-            tile_layer_044f71d794d21437a3e1977ec0f8206d.addTo(map_dfc9ca0e6c5c7f25b19cacee61772925);
+            tile_layer_e5c79d2141a3121d58c6a8b021a02869.addTo(map_2dc889b82300c2b2f2c79084f3e80ced);
         
     
-    var home_button_control_5793d548a8184d57dc66f9e34891857e = L.control({position: &quot;topright&quot;});
-    home_button_control_5793d548a8184d57dc66f9e34891857e.onAdd = function() {
+    var home_button_control_c5199af35bf3e669e98b4ebaf90bef40 = L.control({position: &quot;topright&quot;});
+    home_button_control_c5199af35bf3e669e98b4ebaf90bef40.onAdd = function() {
         var div = L.DomUtil.create(&#x27;div&#x27;, &#x27;leaflet-bar&#x27;);
         var btn = L.DomUtil.create(&#x27;a&#x27;, &#x27;&#x27;, div);
         btn.href = &#x27;#&#x27;;
@@ -2936,21 +3029,21 @@ or the data bounds Mapyta auto-fitted.</p>
         btn.onclick = function(e) {
             e.preventDefault();
             e.stopPropagation();
-            var home = map_dfc9ca0e6c5c7f25b19cacee61772925._mapytaHome;
-            if (home) { map_dfc9ca0e6c5c7f25b19cacee61772925.setView(home.center, home.zoom); }
+            var home = map_2dc889b82300c2b2f2c79084f3e80ced._mapytaHome;
+            if (home) { map_2dc889b82300c2b2f2c79084f3e80ced.setView(home.center, home.zoom); }
         };
         L.DomEvent.disableClickPropagation(div);
         return div;
     };
-    home_button_control_5793d548a8184d57dc66f9e34891857e.addTo(map_dfc9ca0e6c5c7f25b19cacee61772925);
+    home_button_control_c5199af35bf3e669e98b4ebaf90bef40.addTo(map_2dc889b82300c2b2f2c79084f3e80ced);
     document.addEventListener(&#x27;DOMContentLoaded&#x27;, function() {
-        map_dfc9ca0e6c5c7f25b19cacee61772925._mapytaHome = {
-            center: map_dfc9ca0e6c5c7f25b19cacee61772925.getCenter(),
-            zoom: map_dfc9ca0e6c5c7f25b19cacee61772925.getZoom()
+        map_2dc889b82300c2b2f2c79084f3e80ced._mapytaHome = {
+            center: map_2dc889b82300c2b2f2c79084f3e80ced.getCenter(),
+            zoom: map_2dc889b82300c2b2f2c79084f3e80ced.getZoom()
         };
     });
     
-            var measure_control_c5acf6084a2a2fb8a8832d6133b2dd45 = new L.Control.Measure(
+            var measure_control_c85f6cc670da323249bf1d808638c4de = new L.Control.Measure(
                 {
   &quot;position&quot;: &quot;topright&quot;,
   &quot;primaryLengthUnit&quot;: &quot;meters&quot;,
@@ -2958,7 +3051,7 @@ or the data bounds Mapyta auto-fitted.</p>
   &quot;primaryAreaUnit&quot;: &quot;sqmeters&quot;,
   &quot;secondaryAreaUnit&quot;: &quot;acres&quot;,
 });
-            map_dfc9ca0e6c5c7f25b19cacee61772925.addControl(measure_control_c5acf6084a2a2fb8a8832d6133b2dd45);
+            map_2dc889b82300c2b2f2c79084f3e80ced.addControl(measure_control_c85f6cc670da323249bf1d808638c4de);
 
             // Workaround for using this plugin with Leaflet&gt;=1.8.0
             // https://github.com/ljagis/leaflet-measure/issues/171
@@ -2977,7 +3070,7 @@ or the data bounds Mapyta auto-fitted.</p>
 
         
     
-            var mouse_position_7fd5ffaa53306ffd46ae465dfa455b78 = new L.Control.MousePosition(
+            var mouse_position_c12d842a195af1ae068773079338d2c3 = new L.Control.MousePosition(
                 {
   &quot;position&quot;: &quot;bottomleft&quot;,
   &quot;separator&quot;: &quot; | &quot;,
@@ -2987,21 +3080,21 @@ or the data bounds Mapyta auto-fitted.</p>
   &quot;prefix&quot;: &quot;&quot;,
 }
             );
-            mouse_position_7fd5ffaa53306ffd46ae465dfa455b78.options[&quot;latFormatter&quot;] =
+            mouse_position_c12d842a195af1ae068773079338d2c3.options[&quot;latFormatter&quot;] =
                 undefined;
-            mouse_position_7fd5ffaa53306ffd46ae465dfa455b78.options[&quot;lngFormatter&quot;] =
+            mouse_position_c12d842a195af1ae068773079338d2c3.options[&quot;lngFormatter&quot;] =
                 undefined;
-            map_dfc9ca0e6c5c7f25b19cacee61772925.addControl(mouse_position_7fd5ffaa53306ffd46ae465dfa455b78);
+            map_2dc889b82300c2b2f2c79084f3e80ced.addControl(mouse_position_c12d842a195af1ae068773079338d2c3);
         
     
-            var marker_1d8a73efbebb77253388fff942636ad5 = L.marker(
+            var marker_f26716f4466de076f0dc24afe53470ae = L.marker(
                 [52.0908, 5.1213],
                 {
 }
-            ).addTo(map_dfc9ca0e6c5c7f25b19cacee61772925);
+            ).addTo(map_2dc889b82300c2b2f2c79084f3e80ced);
         
     
-            var div_icon_8fd7f9b0d66247bf19bbc501a469271e = L.divIcon({
+            var div_icon_bfdcc1e0464e52aad101e5dfa5ac0ab1 = L.divIcon({
   &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\ud83d\udccd\u003c/div\u003e\u003c/div\u003e&quot;,
   &quot;iconSize&quot;: [26, 26],
   &quot;iconAnchor&quot;: [13, 13],
@@ -3009,7 +3102,7 @@ or the data bounds Mapyta auto-fitted.</p>
 });
         
     
-            marker_1d8a73efbebb77253388fff942636ad5.bindTooltip(
+            marker_f26716f4466de076f0dc24afe53470ae.bindTooltip(
                 `&lt;div&gt;
                      &lt;strong&gt;Dom Tower&lt;/strong&gt;
                  &lt;/div&gt;`,
@@ -3019,13 +3112,13 @@ or the data bounds Mapyta auto-fitted.</p>
             );
         
     
-                marker_1d8a73efbebb77253388fff942636ad5.setIcon(div_icon_8fd7f9b0d66247bf19bbc501a469271e);
+                marker_f26716f4466de076f0dc24afe53470ae.setIcon(div_icon_bfdcc1e0464e52aad101e5dfa5ac0ab1);
             
     
-            tile_layer_044f71d794d21437a3e1977ec0f8206d.addTo(map_dfc9ca0e6c5c7f25b19cacee61772925);
+            tile_layer_e5c79d2141a3121d58c6a8b021a02869.addTo(map_2dc889b82300c2b2f2c79084f3e80ced);
         
     
-                marker_1d8a73efbebb77253388fff942636ad5.setIcon(div_icon_8fd7f9b0d66247bf19bbc501a469271e);
+                marker_f26716f4466de076f0dc24afe53470ae.setIcon(div_icon_bfdcc1e0464e52aad101e5dfa5ac0ab1);
             
 &lt;/script&gt;
 &lt;/html&gt;" style="position:absolute;width:100%;height:100%;left:0;top:0;border:none !important;" allowfullscreen webkitallowfullscreen mozallowfullscreen></iframe></div></div>
@@ -3075,7 +3168,7 @@ display the coordinates in a projected CRS instead, such as Dutch RD New (EPSG:2
             &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot; /&gt;
             &lt;style&gt;
-                #map_5371b4d848f4ef564000659a3f118405 {
+                #map_c798e914154677249b5b297622e371c1 {
                     position: relative;
                     width: 100.0%;
                     height: 100.0%;
@@ -3125,14 +3218,14 @@ display the coordinates in a projected CRS instead, such as Dutch RD New (EPSG:2
     
     &lt;div style=&quot;position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:1000;background:rgba(255,255,255,0.9);padding:8px 20px;border-radius:6px;font-family:Arial,sans-serif;font-size:16px;font-weight:bold;box-shadow:0 2px 6px rgba(0,0,0,0.3);pointer-events:none;&quot;&gt;RD New cursor readout&lt;/div&gt;
     
-            &lt;div class=&quot;folium-map&quot; id=&quot;map_5371b4d848f4ef564000659a3f118405&quot; &gt;&lt;/div&gt;
+            &lt;div class=&quot;folium-map&quot; id=&quot;map_c798e914154677249b5b297622e371c1&quot; &gt;&lt;/div&gt;
         
 &lt;/body&gt;
 &lt;script&gt;
     
     
-            var map_5371b4d848f4ef564000659a3f118405 = L.map(
-                &quot;map_5371b4d848f4ef564000659a3f118405&quot;,
+            var map_c798e914154677249b5b297622e371c1 = L.map(
+                &quot;map_c798e914154677249b5b297622e371c1&quot;,
                 {
                     center: [52.09, 5.121],
                     crs: L.CRS.EPSG3857,
@@ -3144,21 +3237,21 @@ display the coordinates in a projected CRS instead, such as Dutch RD New (EPSG:2
 
                 }
             );
-            L.control.scale().addTo(map_5371b4d848f4ef564000659a3f118405);
+            L.control.scale().addTo(map_c798e914154677249b5b297622e371c1);
 
             
 
         
     
-            var tile_layer_4a4a3302f56bd0a184ffec2ae11167e1 = L.tileLayer(
-                &quot;https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png&quot;,
+            var tile_layer_4924b3659f39e24fd57caffe9f8956f0 = L.tileLayer(
+                &quot;https://tile.openstreetmap.org/{z}/{x}/{y}.png&quot;,
                 {
   &quot;minZoom&quot;: 0,
   &quot;maxZoom&quot;: 19,
   &quot;maxNativeZoom&quot;: 19,
   &quot;noWrap&quot;: false,
-  &quot;attribution&quot;: &quot;CartoDB&quot;,
-  &quot;subdomains&quot;: &quot;abcd&quot;,
+  &quot;attribution&quot;: &quot;OpenStreetMap&quot;,
+  &quot;subdomains&quot;: &quot;abc&quot;,
   &quot;detectRetina&quot;: false,
   &quot;tms&quot;: false,
   &quot;opacity&quot;: 1,
@@ -3167,12 +3260,12 @@ display the coordinates in a projected CRS instead, such as Dutch RD New (EPSG:2
             );
         
     
-            tile_layer_4a4a3302f56bd0a184ffec2ae11167e1.addTo(map_5371b4d848f4ef564000659a3f118405);
+            tile_layer_4924b3659f39e24fd57caffe9f8956f0.addTo(map_c798e914154677249b5b297622e371c1);
         
     
             proj4.defs(&quot;EPSG:28992&quot;, &quot;+proj=sterea +lat_0=52.15616055555555 +lon_0=5.38763888888889 +k=0.9999079 +x_0=155000 +y_0=463000 +ellps=bessel +towgs84=565.417,50.3319,465.552,-0.398957,0.343988,-1.8774,4.0725 +units=m +no_defs&quot;);
-            var mouse_position_projected_efc2b8186892db59429f6b5f5596710a = L.control({position: &quot;bottomleft&quot;});
-            mouse_position_projected_efc2b8186892db59429f6b5f5596710a.onAdd = function(map) {
+            var mouse_position_projected_366b478b96c046275eab2952043cb1cd = L.control({position: &quot;bottomleft&quot;});
+            mouse_position_projected_366b478b96c046275eab2952043cb1cd.onAdd = function(map) {
                 var div = L.DomUtil.create(&#x27;div&#x27;, &#x27;leaflet-control-mouseposition&#x27;);
                 div.innerHTML = &quot;Unavailable&quot;;
                 map.on(&#x27;mousemove&#x27;, function(e) {
@@ -3188,17 +3281,17 @@ display the coordinates in a projected CRS instead, such as Dutch RD New (EPSG:2
                 });
                 return div;
             };
-            map_5371b4d848f4ef564000659a3f118405.addControl(mouse_position_projected_efc2b8186892db59429f6b5f5596710a);
+            map_c798e914154677249b5b297622e371c1.addControl(mouse_position_projected_366b478b96c046275eab2952043cb1cd);
         
     
-            var marker_f9419af20980410a107b38907a23900f = L.marker(
+            var marker_456d5e0002953c073dcce284d1783801 = L.marker(
                 [52.0908, 5.1213],
                 {
 }
-            ).addTo(map_5371b4d848f4ef564000659a3f118405);
+            ).addTo(map_c798e914154677249b5b297622e371c1);
         
     
-            var div_icon_0638f6a413882fa570e37e397fa81d9f = L.divIcon({
+            var div_icon_e0e108dbea23c53726d5cf78ded6a419 = L.divIcon({
   &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\ud83d\udccd\u003c/div\u003e\u003c/div\u003e&quot;,
   &quot;iconSize&quot;: [26, 26],
   &quot;iconAnchor&quot;: [13, 13],
@@ -3206,7 +3299,7 @@ display the coordinates in a projected CRS instead, such as Dutch RD New (EPSG:2
 });
         
     
-            marker_f9419af20980410a107b38907a23900f.bindTooltip(
+            marker_456d5e0002953c073dcce284d1783801.bindTooltip(
                 `&lt;div&gt;
                      &lt;strong&gt;Dom Tower&lt;/strong&gt;
                  &lt;/div&gt;`,
@@ -3216,7 +3309,7 @@ display the coordinates in a projected CRS instead, such as Dutch RD New (EPSG:2
             );
         
     
-                marker_f9419af20980410a107b38907a23900f.setIcon(div_icon_0638f6a413882fa570e37e397fa81d9f);
+                marker_456d5e0002953c073dcce284d1783801.setIcon(div_icon_e0e108dbea23c53726d5cf78ded6a419);
             
 &lt;/script&gt;
 &lt;/html&gt;" style="position:absolute;width:100%;height:100%;left:0;top:0;border:none !important;" allowfullscreen webkitallowfullscreen mozallowfullscreen></iframe></div></div>

@@ -2071,6 +2071,8 @@
 <span class="n">m</span> <span class="o">=</span> <span class="n">Map</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="n">MapConfig</span><span class="p">(</span><span class="n">tile_layer</span><span class="o">=</span><span class="s2">"esri_satellite"</span><span class="p">))</span>
 </code></pre></div>
 <p>Built-in keys: <code>openstreetmap</code>, <code>cartodb_positron</code>, <code>cartodb_dark</code>, <code>esri_satellite</code>, <code>esri_topo</code>, <code>stamen_terrain</code>, <code>stamen_toner</code>, <code>kadaster_brt</code>, <code>kadaster_luchtfoto</code>, <code>kadaster_grijs</code>, <code>cartodb_voyager</code>, <code>esri_streets</code>, <code>esri_gray</code>, <code>esri_ocean</code>, <code>opentopomap</code>, <code>stamen_watercolor</code>, <code>stadia_alidade</code>, <code>stadia_dark</code>.</p>
+<p>The <code>cartodb_*</code> layers need a CARTO API key (<code>MapConfig(carto_api_key=...)</code>), and the <code>stamen_*</code> and <code>stadia_*</code> layers a
+Stadia Maps account; see <a href="../configuration/#available-tile-providers">Map Configuration</a>.</p>
 <p>Pass a raw XYZ URL for a provider not in the list:</p>
 <div class="highlight"><pre><span></span><code><span class="n">m</span> <span class="o">=</span> <span class="n">Map</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="n">MapConfig</span><span class="p">(</span><span class="n">tile_layer</span><span class="o">=</span><span class="s2">"https://my-tiles.example.com/</span><span class="si">{z}</span><span class="s2">/</span><span class="si">{x}</span><span class="s2">/</span><span class="si">{y}</span><span class="s2">.png"</span><span class="p">))</span>
 </code></pre></div>
@@ -2078,7 +2080,7 @@
 <p><strong>How do I show multiple base layers with a toggle?</strong></p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">mapyta</span><span class="w"> </span><span class="kn">import</span> <span class="n">Map</span><span class="p">,</span> <span class="n">MapConfig</span>
 
-<span class="n">m</span> <span class="o">=</span> <span class="n">Map</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="n">MapConfig</span><span class="p">(</span><span class="n">tile_layer</span><span class="o">=</span><span class="p">[</span><span class="s2">"cartodb_positron"</span><span class="p">,</span> <span class="s2">"esri_satellite"</span><span class="p">]))</span>
+<span class="n">m</span> <span class="o">=</span> <span class="n">Map</span><span class="p">(</span><span class="n">config</span><span class="o">=</span><span class="n">MapConfig</span><span class="p">(</span><span class="n">tile_layer</span><span class="o">=</span><span class="p">[</span><span class="s2">"openstreetmap"</span><span class="p">,</span> <span class="s2">"esri_satellite"</span><span class="p">]))</span>
 <span class="n">m</span><span class="o">.</span><span class="n">add_layer_control</span><span class="p">()</span>
 </code></pre></div>
 <hr />
