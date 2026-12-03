@@ -1,7 +1,8 @@
 # API reference
 
-This section documents every public module of Mapyta, generated from the docstrings in the source code. The whole public API is the
-[`Map`](mapyta/map.md) class; the other modules hold its configuration and helpers.
+This section documents every public module of Mapyta, generated from the docstrings in the source code. The main entry point is the
+[`Map`](mapyta/map.md) class. The package also exports its configuration types, such as [`MapConfig`](mapyta/config.md) and the style
+classes, and helpers such as [`RawHTML`](mapyta/markdown.md).
 
 | Module | Contents |
 |:-------|:---------|
