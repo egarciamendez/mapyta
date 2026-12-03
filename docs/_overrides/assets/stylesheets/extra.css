@@ -82,7 +82,16 @@
     position: absolute;
     inset: 0;
 }
-/* The header logo has white lines for a dark header. Zensical's header is white in the light scheme, so swap in the black-lined copy there. */
-[data-md-color-scheme="default"] .md-header__button.md-logo img {
-    content: url("../images/logo-light-mode.svg");
+/* Zensical's design gives the header and tabs the page background. Keep the brand brown there, as on the original site. */
+.md-header,
+.md-tabs {
+    background-color: var(--md-primary-fg-color);
+    color: var(--md-primary-bg-color);
+}
+
+.md-tabs__link,
+.md-header__button,
+.md-header__topic,
+.md-source {
+    color: var(--md-primary-bg-color);
 }
