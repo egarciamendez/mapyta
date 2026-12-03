@@ -71,8 +71,9 @@ print(m.to_html())  # markdown-exec: hide
 
 CARTO serves its basemaps only with an API key; without one, every tile shows an "API key required" watermark and mapyta
 warns when you pick a `cartodb_*` layer. A key is free for limited use: request one at
-[carto.com/basemaps/apikey](https://carto.com/basemaps/apikey) and pass it in the config. mapyta adds it to the CARTO
-tile URLs, also for layers added later with `add_tile_layer()`.
+[carto.com/basemaps/apikey](https://carto.com/basemaps/apikey) and pass it in the config. mapyta adds it to the tile
+URLs of the `cartodb_*` keys, in `tile_layer` and in `add_tile_layer(name=...)`. A tile URL you pass yourself, as
+`tile_layer` or as `add_tile_layer(tiles=...)`, is used as it is, so it must carry its own `?key=...`.
 
 ```python
 from mapyta import Map, MapConfig
