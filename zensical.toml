@@ -1,0 +1,180 @@
+# Zensical configuration for the Mapyta documentation site.
+# Reference: https://zensical.org/docs/setup/basics/
+
+[project]
+site_name = "Mapyta"
+site_url = "https://egarciamendez.github.io/mapyta/"
+repo_url = "https://github.com/egarciamendez/mapyta"
+copyright = "2026 &copy; Mapyta - Enrique García"
+
+extra_css = [
+    "assets/stylesheets/extra.css",
+    "https://unpkg.com/katex@0/dist/katex.min.css",
+]
+
+extra_javascript = [
+    "assets/javascripts/katex.js",
+    "https://unpkg.com/katex@0/dist/katex.min.js",
+    "https://unpkg.com/katex@0/dist/contrib/auto-render.min.js",
+    "assets/javascripts/open_in_new_tab.js",
+]
+
+nav = [
+    { "Mapyta" = "index.md" },
+    { "Showcase" = "showcase.md" },
+    { "Tutorial" = [
+        "tutorial/index.md",
+        { "Your First Map" = "tutorial/first-map.md" },
+        { "Lines & Polygons" = "tutorial/geometries.md" },
+        { "Markers" = "tutorial/markers.md" },
+        { "Tooltips & Popups" = "tutorial/tooltips-popups.md" },
+        { "Feature Groups" = "tutorial/layers.md" },
+        { "Search Control" = "tutorial/search.md" },
+        { "Choropleth Maps" = "tutorial/choropleth.md" },
+        { "Heatmaps" = "tutorial/heatmaps.md" },
+        { "Marker Clusters" = "tutorial/clusters.md" },
+        { "Dataframes" = "tutorial/dataframe.md" },
+        { "GeoPandas Integration" = "tutorial/geodataframe.md" },
+        { "Open data (CBS & PDOK)" = "tutorial/open-data.md" },
+        { "Coordinate Detection" = "tutorial/coordinates.md" },
+        { "Map Configuration" = "tutorial/configuration.md" },
+        { "Text Annotations" = "tutorial/text-annotations.md" },
+        { "Export" = "tutorial/export.md" },
+        { "Drawing" = "tutorial/drawing.md" },
+        { "Animated Layers" = "tutorial/animated.md" },
+        { "Advanced" = "tutorial/advanced.md" },
+        { "Zoom-dependent Visibility" = "tutorial/min-zoom.md" },
+        { "FAQ" = "tutorial/faq.md" },
+    ] },
+    # api-autonav adds the module pages to this section.
+    { "API reference" = ["API reference/index.md"] },
+]
+
+[[project.extra.social]]
+icon = "fontawesome/brands/linkedin"
+link = "https://www.linkedin.com/in/engarcia/"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/egarciamendez/mapyta"
+
+[project.theme]
+logo = "assets/images/logo-dark-mode.svg"
+favicon = "assets/images/favicon.ico"
+custom_dir = "docs/_overrides"
+language = "en"
+features = [
+    "content.code.annotate",
+    "content.code.copy",
+    "content.code.select",
+    "content.footnote.tooltips",
+    "content.tabs.link",
+    "content.tooltips",
+    "navigation.tracking",
+    "navigation.tabs",
+    "navigation.tabs.sticky",
+    "navigation.sections",
+    "navigation.path",
+    "navigation.indexes",
+    "toc.follow",
+    "navigation.top",
+    "navigation.footer",
+    "search.highlight",
+    "search.share",
+    "search.suggest",
+    "announce.dismiss",
+]
+
+[project.theme.font]
+text = "DM Sans"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "material/brightness-auto"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "material/brightness-7"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "material/brightness-4"
+toggle.name = "Switch to system preference"
+
+# The API reference pages are generated from the docstrings in mapyta/.
+[project.plugins.api-autonav]
+modules = ["mapyta"]
+api_root_uri = "API reference"
+nav_section_title = "API reference"
+
+# The API reference used to live one level up, before api-autonav generated it per package.
+[project.plugins.redirects.redirect_maps]
+"API reference/config.md" = "API reference/mapyta/config.md"
+"API reference/coordinates.md" = "API reference/mapyta/coordinates.md"
+"API reference/dataframe.md" = "API reference/mapyta/dataframe.md"
+"API reference/export.md" = "API reference/mapyta/export.md"
+"API reference/geojson.md" = "API reference/mapyta/geojson.md"
+"API reference/map.md" = "API reference/mapyta/map.md"
+"API reference/markdown.md" = "API reference/mapyta/markdown.md"
+"API reference/markers.md" = "API reference/mapyta/markers.md"
+"API reference/mouse_position.md" = "API reference/mapyta/mouse_position.md"
+"API reference/style.md" = "API reference/mapyta/style.md"
+"API reference/tiles.md" = "API reference/mapyta/tiles.md"
+
+[project.plugins.mkdocstrings.handlers.python]
+paths = ["."]
+
+[project.plugins.mkdocstrings.handlers.python.options]
+show_source = true
+merge_init_into_class = true
+show_signature_annotations = true
+filters = ["!^_"]
+line_length = 80
+docstring_style = "numpy"
+separate_signature = true
+show_bases = true
+show_root_heading = true
+show_object_full_path = true
+show_root_full_path = true
+show_symbol_type_heading = true
+show_symbol_type_toc = true
+signature_crossrefs = true
+summary = { classes = true, modules = true }
+unwrap_annotated = true
+docstring_section_style = "list"
+show_if_no_docstring = false
+
+[project.markdown_extensions.pymdownx.highlight]
+use_pygments = true
+
+[project.markdown_extensions.pymdownx.emoji]
+emoji_index = "zensical.extensions.emoji.twemoji"
+emoji_generator = "zensical.extensions.emoji.to_svg"
+
+[project.markdown_extensions.pymdownx.tasklist]
+custom_checkbox = false
+
+[project.markdown_extensions.pymdownx.superfences]
+custom_fences = [
+    { name = "python", class = "python", validator = "markdown_exec.validator", format = "markdown_exec.formatter" },
+]
+
+[project.markdown_extensions.admonition]
+[project.markdown_extensions.pymdownx.details]
+[project.markdown_extensions.abbr]
+[project.markdown_extensions.md_in_html]
+[project.markdown_extensions.attr_list]
+
+[project.markdown_extensions.pymdownx.snippets]
+check_paths = true
+base_path = ["./README.md", "docs"]
+
+[project.markdown_extensions.pymdownx.arithmatex]
+generic = true
+
+[project.markdown_extensions.pymdownx.tabbed]
+alternate_style = true
