@@ -81,7 +81,7 @@ from mapyta.markers import (
 )
 from mapyta.mouse_position import MousePositionProjected
 from mapyta.style import PALETTES, resolve_style
-from mapyta.tiles import TILE_PROVIDERS
+from mapyta.tiles import resolve_provider
 
 LEAFLET_DRAW_CSS = "https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css"
 LEAFLET_DRAW_JS = "https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"
@@ -357,7 +357,7 @@ class Map:
             fmap = folium.Map(**kwargs)
 
             for i, layer_key in enumerate(layers):
-                p = TILE_PROVIDERS.get(layer_key.lower())
+                p = resolve_provider(layer_key, cfg.carto_api_key, stacklevel=3)
                 if p:
                     folium.TileLayer(
                         tiles=p["tiles"],
@@ -380,7 +380,7 @@ class Map:
             # Single layer: build the map without tiles, then add a TileLayer
             # explicitly so max_native_zoom can be set (folium.Map(tiles=...)
             # does not expose it).
-            provider = TILE_PROVIDERS.get(layers[0].lower())
+            provider = resolve_provider(layers[0], cfg.carto_api_key, stacklevel=3)
             if provider:
                 tiles = provider["tiles"]
                 attr = provider.get("attr")
@@ -3373,9 +3373,9 @@ class Map:
         """
         cfg = self._config
         max_native_zoom = cfg.max_native_zoom if cfg.max_native_zoom is not None else cfg.max_zoom
-        provider = TILE_PROVIDERS.get(name.lower())
+        provider = resolve_provider(name, cfg.carto_api_key, stacklevel=2) if tiles is None else None
         display_name = name
-        if provider and tiles is None:
+        if provider:
             tiles = provider["tiles"]
             attribution = attribution or provider.get("attr")
             display_name = provider.get("name", name)
