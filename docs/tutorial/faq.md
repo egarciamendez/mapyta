@@ -33,6 +33,9 @@ m = Map(config=MapConfig(tile_layer="esri_satellite"))
 
 Built-in keys: `openstreetmap`, `cartodb_positron`, `cartodb_dark`, `esri_satellite`, `esri_topo`, `stamen_terrain`, `stamen_toner`, `kadaster_brt`, `kadaster_luchtfoto`, `kadaster_grijs`, `cartodb_voyager`, `esri_streets`, `esri_gray`, `esri_ocean`, `opentopomap`, `stamen_watercolor`, `stadia_alidade`, `stadia_dark`.
 
+The `cartodb_*` layers need a CARTO API key (`MapConfig(carto_api_key=...)`), and the `stamen_*` and `stadia_*` layers a
+Stadia Maps account; see [Map Configuration](configuration.md#available-tile-providers).
+
 Pass a raw XYZ URL for a provider not in the list:
 
 ```python
@@ -46,7 +49,7 @@ m = Map(config=MapConfig(tile_layer="https://my-tiles.example.com/{z}/{x}/{y}.pn
 ```python
 from mapyta import Map, MapConfig
 
-m = Map(config=MapConfig(tile_layer=["cartodb_positron", "esri_satellite"]))
+m = Map(config=MapConfig(tile_layer=["openstreetmap", "esri_satellite"]))
 m.add_layer_control()
 ```
 
