@@ -2452,7 +2452,8 @@
 <span class="normal">149</span>
 <span class="normal">150</span>
 <span class="normal">151</span>
-<span class="normal">152</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">create_server</span><span class="p">(</span><span class="n">root</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MCPServer</span><span class="p">:</span>
+<span class="normal">152</span>
+<span class="normal">153</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">create_server</span><span class="p">(</span><span class="n">root</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MCPServer</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Create the MCP server.</span>
 
 <span class="sd">    Parameters</span>
@@ -2471,9 +2472,10 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">create_map</span><span class="p">(</span><span class="o">**</span><span class="n">arguments</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Any</span><span class="p">]:</span>  <span class="c1"># noqa: ANN401</span>
 <span class="w">        </span><span class="sd">"""Build an interactive map and write it as a standalone HTML file.</span>
 
-<span class="sd">        Layer types: 'markers' (points with captions, tooltips and colors), 'shapes' (lines and polygons as WKT), 'geojson' (a dataset in one</span>
-<span class="sd">        style), 'choropleth' (polygons colored by a value), 'heatmap' (point density) and 'labels' (text). Returns the path of the HTML file,</span>
-<span class="sd">        a summary per layer, the extent of the map, and the map as a PNG image when 'png' is true.</span>
+<span class="sd">        Layer types: 'markers' (points with captions, tooltips and colors; 'color_by' colors the markers of a file by a category column),</span>
+<span class="sd">        'shapes' (lines and polygons as WKT), 'geojson' (a dataset in one style), 'choropleth' (polygons colored by a value), 'heatmap'</span>
+<span class="sd">        (point density) and 'labels' (text). Returns the path of the HTML file, a summary per layer, the extent of the map, and the map</span>
+<span class="sd">        as a PNG image when 'png' is true.</span>
 <span class="sd">        """</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">result</span> <span class="o">=</span> <span class="n">render_map</span><span class="p">(</span><span class="n">MapSpec</span><span class="o">.</span><span class="n">model_validate</span><span class="p">(</span><span class="n">arguments</span><span class="p">),</span> <span class="n">root</span><span class="p">)</span>
@@ -2558,8 +2560,7 @@
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>mapyta/mcp/server.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">155</span>
-<span class="normal">156</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">156</span>
 <span class="normal">157</span>
 <span class="normal">158</span>
 <span class="normal">159</span>
@@ -2577,7 +2578,8 @@
 <span class="normal">171</span>
 <span class="normal">172</span>
 <span class="normal">173</span>
-<span class="normal">174</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="n">argv</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="normal">174</span>
+<span class="normal">175</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="n">argv</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Parse the command line and serve over stdio until the client disconnects.</span>
 
 <span class="sd">    Parameters</span>

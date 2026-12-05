@@ -157,7 +157,7 @@ import requests
 from mapyta import Map
 
 # The ten districts (wijken) of Utrecht with their population on 1 January 2024, from CBS
-URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/4d4fa745603a9d7f92d092edf0edb0cf2ddcc243/docs/_data/utrecht-districts.geojson"
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/183e8c205a4d08fbc6961cd85d87510b030306a4/docs/_data/utrecht-districts.geojson"
 geojson = requests.get(URL, timeout=30).json()
 
 m = Map(title="Population Density in Utrecht")
@@ -186,7 +186,7 @@ from shapely.geometry import shape
 from mapyta import Map, HeatmapStyle
 
 # The national monuments (rijksmonumenten) in the centre of Utrecht, from the Rijksdienst voor het Cultureel Erfgoed
-URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/4d4fa745603a9d7f92d092edf0edb0cf2ddcc243/docs/_data/utrecht-monuments.geojson"
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/183e8c205a4d08fbc6961cd85d87510b030306a4/docs/_data/utrecht-monuments.geojson"
 monuments = requests.get(URL, timeout=30).json()["features"]
 
 m = Map(title="Monument Density")
@@ -209,7 +209,7 @@ from shapely.geometry import shape
 from mapyta import Map
 
 # The national monuments (rijksmonumenten) in the centre of Utrecht, from the Rijksdienst voor het Cultureel Erfgoed
-URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/4d4fa745603a9d7f92d092edf0edb0cf2ddcc243/docs/_data/utrecht-monuments.geojson"
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/183e8c205a4d08fbc6961cd85d87510b030306a4/docs/_data/utrecht-monuments.geojson"
 monuments = requests.get(URL, timeout=30).json()["features"]
 
 # Leave out the houses: churches, bridges, almshouses and the like remain
@@ -307,7 +307,7 @@ from shapely.geometry import shape
 from mapyta import Map
 
 # The railway from Amsterdam Centraal to Eindhoven Centraal via Utrecht and 's-Hertogenbosch, from ProRail
-URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/4d4fa745603a9d7f92d092edf0edb0cf2ddcc243/docs/_data/intercity-amsterdam-eindhoven.geojson"
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/183e8c205a4d08fbc6961cd85d87510b030306a4/docs/_data/intercity-amsterdam-eindhoven.geojson"
 route = shape(requests.get(URL, timeout=30).json()["features"][0]["geometry"])
 
 m = Map(title="Intercity route — Amsterdam to Eindhoven")

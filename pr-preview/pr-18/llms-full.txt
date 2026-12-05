@@ -543,7 +543,7 @@ from shapely.geometry import shape
 from mapyta import Map
 
 # The cone penetration tests in the centre of Utrecht, from the BRO (Basisregistratie Ondergrond)
-URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/4d4fa745603a9d7f92d092edf0edb0cf2ddcc243/docs/_data/utrecht-cpts.geojson"
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/183e8c205a4d08fbc6961cd85d87510b030306a4/docs/_data/utrecht-cpts.geojson"
 cpts = requests.get(URL, timeout=30).json()["features"]
 
 # The quality class the BRO registers for each test
@@ -889,7 +889,7 @@ import requests
 from mapyta import Map
 
 # The ten districts (wijken) of Utrecht with their population on 1 January 2024, from CBS
-URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/4d4fa745603a9d7f92d092edf0edb0cf2ddcc243/docs/_data/utrecht-districts.geojson"
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/183e8c205a4d08fbc6961cd85d87510b030306a4/docs/_data/utrecht-districts.geojson"
 geojson = requests.get(URL, timeout=30).json()
 
 m = Map(title="District Finder")
@@ -984,7 +984,7 @@ from shapely.geometry import shape
 from mapyta import Map
 
 # The cone penetration tests in the centre of Utrecht, from the BRO (Basisregistratie Ondergrond)
-URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/4d4fa745603a9d7f92d092edf0edb0cf2ddcc243/docs/_data/utrecht-cpts.geojson"
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/183e8c205a4d08fbc6961cd85d87510b030306a4/docs/_data/utrecht-cpts.geojson"
 cpts = requests.get(URL, timeout=30).json()["features"]
 
 names = [cpt["properties"]["bro_id"] for cpt in cpts]
@@ -1046,7 +1046,7 @@ import requests
 from mapyta import Map
 
 # The ten districts (wijken) of Utrecht with their population on 1 January 2024, from CBS
-URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/4d4fa745603a9d7f92d092edf0edb0cf2ddcc243/docs/_data/utrecht-districts.geojson"
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/183e8c205a4d08fbc6961cd85d87510b030306a4/docs/_data/utrecht-districts.geojson"
 geojson = requests.get(URL, timeout=30).json()
 
 m = Map(title="Population Density in Utrecht")
@@ -1086,7 +1086,7 @@ import requests
 from mapyta import Map
 
 # The ten districts (wijken) of Utrecht with their population on 1 January 2024, from CBS
-URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/4d4fa745603a9d7f92d092edf0edb0cf2ddcc243/docs/_data/utrecht-districts.geojson"
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/183e8c205a4d08fbc6961cd85d87510b030306a4/docs/_data/utrecht-districts.geojson"
 geojson = requests.get(URL, timeout=30).json()
 
 m = Map(title="Population Density — Blues palette")
@@ -1109,7 +1109,7 @@ import requests
 from mapyta import Map
 
 # The ten districts (wijken) of Utrecht with their population on 1 January 2024, from CBS
-URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/4d4fa745603a9d7f92d092edf0edb0cf2ddcc243/docs/_data/utrecht-districts.geojson"
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/183e8c205a4d08fbc6961cd85d87510b030306a4/docs/_data/utrecht-districts.geojson"
 geojson = requests.get(URL, timeout=30).json()
 
 m = Map(title="Population Density — Custom colors")
@@ -1144,7 +1144,7 @@ import requests
 from mapyta import Map
 
 # The ten districts (wijken) of Utrecht with their population on 1 January 2024, from CBS
-URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/4d4fa745603a9d7f92d092edf0edb0cf2ddcc243/docs/_data/utrecht-districts.geojson"
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/183e8c205a4d08fbc6961cd85d87510b030306a4/docs/_data/utrecht-districts.geojson"
 geojson = requests.get(URL, timeout=30).json()
 
 m = Map(title="Urbanity")
@@ -1171,7 +1171,7 @@ from shapely.geometry import shape
 from mapyta import Map, CircleStyle, StrokeStyle, FillStyle
 
 # The cone penetration tests in the centre of Utrecht, from the BRO (Basisregistratie Ondergrond)
-URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/4d4fa745603a9d7f92d092edf0edb0cf2ddcc243/docs/_data/utrecht-cpts.geojson"
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/183e8c205a4d08fbc6961cd85d87510b030306a4/docs/_data/utrecht-cpts.geojson"
 cpts = requests.get(URL, timeout=30).json()["features"]
 recent = [cpt for cpt in cpts if cpt["properties"]["date"] >= "2020"]
 
@@ -1283,7 +1283,7 @@ from shapely.geometry import shape
 from mapyta import Map, HeatmapStyle
 
 # The national monuments (rijksmonumenten) in the centre of Utrecht, from the Rijksdienst voor het Cultureel Erfgoed
-URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/4d4fa745603a9d7f92d092edf0edb0cf2ddcc243/docs/_data/utrecht-monuments.geojson"
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/183e8c205a4d08fbc6961cd85d87510b030306a4/docs/_data/utrecht-monuments.geojson"
 monuments = requests.get(URL, timeout=30).json()["features"]
 points = [shape(monument["geometry"]) for monument in monuments]
 
@@ -1328,7 +1328,7 @@ from shapely.geometry import shape
 from mapyta import Map
 
 # The national monuments (rijksmonumenten) in the centre of Utrecht, from the Rijksdienst voor het Cultureel Erfgoed
-URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/4d4fa745603a9d7f92d092edf0edb0cf2ddcc243/docs/_data/utrecht-monuments.geojson"
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/183e8c205a4d08fbc6961cd85d87510b030306a4/docs/_data/utrecht-monuments.geojson"
 monuments = requests.get(URL, timeout=30).json()["features"]
 
 # Leave out the houses: churches, bridges, almshouses and the like remain
@@ -2337,7 +2337,7 @@ from shapely.geometry import shape
 from mapyta import Map
 
 # The railway from Amsterdam Centraal to Eindhoven Centraal via Utrecht and 's-Hertogenbosch, from ProRail
-URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/4d4fa745603a9d7f92d092edf0edb0cf2ddcc243/docs/_data/intercity-amsterdam-eindhoven.geojson"
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/183e8c205a4d08fbc6961cd85d87510b030306a4/docs/_data/intercity-amsterdam-eindhoven.geojson"
 route = shape(requests.get(URL, timeout=30).json()["features"][0]["geometry"])
 
 m = Map(title="Intercity route — Amsterdam to Eindhoven")
@@ -2384,7 +2384,7 @@ from shapely.geometry import shape
 from mapyta import Map
 
 # One in every 60 buildings in Utrecht with its year of construction, from the BAG
-URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/4d4fa745603a9d7f92d092edf0edb0cf2ddcc243/docs/_data/utrecht-buildings.geojson"
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/183e8c205a4d08fbc6961cd85d87510b030306a4/docs/_data/utrecht-buildings.geojson"
 buildings = requests.get(URL, timeout=30).json()["features"]
 
 periods = {"Before 1900": 1899, "1900–1945": 1945, "1946–1970": 1970, "1971–1995": 1995, "1996–2010": 2010, "After 2010": 9999}
@@ -2441,7 +2441,7 @@ import requests
 from mapyta import Map
 
 # A ride from Utrecht Centraal to the Science Park, one position every 30 seconds
-URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/4d4fa745603a9d7f92d092edf0edb0cf2ddcc243/docs/_data/utrecht-bike-commute.geojson"
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/183e8c205a4d08fbc6961cd85d87510b030306a4/docs/_data/utrecht-bike-commute.geojson"
 geojson = requests.get(URL, timeout=30).json()
 
 m = Map(title="Bike commute replay")
