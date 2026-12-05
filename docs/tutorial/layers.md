@@ -10,13 +10,13 @@ m = Map(title="Utrecht POI")
 
 # Group 1: Museums
 m.create_feature_group("🏛️ Museums")
-m.add_point(point=Point(5.1178, 52.0865), marker="🖼️", tooltip="**Centraal Museum**")
-m.add_point(point=Point(5.1197, 52.0820), marker="🚂", tooltip="**Spoorwegmuseum**")
+m.add_point(point=Point(5.1260, 52.0838), marker="🖼️", tooltip="**Centraal Museum**")
+m.add_point(point=Point(5.1311, 52.0880), marker="🚂", tooltip="**Spoorwegmuseum**")
 
 # Group 2: Parks
 m.create_feature_group("🌳 Parks")
-m.add_point(point=Point(5.1248, 52.0855), marker="🌳", tooltip="**Wilhelminapark**")
-m.add_point(point=Point(5.1367, 52.0945), marker="🌿", tooltip="**Griftpark**")
+m.add_point(point=Point(5.1407, 52.0879), marker="🌳", tooltip="**Wilhelminapark**")
+m.add_point(point=Point(5.1270, 52.1005), marker="🌿", tooltip="**Griftpark**")
 
 m.add_layer_control(collapsed=False)
 
@@ -51,18 +51,29 @@ print(m.to_html()) # markdown-exec: hide
 from shapely.geometry import Point
 from mapyta import Map
 
-m = Map(title="Noise levels by scenario")
+# Each city is marked at its central station
+cities = {
+    "Amsterdam": Point(4.9008, 52.3791),
+    "Rotterdam": Point(4.4665, 51.9243),
+    "Den Haag": Point(4.3245, 52.0809),
+    "Utrecht": Point(5.1089, 52.0908),
+}
 
-m.create_feature_group("2020 baseline")
-m.add_point(point=Point(5.1213, 52.0908), marker="🔇", tooltip="**42 dB**")
+# Residents on 1 January, from CBS
+population = {
+    "2000": {"Amsterdam": 731_288, "Rotterdam": 592_673, "Den Haag": 441_094, "Utrecht": 233_667},
+    "2010": {"Amsterdam": 767_457, "Rotterdam": 593_049, "Den Haag": 488_553, "Utrecht": 307_081},
+    "2024": {"Amsterdam": 931_298, "Rotterdam": 670_610, "Den Haag": 566_221, "Utrecht": 374_238},
+}
 
-m.create_feature_group("2030 growth")
-m.add_point(point=Point(5.1213, 52.0908), marker="🔉", tooltip="**51 dB**")
+m = Map(title="Population by year")
 
-m.create_feature_group("2030 + screen")
-m.add_point(point=Point(5.1213, 52.0908), marker="🔈", tooltip="**47 dB**")
+for year, residents in population.items():
+    m.create_feature_group(year)
+    for city, point in cities.items():
+        m.add_point(point=point, marker="🏙️", caption=f"{residents[city]:,}", tooltip=f"**{city}**, {year}")
 
-m.add_layer_dropdown(label="Scenario")
+m.add_layer_dropdown(label="Year")
 
 m.to_html("layer_dropdown.html")
 

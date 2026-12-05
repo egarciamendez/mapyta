@@ -9,11 +9,15 @@ from shapely.geometry import Point, Polygon
 from mapyta import Map
 
 museums = Map(title="Combined")
-museums.add_point(point=Point(5.1213, 52.0908), marker="🏛️", tooltip="**Dom Tower**")
+museums.add_point(point=Point(5.1214, 52.0906), marker="🏛️", tooltip="**Dom Tower**")
 
 parks = Map()
 parks.add_polygon(
-    polygon=Polygon([(5.1215, 52.0828), (5.1282, 52.0828), (5.1282, 52.0881), (5.1215, 52.0881)]),
+    polygon=Polygon([
+        (5.1415, 52.0861), (5.1423, 52.0870), (5.1424, 52.0880), (5.1419, 52.0896), (5.1411, 52.0908),
+        (5.1403, 52.0900), (5.1399, 52.0890), (5.1387, 52.0882), (5.1387, 52.0880), (5.1390, 52.0871),
+        (5.1389, 52.0862), (5.1391, 52.0859), (5.1399, 52.0856),
+    ]),
     tooltip="**Wilhelminapark**",
 )
 
@@ -37,10 +41,14 @@ geojson = {
     "features": [
         {
             "type": "Feature",
-            "properties": {"name": "Zone A", "type": "residential"},
+            "properties": {"name": "Griftpark", "type": "park"},
             "geometry": {
                 "type": "Polygon",
-                "coordinates": [[[5.10, 52.08], [5.12, 52.08], [5.12, 52.09], [5.10, 52.09], [5.10, 52.08]]],
+                "coordinates": [[
+                    [5.1260, 52.0993], [5.1277, 52.0982], [5.1289, 52.0984], [5.1283, 52.0999],
+                    [5.1295, 52.1021], [5.1262, 52.1022], [5.1248, 52.1012], [5.1240, 52.1018],
+                    [5.1238, 52.1006], [5.1253, 52.0997], [5.1246, 52.0990], [5.1260, 52.0993],
+                ]],
             },
         },
     ],
@@ -50,7 +58,7 @@ m = Map(title="GeoJSON Layer")
 m.add_geojson(
     geojson,
     hover_fields=["name", "type"],
-    style={"color": "#e74c3c", "weight": 2, "fillOpacity": 0.1},
+    style={"color": "#27ae60", "weight": 2, "fillOpacity": 0.1},
     highlight={"weight": 5, "fillOpacity": 0.3},
 )
 
@@ -73,7 +81,7 @@ m = Map(title="Custom Folium")
 folium_map = m.folium_map
 
 # Add anything Folium supports directly
-folium.CircleMarker([52.09, 5.12], radius=50, color="red").add_to(folium_map)
+folium.CircleMarker([52.0906, 5.1214], radius=50, color="red", tooltip="Dom Tower").add_to(folium_map)
 
 m.to_html("custom.html")
 

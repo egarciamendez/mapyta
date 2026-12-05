@@ -62,21 +62,21 @@ but rather to provide a simple way to create interactive maps without needing to
     # Feature group: landmarks
     m.create_feature_group("🏛️ Landmarks")
     m.add_point(
-        point=Point(4.9041, 52.3676),
+        point=Point(4.8909, 52.3732),
         marker="🏛️",
         tooltip="**Royal Palace**",
         popup="**Royal Palace**\nDam Square, Amsterdam\nBuilt: 1665",
         popup_style={"width": 300, "height": 120},
     )
     m.add_point(
-        point=Point(4.884335, 52.37521),
+        point=Point(4.8843, 52.3749),
         marker="📖",
         tooltip="**Anne Frank House**",
         popup="**Anne Frank House**\nPrinsengracht 263\nVisitors/year: ~1.3 million",
         popup_style={"width": 300, "height": 120},
     )
     m.add_point(
-        point=Point(4.8795, 52.3600),
+        point=Point(4.8854, 52.3599),
         marker="fa-landmark",
         tooltip="**Rijksmuseum**",
         popup="**Rijksmuseum**\nDutch art and history since 1800",
@@ -86,7 +86,10 @@ but rather to provide a simple way to create interactive maps without needing to
     # Feature group: areas
     m.create_feature_group("📍 Areas of Interest")
     m.add_polygon(
-        polygon=Polygon([(4.876, 52.372), (4.889, 52.372), (4.889, 52.380), (4.876, 52.380)]),
+        polygon=Polygon([
+            (4.8884, 52.3805), (4.8831, 52.3747), (4.8828, 52.3662), (4.8792, 52.3649), (4.8775, 52.3668),
+            (4.8744, 52.3722), (4.8799, 52.3812), (4.8796, 52.3819), (4.8817, 52.3842),
+        ]),
         tooltip="**De Jordaan**\nHistoric neighbourhood",
         popup="**De Jordaan**\n\n- Narrow streets\n- Independent galleries\n- Brown cafés",
         stroke={"color": "green", "weight": 2},
@@ -94,14 +97,18 @@ but rather to provide a simple way to create interactive maps without needing to
         popup_style={"width": 300, "height": 180},
     )
     m.add_linestring(
-        line=LineString([(4.8852, 52.3702), (4.8910, 52.3663), (4.8932, 52.3631), (4.884, 52.3569)]),
+        line=LineString([
+            (4.9008, 52.3769), (4.9006, 52.3766), (4.8992, 52.3761), (4.8942, 52.3727), (4.8937, 52.3719),
+            (4.8932, 52.3694), (4.8923, 52.3692), (4.8919, 52.3691), (4.8924, 52.3683), (4.8900, 52.3674),
+            (4.8896, 52.3671), (4.8879, 52.3667), (4.8831, 52.3644), (4.8824, 52.3638), (4.8816, 52.3636),
+        ]),
         tooltip="**Walking route**\n*Centraal → Leidseplein*",
         stroke={"color": "red", "weight": 4, "dash_array": "10 6"},
     )
 
     m.reset_target()
     m.add_circle(
-        point=Point(4.8812, 52.3584),
+        point=Point(4.8813, 52.3579),
         tooltip="**Van Gogh Museum**",
         style={"radius": 12, "stroke": {"color": "green", "weight": 2}, "fill": {"color": "orange", "opacity": 0.5}},
     )
@@ -130,9 +137,9 @@ from mapyta import Map
 
 m = Map(title="Hello Utrecht")
 m.add_point(
-    point=Point(5.121311, 52.090648),
+    point=Point(5.1214, 52.0906),  # the Dom Tower
     tooltip="**Utrecht**",
-    popup="**Utrecht**\nCity in the Netherlands\nPopulation: ~350k",
+    popup="**Utrecht**\nCity in the Netherlands\nPopulation: ~374k",
     caption="UTR",
 )
 m.to_html("hello.html")
