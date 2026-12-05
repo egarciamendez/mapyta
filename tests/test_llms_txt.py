@@ -1,0 +1,95 @@
+"""Tests for ``scripts/build_llms_txt.py``, which publishes the documentation as Markdown for AI agents."""
+
+from __future__ import annotations
+
+import importlib.util
+import tomllib
+from pathlib import Path
+from types import ModuleType
+
+import pytest
+
+from mapyta import agents
+
+ROOT = Path(__file__).parents[1]
+CONFIG = tomllib.loads((ROOT / "zensical.toml").read_text(encoding="utf-8"))["project"]
+
+
+def _load_script() -> ModuleType:
+    spec = importlib.util.spec_from_file_location("build_llms_txt", ROOT / "scripts" / "build_llms_txt.py")
+    assert spec is not None
+    assert spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+SCRIPT = _load_script()
+
+
+@pytest.fixture(scope="module")
+def site(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    """A site directory holding only what the script writes."""
+    site_dir = tmp_path_factory.mktemp("site")
+    SCRIPT.build(site_dir)
+    return site_dir
+
+
+def test_clean_markdown_strips_what_only_the_site_generator_understands() -> None:
+    """Test that front matter, fence options and hidden lines are removed, and nested fences keep their indentation."""
+    page = (
+        "---\nhide:\n  - navigation\n---\n\n# Title\n\n"
+        '```python exec="true" html="true"\nm = 1\nprint(m)  # markdown-exec: hide\n```\n\n'
+        '    ```python title="x"\n    n = 2\n    ```\n'
+    )
+
+    assert SCRIPT.clean_markdown(page) == "# Title\n\n```python\nm = 1\n```\n\n    ```python\n    n = 2\n    ```\n"
+
+
+def test_clean_markdown_writes_out_included_files() -> None:
+    """Test that a page which includes the packaged guide is published with the guide itself."""
+    assert SCRIPT.clean_markdown('--8<-- "mapyta/agent_guide.md"\n') == agents.guide()
+
+
+def test_nav_pages_flattens_sections() -> None:
+    """Test that nested nav entries come out in order, with their section and title."""
+    nav = [{"Home": "index.md"}, {"Guide": ["guide/index.md", {"First": "guide/first.md"}]}]
+
+    assert SCRIPT.nav_pages(nav) == [("Home", "Home", "index.md"), ("Guide", "", "guide/index.md"), ("Guide", "First", "guide/first.md")]
+
+
+def test_page_title_falls_back_when_there_is_no_heading() -> None:
+    """Test that the title is the first level-one heading, or the fallback."""
+    assert SCRIPT.page_title("intro\n\n# Real title\n", "x.md") == "Real title"
+    assert SCRIPT.page_title("no heading here", "x.md") == "x.md"
+
+
+def test_llms_txt_links_every_page_as_markdown(site: Path) -> None:
+    """Test that llms.txt starts with the title and summary, and that every link to the site has a file behind it."""
+    text = (site / "llms.txt").read_text(encoding="utf-8")
+    site_url = CONFIG["site_url"]
+
+    assert text.startswith(f"# Mapyta\n\n> {SCRIPT.SUMMARY}\n")
+    links = [link.removeprefix(site_url) for link in SCRIPT.re.findall(r"\]\(([^)]+)\)", text)]
+    pages = [link for link in links if link.endswith((".md", ".txt"))]
+    assert len(pages) > 20
+    assert all((site / page).is_file() for page in pages)
+    assert "## Tutorial" in text
+    assert "## AI agents" in text
+
+
+def test_llms_full_txt_is_the_guide_and_the_tutorial(site: Path) -> None:
+    """Test that llms-full.txt opens with the agent guide, holds the tutorial, and has no site-generator syntax left."""
+    text = (site / "llms-full.txt").read_text(encoding="utf-8")
+
+    assert text.startswith(agents.guide())
+    assert "# Your First Map" in text
+    assert "# FAQ" in text
+    assert 'exec="true"' not in text
+    assert "markdown-exec: hide" not in text
+
+
+def test_generated_pages_are_left_out(site: Path) -> None:
+    """Test that the generated API reference and the landing page are linked or skipped, not copied."""
+    assert not (site / "index.md").exists()
+    assert not (site / CONFIG["plugins"]["api-autonav"]["api_root_uri"]).exists()

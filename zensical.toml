@@ -46,6 +46,11 @@ nav = [
         { "Zoom-dependent Visibility" = "tutorial/min-zoom.md" },
         { "FAQ" = "tutorial/faq.md" },
     ] },
+    { "AI agents" = [
+        "agents/index.md",
+        { "Agent guide" = "agents/guide.md" },
+        { "MCP server" = "agents/mcp.md" },
+    ] },
     # api-autonav adds the module pages to this section.
     { "API reference" = ["API reference/index.md"] },
 ]
@@ -171,7 +176,8 @@ custom_fences = [
 
 [project.markdown_extensions.pymdownx.snippets]
 check_paths = true
-base_path = ["./README.md", "docs"]
+# "." lets docs/agents/guide.md include the guide that ships in the package
+base_path = ["./README.md", "docs", "."]
 
 [project.markdown_extensions.pymdownx.arithmatex]
 generic = true

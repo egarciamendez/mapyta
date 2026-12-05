@@ -1,0 +1,1 @@
+--8<-- "mapyta/agent_guide.md"

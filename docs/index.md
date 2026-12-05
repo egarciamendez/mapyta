@@ -34,6 +34,7 @@ but rather to provide a simple way to create interactive maps without needing to
 - 📤 **[Export anywhere](tutorial/export.md)** — HTML, PNG, SVG, GeoJSON, async variants, and `BytesIO` buffers
 - 🧩 **[Feature groups](tutorial/layers.md)** — toggleable layers with a built-in layer control
 - 🔌 **[Set of tile providers](tutorial/configuration.md)** — OpenStreetMap, CartoDB, Esri, Stamen, and Kadaster
+- 🤖 **[Ready for AI agents](agents/index.md)** — a guide your coding agent can read, and an MCP server for maps without code
 
 </div>
 

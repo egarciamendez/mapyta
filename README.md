@@ -57,6 +57,7 @@ but rather to provide a simple way to create interactive maps without needing to
 - 📤 **[Export anywhere](https://egarciamendez.github.io/mapyta/tutorial/export/)** — HTML, PNG, SVG, GeoJSON, async variants, and `BytesIO` buffers
 - 🧩 **[Feature groups](https://egarciamendez.github.io/mapyta/tutorial/layers/)** — toggleable layers with a built-in layer control
 - 🔌 **[Set of tile providers](https://egarciamendez.github.io/mapyta/tutorial/configuration/)** — OpenStreetMap, CartoDB, Esri, Stamen, and Kadaster
+- 🤖 **[Ready for AI agents](https://egarciamendez.github.io/mapyta/agents/)** — a guide your coding agent can read, and an MCP server for maps without code
 
 ---
 
@@ -111,6 +112,35 @@ heatmaps, clusters, drawing tools, and more — each as a live, interactive map 
 through the **[Tutorial](https://egarciamendez.github.io/mapyta/tutorial/)** one concept
 at a time.
 
+## Using Mapyta with AI agents
+
+Working with a coding agent such as Claude Code, Cursor or Copilot? Mapyta ships a guide written for agents, so the first map is right
+instead of a guess at the API. It comes with the package and always matches the installed version:
+
+```bash
+python -m mapyta agents
+```
+
+Point your agent at it by adding this to the `AGENTS.md`, `CLAUDE.md` or rules file of your project:
+
+```markdown
+## Maps
+
+Use Mapyta for maps. Before writing Mapyta code, run `python -m mapyta agents` and follow the guide it prints.
+```
+
+The same guide is available as an [Agent Skill](https://egarciamendez.github.io/mapyta/agents/#as-an-agent-skill), and the whole
+documentation as Markdown through [`llms.txt`](https://egarciamendez.github.io/mapyta/llms.txt).
+
+Want a map without writing code? The **MCP server** lets an agent in Claude Desktop, Cursor, VS Code or any other MCP client build one
+from a description:
+
+```bash
+claude mcp add mapyta -- uvx --from "mapyta[mcp]" mapyta-mcp
+```
+
+See **[Mapyta with AI agents](https://egarciamendez.github.io/mapyta/agents/)** for the setup per client and what the server can do.
+
 ## Contributing
 
 Issues and pull requests are welcome. To set up a local development environment:
@@ -121,6 +151,8 @@ cd mapyta
 uv sync --all-extras --all-groups
 uv run pytest
 ```
+
+Agents working on this repository read [`AGENTS.md`](AGENTS.md).
 
 Please open an [issue](https://github.com/egarciamendez/mapyta/issues) to discuss
 substantial changes before starting.

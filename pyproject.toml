@@ -39,6 +39,12 @@ Issues = "https://github.com/egarciamendez/mapyta/issues"
 export = [
     "selenium>=4.44.0",
 ]
+mcp = [
+    "mcp>=2.0,<3",
+]
+
+[project.scripts]
+mapyta-mcp = "mapyta.mcp:main"
 
 [dependency-groups]
 dev = [
@@ -46,6 +52,8 @@ dev = [
     "ruff==0.15.6",
     "pre-commit==4.5.1",
     "types-shapely==2.1.0.20250917",
+    # so the type checker can resolve the imports of mapyta.mcp
+    "mcp>=2.0,<3",
 ]
 docs = [
     "zensical>=0.1.5",
@@ -57,10 +65,13 @@ docs = [
     "pandas>=3.0.1",
     "polars>=1.39.3",
     "requests>=2.32.0",
+    # the MCP server page builds its example and its reference tables from the server's own code
+    "mcp>=2.0,<3",
 ]
 test = [
     "pytest==9.0.2",
     "selenium>=4.44.0",
+    "mcp>=2.0,<3",
     "pytest-cov==7.0.0",
     "pytest-describe==3.1.0",
     "pytest-pspec==0.0.4",
