@@ -77,10 +77,10 @@ from mapyta import Map, StrokeStyle
 
 m = (
     Map()
-    .add_point(Point(5.121, 52.091), marker="📍", tooltip="Dom Tower")
+    .add_point(Point(5.1214, 52.0906), marker="📍", tooltip="Dom Tower")
     .add_linestring(
-        LineString([(5.109, 52.089), (5.121, 52.091)]),
-        tooltip="Route",
+        LineString([(5.1185, 52.0899), (5.1203, 52.0904)]),
+        tooltip="Zadelstraat",
         stroke=StrokeStyle(color="#e74c3c", weight=3),
     )
 )
@@ -118,7 +118,7 @@ Like all `add_*` and configuration methods, `add_export_button()` is chainable:
 ```python
 m = (
     Map()
-    .add_point(Point(5.121, 52.091), marker="📍")
+    .add_point(Point(5.1214, 52.0906), marker="📍")
     .add_export_button()
 )
 ```

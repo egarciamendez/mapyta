@@ -11,10 +11,10 @@ from mapyta import Map, PopupStyle
 m = Map(title="Custom Popups")
 
 m.add_point(
-    point=Point(5.1213, 52.0908),
+    point=Point(5.1214, 52.0906),
     marker="📋",
     tooltip="**Utrecht**\n*Hover tooltip*",
-    popup="**Utrecht**\n\nPopulation: 361,924\nProvince: Utrecht\nFounded: 47 AD",
+    popup="**Utrecht**\n\nPopulation: 374,238\nProvince: Utrecht\nFounded: 47 AD",
     popup_style=PopupStyle(width=300, height=150),
 )
 
@@ -35,7 +35,7 @@ of to `width` x `height`.
 
 ```python
 m.add_point(
-    Point(5.1213, 52.0908),
+    Point(5.1214, 52.0906),
     popup=RawHTML('<a href="/somewhere" target="_top">Open the detail page</a>'),
     popup_style=PopupStyle(use_iframe=False),
 )
@@ -64,13 +64,13 @@ table_html = RawHTML("""
     <th style="padding:6px;">Value</th>
   </tr>
   <tr><td style="padding:4px;">Name</td><td style="padding:4px;">Utrecht</td></tr>
-  <tr style="background:#f0f0f0;"><td style="padding:4px;">Population</td><td style="padding:4px;">361,924</td></tr>
+  <tr style="background:#f0f0f0;"><td style="padding:4px;">Population</td><td style="padding:4px;">374,238</td></tr>
   <tr><td style="padding:4px;">Province</td><td style="padding:4px;">Utrecht</td></tr>
 </table>
 """)
 
 m.add_point(
-    Point(5.1213, 52.0908),
+    Point(5.1214, 52.0906),
     marker="📊",
     tooltip=RawHTML("<b>Utrecht</b><br>click for details"),
     popup=table_html,

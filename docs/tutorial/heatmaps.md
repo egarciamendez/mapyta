@@ -3,17 +3,16 @@
 For dense point data, sensor readings, incidents, GPS traces, a heatmap shows intensity patterns better than individual markers.
 
 ```python exec="true" html="true" source="tabbed-right"
-import random
-from shapely.geometry import Point
+import requests
+from shapely.geometry import shape
 from mapyta import Map, HeatmapStyle
 
-random.seed(42)
-points = [
-    Point(5.12 + random.gauss(0, 0.03), 52.09 + random.gauss(0, 0.015))
-    for _ in range(200)
-]
+# The national monuments (rijksmonumenten) in the centre of Utrecht, from the Rijksdienst voor het Cultureel Erfgoed
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/main/docs/_data/utrecht-monuments.geojson"
+monuments = requests.get(URL, timeout=30).json()["features"]
+points = [shape(monument["geometry"]) for monument in monuments]
 
-m = Map(title="Activity Heatmap")
+m = Map(title="Monument Density")
 m.add_heatmap(
     points=points,
     style=HeatmapStyle(radius=20, blur=15, min_opacity=0.4),

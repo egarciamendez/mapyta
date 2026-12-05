@@ -9,7 +9,7 @@ from mapyta import Map
 m = Map(title="Annotations")
 
 m.add_text(
-    point=Point(5.1213, 52.0908),
+    point=Point(5.1214, 52.0906),
     text="Utrecht Centrum",
     style={
         "font-size": "16px",
@@ -34,19 +34,20 @@ For geotechnical or infrastructure projects you often need a site plan with surv
 from shapely.geometry import Point
 from mapyta import Map, MapConfig
 
+# Cone penetration tests at the Grifthoek in Utrecht, as registered in the BRO
 surveys = [
-    {"lon": 5.0420, "lat": 52.0900, "name": "1123-25N-S13", "x_rd": 128650, "y_rd": 454350},
-    {"lon": 5.0435, "lat": 52.0875, "name": "1123-25N-S12", "x_rd": 128680, "y_rd": 454280},
-    {"lon": 5.0450, "lat": 52.0850, "name": "1123-25N-S11", "x_rd": 128710, "y_rd": 454210},
-    {"lon": 5.0480, "lat": 52.0848, "name": "1123-25N-S14", "x_rd": 128750, "y_rd": 454205},
-    {"lon": 5.0550, "lat": 52.0910, "name": "23248_S013",   "x_rd": 128850, "y_rd": 454380},
-    {"lon": 5.0590, "lat": 52.0905, "name": "23248_S019",   "x_rd": 128890, "y_rd": 454370},
-    {"lon": 5.0580, "lat": 52.0860, "name": "23248_S005",   "x_rd": 128880, "y_rd": 454240},
+    {"lon": 5.12589, "lat": 52.09945, "name": "CPT000000017426", "x_rd": 137095, "y_rd": 456833},
+    {"lon": 5.12685, "lat": 52.09840, "name": "CPT000000017435", "x_rd": 137160, "y_rd": 456715},
+    {"lon": 5.12661, "lat": 52.09887, "name": "CPT000000017436", "x_rd": 137144, "y_rd": 456768},
+    {"lon": 5.12598, "lat": 52.09906, "name": "CPT000000017437", "x_rd": 137101, "y_rd": 456789},
+    {"lon": 5.12678, "lat": 52.09929, "name": "CPT000000017459", "x_rd": 137156, "y_rd": 456815},
+    {"lon": 5.12613, "lat": 52.09875, "name": "CPT000000025617", "x_rd": 137111, "y_rd": 456755},
+    {"lon": 5.12546, "lat": 52.09882, "name": "CPT000000036217", "x_rd": 137065, "y_rd": 456763},
 ]
 
 m = Map(
     title="CPT Survey Locations",
-    config=MapConfig(tile_layer="openstreetmap", zoom_start=15),
+    config=MapConfig(tile_layer="openstreetmap", zoom_start=18),
 )
 
 for s in surveys:
@@ -71,7 +72,7 @@ print(m.to_html()) # markdown-exec: hide
 from shapely.geometry import Point
 from mapyta import RawHTML
 
-pt = Point(5.0420, 52.0900)
+pt = Point(5.12589, 52.09945)
 m.add_point(pt, marker="fa-location-dot", caption=RawHTML("R<sub>c;cal</sub>"))
 ```
 
