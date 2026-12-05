@@ -84,6 +84,17 @@ class TestSpecValidation:
         with pytest.raises(ValidationError, match="exactly one of"):
             _spec(layer)
 
+    def test_empty_basemap_list_is_rejected(self) -> None:
+        """
+        Scenario: The list of basemaps is empty.
+
+        Given: A specification with basemap set to an empty list
+        When: The specification is validated
+        Then: Validation fails instead of the map builder
+        """
+        with pytest.raises(ValidationError, match="at least 1 item"):
+            _spec({"type": "markers", "points": [{"x": 5, "y": 52}]}, basemap=[])
+
     def test_heatmap_point_needs_two_or_three_numbers(self) -> None:
         """
         Scenario: A heatmap point has the wrong length.
@@ -180,6 +191,27 @@ class TestGeoJsonNormalisation:
         collection = {"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {}, "geometry": None}, ZONES["features"][0]]}
 
         assert len(to_wgs84_features(collection)) == 1
+
+    def test_geometry_collection_members_are_transformed(self) -> None:
+        """
+        Scenario: A GeometryCollection holds RD New coordinates.
+
+        Given: A GeometryCollection with a point and a line in RD New
+        When: It is normalised
+        Then: Every member is in WGS84
+        """
+        collection = {
+            "type": "GeometryCollection",
+            "geometries": [
+                {"type": "Point", "coordinates": [155_000, 463_000]},
+                {"type": "LineString", "coordinates": [[155_000, 463_000], [155_400, 463_250]]},
+            ],
+        }
+
+        point, line = to_wgs84_features(collection)[0]["geometry"]["geometries"]
+
+        assert point["coordinates"][0] == pytest.approx(5.387, abs=0.01)
+        assert line["coordinates"][1][1] == pytest.approx(52.157, abs=0.01)
 
     def test_non_geojson_is_refused(self) -> None:
         """
@@ -419,6 +451,38 @@ class TestFileLoading:
         feature = load_features(FileSource(path="nocrs.gpkg"), tmp_path)[0]
 
         assert feature["geometry"]["coordinates"][0] == pytest.approx(5.387, abs=0.01)
+
+    def test_virtual_dataset_is_refused_whatever_its_name(self, tmp_path: Path) -> None:
+        """
+        Scenario: A GDAL virtual dataset in the working directory points at a file outside it.
+
+        Given: A file named like a GeoPackage whose content is a VRT referring to a file elsewhere
+        When: It is loaded
+        Then: A MapSpecError refuses it before anything is opened
+        """
+        vrt = '<OGRVRTDataSource><OGRVRTLayer name="x"><SrcDataSource>/etc/passwd</SrcDataSource></OGRVRTLayer></OGRVRTDataSource>'
+        (tmp_path / "innocent.gpkg").write_text(vrt, encoding="utf-8")
+
+        with (
+            patch("mapyta.mcp.builder.gpd.read_file") as read_file,
+            pytest.raises(MapSpecError, match="virtual dataset"),
+        ):
+            load_features(FileSource(path="innocent.gpkg"), tmp_path)
+        read_file.assert_not_called()
+
+    @pytest.mark.parametrize("name", ["layers.vrt", "data.xlsx", "noextension"])
+    def test_unsupported_format_lists_the_supported_ones(self, tmp_path: Path, name: str) -> None:
+        """
+        Scenario: A file is of a kind the server does not read.
+
+        Given: A file with a suffix outside the supported formats
+        When: It is loaded
+        Then: A MapSpecError lists the supported formats
+        """
+        (tmp_path / name).write_text("x", encoding="utf-8")
+
+        with pytest.raises(MapSpecError, match=r"is not a supported format\. Supported: \['\.csv', '\.fgb'"):
+            load_features(FileSource(path=name), tmp_path)
 
     def test_missing_file_is_reported(self, tmp_path: Path) -> None:
         """
@@ -778,6 +842,25 @@ class TestLayers:
         assert "Score per zone" in m.to_html()
         assert summary == ["choropleth: 2 features colored by 'score'"]
 
+    def test_choropleth_keeps_a_property_named_like_the_join_key(self, tmp_path: Path) -> None:
+        """
+        Scenario: The data has a property with the name the server joins on.
+
+        Given: Features whose _mapyta_id property holds the values to color by
+        When: A choropleth is built on that property
+        Then: The values are untouched and the join uses another name
+        """
+        collection = {
+            "type": "FeatureCollection",
+            "features": [{"type": "Feature", "properties": {"_mapyta_id": value}, "geometry": SQUARE} for value in (10.0, 90.0)],
+        }
+
+        m, _, _ = build_map(_spec({"type": "choropleth", "data": collection, "value_column": "_mapyta_id"}), tmp_path)
+
+        properties = [feature["properties"] for feature in m.to_geojson()["features"]]
+        assert [p["_mapyta_id"] for p in properties] == [10.0, 90.0]
+        assert [p["_mapyta_id_"] for p in properties] == ["0", "1"]
+
     def test_choropleth_with_unknown_value_column(self, tmp_path: Path) -> None:
         """
         Scenario: The value column is not a property of the data.
@@ -1025,11 +1108,29 @@ class TestRendering:
         When: A map is rendered to index.html
         Then: A MapSpecError is raised and the file is unchanged
         """
-        (tmp_path / "index.html").write_text("<h1>My site</h1>", encoding="utf-8")
+        (tmp_path / "index.html").write_text("<h1>My Leaflet tutorial</h1>", encoding="utf-8")
 
-        with pytest.raises(MapSpecError, match="exists and is not a map"):
+        with pytest.raises(MapSpecError, match="was not made by this server"):
             render_map(_spec(self.SPEC, output="index.html"), tmp_path)
-        assert (tmp_path / "index.html").read_text(encoding="utf-8") == "<h1>My site</h1>"
+        assert (tmp_path / "index.html").read_text(encoding="utf-8") == "<h1>My Leaflet tutorial</h1>"
+
+    def test_suffixless_output_cannot_reach_a_symlink_out_of_the_working_directory(self, tmp_path: Path) -> None:
+        """
+        Scenario: The output has no suffix and the file it becomes is a symlink to a map elsewhere.
+
+        Given: A map outside the working directory and report.html inside it linking to that map
+        When: A map is rendered to 'report'
+        Then: A MapSpecError is raised and the outside map is unchanged
+        """
+        root = tmp_path / "root"
+        root.mkdir()
+        outside = render_map(_spec(self.SPEC, output="outside"), tmp_path).html_path
+        before = outside.read_text(encoding="utf-8")
+        (root / "report.html").symlink_to(outside)
+
+        with pytest.raises(MapSpecError, match="outside the working directory"):
+            render_map(_spec(self.SPEC, output="report"), root)
+        assert outside.read_text(encoding="utf-8") == before
 
     @pytest.mark.parametrize(("output", "message"), [("map.png", "must be an .html file"), ("../map.html", "outside the working directory")])
     def test_bad_output_is_refused(self, tmp_path: Path, output: str, message: str) -> None:
@@ -1061,6 +1162,65 @@ class TestRendering:
 
         assert result.png_path == tmp_path.resolve() / "map.png"
         assert result.png_bytes == b"\x89PNG fake"
+
+    def test_png_of_a_regenerated_map_is_replaced(self, tmp_path: Path) -> None:
+        """
+        Scenario: A map with a PNG is rendered a second time.
+
+        Given: A map and its PNG, both made by an earlier render
+        When: The map is rendered again with png set to true
+        Then: The PNG is replaced
+        """
+        versions = iter([b"first", b"second"])
+
+        def fake_to_image(_self: Map, path: Path) -> Path:
+            path.write_bytes(next(versions))
+            return path
+
+        with patch.object(Map, "to_image", fake_to_image):
+            render_map(_spec(self.SPEC, png=True), tmp_path)
+            result = render_map(_spec(self.SPEC, png=True), tmp_path)
+
+        assert result.png_bytes == b"second"
+
+    def test_existing_image_is_not_overwritten(self, tmp_path: Path) -> None:
+        """
+        Scenario: A PNG is asked for where the user already has an image of that name.
+
+        Given: A map.png that is the user's own and no map.html yet
+        When: A map is rendered with png set to true
+        Then: The HTML is written, the image is untouched and a note says why there is no PNG
+        """
+        (tmp_path / "map.png").write_bytes(b"holiday photo")
+
+        with patch.object(Map, "to_image") as to_image:
+            result = render_map(_spec(self.SPEC, png=True), tmp_path)
+
+        to_image.assert_not_called()
+        assert result.html_path.is_file()
+        assert (tmp_path / "map.png").read_bytes() == b"holiday photo"
+        assert "No PNG was made: 'map.png' exists and was not made by this server" in result.notes[0]
+
+    def test_png_cannot_reach_a_symlink_out_of_the_working_directory(self, tmp_path: Path) -> None:
+        """
+        Scenario: The PNG next to the map is a symlink to a file elsewhere.
+
+        Given: A working directory where map.png links to a file outside it
+        When: A map is rendered with png set to true
+        Then: Nothing is written through the link and a note says why there is no PNG
+        """
+        root = tmp_path / "root"
+        root.mkdir()
+        outside = tmp_path / "outside.png"
+        outside.write_bytes(b"elsewhere")
+        (root / "map.png").symlink_to(outside)
+
+        with patch.object(Map, "to_image") as to_image:
+            result = render_map(_spec(self.SPEC, png=True), root)
+
+        to_image.assert_not_called()
+        assert outside.read_bytes() == b"elsewhere"
+        assert "outside the working directory" in result.notes[0]
 
     @pytest.mark.parametrize(
         ("error", "expected"), [(ImportError("Image export requires selenium>=4.6.\n  pip install"), "selenium"), (RuntimeError(), "RuntimeError")]

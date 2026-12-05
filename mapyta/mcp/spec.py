@@ -23,7 +23,7 @@ class FileSource(_Model):
     """A data file inside the server's working directory."""
 
     path: str = Field(
-        description="File path, relative to the server's working directory. GeoJSON, CSV, GeoPackage, Shapefile or another vector file."
+        description="File path, relative to the server's working directory. GeoJSON, CSV, GeoPackage, Shapefile, FlatGeobuf, KML, GPX or GML."
     )
     x_column: str | None = Field(default=None, description="CSV only: column with x / longitude. Detected from common names when omitted.")
     y_column: str | None = Field(default=None, description="CSV only: column with y / latitude. Detected from common names when omitted.")
@@ -227,7 +227,7 @@ class MapSpec(_Model):
     title: str | None = Field(default=None, description="Title shown at the top of the map.")
     output: str = Field(default="map.html", description="HTML file to write, relative to the server's working directory.")
     png: bool = Field(default=False, description="Also render a PNG and return it as an image. Needs the 'export' extra and Chrome.")
-    basemap: TileProviderKey | list[TileProviderKey] = Field(
+    basemap: TileProviderKey | Annotated[list[TileProviderKey], Field(min_length=1)] = Field(
         default="openstreetmap",
         description="Background map. A list gives the reader a choice. See list_map_options.",
     )

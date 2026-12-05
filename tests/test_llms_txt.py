@@ -51,6 +51,31 @@ def test_clean_markdown_writes_out_included_files() -> None:
     assert SCRIPT.clean_markdown('--8<-- "mapyta/agent_guide.md"\n') == agents.guide()
 
 
+def test_clean_markdown_replaces_an_output_only_block_by_its_output() -> None:
+    """Test that a block which shows only its output is published as that output, while a block that shows its source stays code."""
+    page = '# T\n\n```python exec="true"\nprint("| a | b |")\n```\n\n```python exec="true" source="above"\nprint("kept")\n```\n'
+
+    assert SCRIPT.clean_markdown(page) == '# T\n\n| a | b |\n\n```python\nprint("kept")\n```\n'
+
+
+def test_mcp_page_is_published_with_its_reference_tables(site: Path) -> None:
+    """Test that the Markdown copy of the MCP server page holds the generated specification tables, not their generator."""
+    text = (site / "agents" / "mcp.md").read_text(encoding="utf-8")
+
+    assert "#### Layer `choropleth`" in text
+    assert "| `value_column` *(required)* |" in text
+    assert "def table(" not in text
+
+
+def test_site_url_can_be_overridden(tmp_path: Path) -> None:
+    """Test that a pull request preview gets links to itself rather than to the production site."""
+    SCRIPT.build(tmp_path, site_url="https://example.org/pr-preview/pr-1")
+
+    text = (tmp_path / "llms.txt").read_text(encoding="utf-8")
+    assert "(https://example.org/pr-preview/pr-1/tutorial/first-map.md)" in text
+    assert CONFIG["site_url"] not in text
+
+
 def test_nav_pages_flattens_sections() -> None:
     """Test that nested nav entries come out in order, with their section and title."""
     nav = [{"Home": "index.md"}, {"Guide": ["guide/index.md", {"First": "guide/first.md"}]}]

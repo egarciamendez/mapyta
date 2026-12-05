@@ -33,12 +33,14 @@ m.add_polygon(Polygon([(5.11, 52.08), (5.13, 52.08), (5.13, 52.10), (5.11, 52.10
 m.to_html("utrecht.html")
 ```
 
-Every `add_*` method returns the map, so calls can be chained. Without a `center`, the map fits its data.
+Every `add_*` method returns the map, so calls can be chained; the one exception is `add_colorbar`, which returns the color scale.
+Without a `center`, the map fits its data.
 
 ## Rules that prevent the usual mistakes
 
 1. **Coordinates are `(x, y)`: longitude first, then latitude.** `Point(5.12, 52.09)` is Utrecht; `Point(52.09, 5.12)` is in the Indian Ocean.
-   The only exceptions take `(lat, lon)` tuples and say so: `Map(center=(lat, lon))` and the tuple form of `add_heatmap` and `add_text`.
+   The only exceptions take `(lat, lon)` tuples and say so: `Map(center=(lat, lon))` and the tuple form of `add_heatmap`,
+   `add_heatmap_with_time` and `add_text`. Shapely Points are `(lon, lat)` everywhere.
 2. **Do not reproject Dutch RD New (EPSG:28992).** It is detected from the coordinate range and transformed for you: `Point(155_000, 463_000)`
    just works. For any other CRS pass `Map(source_crs="EPSG:...")`.
 3. **`add_geojson`, `add_choropleth` and `add_dataframe` expect WGS84** and do not transform. Reproject a GeoDataFrame first
@@ -81,7 +83,7 @@ Every `add_*` method returns the map, so calls can be chained. Without a `center
 | Combine two maps | `m1 + m2` |
 
 Output: `to_html(path)` writes a file and `to_html()` returns the HTML string. `to_image(path)`, `to_bytesio()` and `await to_image_async()`
-render a PNG and need the `export` extra. `to_geojson()` returns everything on the map as a FeatureCollection. In a notebook, leave
+render a PNG and need the `export` extra. `to_geojson()` returns the features on the map as a FeatureCollection (animated heatmaps are not included). In a notebook, leave
 the map as the last expression of a cell to display it.
 
 ## Map configuration

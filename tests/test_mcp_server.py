@@ -122,7 +122,7 @@ class TestTools:
         When: create_map is called
         Then: The reply is an error that names the exception instead of hiding it
         """
-        with patch.object(Map, "to_html", side_effect=OSError("disk full")):
+        with patch.object(Map, "get_standalone_html", side_effect=OSError("disk full")):
             result = _call(tmp_path, "create_map", SPEC)
 
         assert result.is_error

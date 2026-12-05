@@ -2,7 +2,7 @@
 
 Zensical renders the pages to HTML only, and an AI agent reads Markdown far more cheaply than HTML. Run this after ``zensical build``::
 
-    uv run python scripts/build_llms_txt.py site
+    uv run python scripts/build_llms_txt.py site [--site-url https://...]
 
 ``llms.txt`` follows https://llmstxt.org: a summary and a link per page. ``llms-full.txt`` is the agent guide followed by every tutorial page,
 for an agent that wants the documentation in a single request.
@@ -10,8 +10,10 @@ for an agent that wants the documentation in a single request.
 
 from __future__ import annotations
 
+import argparse
+import contextlib
+import io
 import re
-import sys
 import tomllib
 from pathlib import Path
 from typing import Any
@@ -28,6 +30,8 @@ SUMMARY = (
 FRONT_MATTER = re.compile(r"\A---\n.*?\n---\n+", re.DOTALL)
 FENCE_OPTIONS = re.compile(r"^(?P<fence>[ \t]*```\w+)[ \t]+\S.*$", re.MULTILINE)
 HIDDEN_LINE = re.compile(r"^.*# markdown-exec: hide[ \t]*\n", re.MULTILINE)
+# A block that is executed and shows only its output, as the generated reference tables on the MCP server page are
+OUTPUT_ONLY_BLOCK = re.compile(r'^```python exec="true"\n(?P<code>.*?)^```\n', re.MULTILINE | re.DOTALL)
 SNIPPET = re.compile(r'^--8<-- "(?P<path>[^"]+)"[ \t]*$', re.MULTILINE)
 
 
@@ -42,13 +46,33 @@ def clean_markdown(text: str) -> str:
     Returns
     -------
     str
-        The page without front matter, without the options on code fences, without the lines markdown-exec hides from the reader, and with
-        the files it includes from the repository written out.
+        The page without front matter, without the options on code fences, without the lines markdown-exec hides from the reader, with
+        the files it includes from the repository written out, and with each block that only shows its output replaced by that output.
     """
     text = SNIPPET.sub(lambda match: (ROOT / match["path"]).read_text(encoding="utf-8").strip(), text)
+    text = OUTPUT_ONLY_BLOCK.sub(lambda match: run_block(match["code"]), text)
     text = FRONT_MATTER.sub("", text)
     text = HIDDEN_LINE.sub("", text)
     return FENCE_OPTIONS.sub(r"\g<fence>", text).strip() + "\n"
+
+
+def run_block(code: str) -> str:
+    """Run a documentation code block and return what it prints, as markdown-exec does during the site build.
+
+    Parameters
+    ----------
+    code : str
+        Python source of the block.
+
+    Returns
+    -------
+    str
+        Everything the block wrote to standard output.
+    """
+    output = io.StringIO()
+    with contextlib.redirect_stdout(output):
+        exec(compile(code, "<docs>", "exec"), {"__name__": "__docs__"})
+    return output.getvalue()
 
 
 def nav_pages(entries: list[Any], section: str = "") -> list[tuple[str, str, str]]:
@@ -85,7 +109,7 @@ def page_title(text: str, fallback: str) -> str:
     return match.group(1).strip() if match else fallback
 
 
-def build(site_dir: Path, config: dict[str, Any] | None = None) -> list[Path]:
+def build(site_dir: Path, config: dict[str, Any] | None = None, site_url: str | None = None) -> list[Path]:
     """Write the agent-readable files into a built site.
 
     Parameters
@@ -94,6 +118,9 @@ def build(site_dir: Path, config: dict[str, Any] | None = None) -> list[Path]:
         Output directory of ``zensical build``.
     config : dict[str, Any] | None
         The ``project`` table of ``zensical.toml``. Read from the repository when ``None``.
+    site_url : str | None
+        Address the site is served from, for the links. Defaults to the ``site_url`` of the configuration; a pull request preview is
+        served from elsewhere and passes its own.
 
     Returns
     -------
@@ -102,7 +129,7 @@ def build(site_dir: Path, config: dict[str, Any] | None = None) -> list[Path]:
     """
     if config is None:
         config = tomllib.loads((ROOT / "zensical.toml").read_text(encoding="utf-8"))["project"]
-    site_url = config["site_url"].rstrip("/") + "/"
+    site_url = (site_url or config["site_url"]).rstrip("/") + "/"
     api_root = config["plugins"]["api-autonav"]["api_root_uri"]
 
     written: list[Path] = []
@@ -142,5 +169,9 @@ def build(site_dir: Path, config: dict[str, Any] | None = None) -> list[Path]:
 
 
 if __name__ == "__main__":
-    for path in build(Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "site"):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("site_dir", type=Path, nargs="?", default=ROOT / "site", help="Output directory of 'zensical build'.")
+    parser.add_argument("--site-url", default=None, help="Address the site is served from. Defaults to site_url in zensical.toml.")
+    arguments = parser.parse_args()
+    for path in build(arguments.site_dir, site_url=arguments.site_url):
         print(path)
