@@ -22,9 +22,10 @@ from shapely.geometry import LineString, Point, Polygon
 from mapyta import Map
 
 m = Map(title="Utrecht")
-m.add_point(Point(5.1213, 52.0908), marker="🏛️", caption="Dom", tooltip="**Dom Tower**", popup="Built 1321-1382")
-m.add_linestring(LineString([(5.1213, 52.0908), (5.1178, 52.0865)]), stroke={"color": "#e74c3c", "weight": 4})
-m.add_polygon(Polygon([(5.11, 52.08), (5.13, 52.08), (5.13, 52.10), (5.11, 52.10)]), fill={"color": "#2ecc71", "opacity": 0.2})
+m.add_point(Point(5.1214, 52.0906), marker="🏛️", caption="Dom", tooltip="**Dom Tower**", popup="Built 1321-1382")
+m.add_linestring(LineString([(5.1185, 52.0899), (5.1203, 52.0904)]), tooltip="Zadelstraat", stroke={"color": "#e74c3c", "weight": 4})
+griftpark = Polygon([(5.1246, 52.0990), (5.1289, 52.0984), (5.1295, 52.1021), (5.1240, 52.1018)])
+m.add_polygon(griftpark, tooltip="Griftpark", fill={"color": "#2ecc71", "opacity": 0.2})
 m.to_html("utrecht.html")
 ```
 
@@ -111,19 +112,20 @@ from shapely.geometry import Point
 
 from mapyta import ClusterStyle, Map
 
-rows = [("CPT-01", 155_000, 463_000, "done"), ("CPT-02", 155_400, 463_250, "planned")]  # RD New, detected automatically
-color = {"done": "#27ae60", "planned": "#e67e22"}
+# Soundings from the BRO in Utrecht, with their quality class. RD New, detected automatically
+rows = [("CPT000000025617", 137_111, 456_755, "class 2"), ("CPT000000017437", 137_101, 456_789, "not applicable")]
+color = {"class 2": "#27ae60", "not applicable": "#999999"}
 
 m = Map(title="Soundings")
 m.add_points(
     [Point(x, y) for _, x, y, _ in rows],
     marker="triangle-bottom",
     captions=[name for name, *_ in rows],
-    colors=[color[status] for *_, status in rows],
-    tooltips=[f"**{name}**: {status}" for name, _, _, status in rows],
+    colors=[color[quality] for *_, quality in rows],
+    tooltips=[f"**{name}**: {quality}" for name, _, _, quality in rows],
     cluster=ClusterStyle(disable_at_zoom=15),
 )
-m.add_legend([(c, label) for label, c in color.items()], title="Status")
+m.add_legend([(c, label) for label, c in color.items()], title="Quality")
 m.to_html("soundings.html")
 ```
 
@@ -132,24 +134,37 @@ Choropleth from GeoJSON, numeric or categorical:
 ```python
 from mapyta import Map
 
+# Two districts of Utrecht, coarsely outlined, with their residents per km² (CBS, 2024)
+binnenstad = [[5.1262, 52.0950], [5.1298, 52.0853], [5.1224, 52.0787], [5.1088, 52.0850], [5.0983, 52.0852], [5.1063, 52.0936], [5.1152, 52.0971]]
+oost = [
+    [5.1262, 52.0950], [5.1298, 52.0853], [5.1224, 52.0787], [5.1372, 52.0721], [5.1528, 52.0567], [5.1595, 52.0673], [5.1557, 52.0714],
+    [5.1607, 52.0806], [5.1814, 52.0762], [5.1952, 52.0773], [5.1862, 52.0929], [5.1606, 52.0948], [5.1563, 52.0984],
+]
 geojson = {
     "type": "FeatureCollection",
     "features": [
         {
             "type": "Feature",
-            "properties": {"name": "West", "score": 74},
-            "geometry": {"type": "Polygon", "coordinates": [[[4.84, 52.36], [4.88, 52.36], [4.88, 52.38], [4.84, 52.38], [4.84, 52.36]]]},
+            "properties": {"name": "Binnenstad", "density": 7785},
+            "geometry": {"type": "Polygon", "coordinates": [[*binnenstad, binnenstad[0]]]},
         },
         {
             "type": "Feature",
-            "properties": {"name": "Centrum", "score": 92},
-            "geometry": {"type": "Polygon", "coordinates": [[[4.88, 52.36], [4.92, 52.36], [4.92, 52.38], [4.88, 52.38], [4.88, 52.36]]]},
+            "properties": {"name": "Oost", "density": 3115},
+            "geometry": {"type": "Polygon", "coordinates": [[*oost, oost[0]]]},
         },
     ],
 }
 
-m = Map(title="Score per district")
-m.add_choropleth(geojson, value_column="score", key_on="feature.properties.name", colors="blues", legend_name="Score", hover_fields=["name", "score"])
+m = Map(title="Density per district")
+m.add_choropleth(
+    geojson,
+    value_column="density",
+    key_on="feature.properties.name",
+    colors="blues",
+    legend_name="Residents per km²",
+    hover_fields=["name", "density"],
+)
 m.to_html("districts.html")
 ```
 
@@ -164,9 +179,9 @@ from mapyta import Map
 
 m = Map(title="Utrecht")
 m.create_feature_group("Museums")
-m.add_point(Point(5.1178, 52.0865), marker="🖼️", tooltip="**Centraal Museum**")
+m.add_point(Point(5.1260, 52.0838), marker="🖼️", tooltip="**Centraal Museum**")
 m.create_feature_group("Parks", show=False)  # hidden until ticked
-m.add_point(Point(5.1248, 52.0855), marker="🌳", tooltip="**Wilhelminapark**")
+m.add_point(Point(5.1407, 52.0879), marker="🌳", tooltip="**Wilhelminapark**")
 m.reset_target()
 m.add_layer_control(collapsed=False)
 m.to_html("layers.html")
@@ -180,7 +195,8 @@ from shapely.geometry import Point
 
 from mapyta import Map
 
-gdf = gpd.GeoDataFrame({"name": ["A", "B"], "depth": [12.5, 30.0]}, geometry=[Point(155_000, 463_000), Point(155_400, 463_250)], crs="EPSG:28992")
+soundings = {"name": ["CPT000000025617", "CPT000000017437"], "depth": [25.2, 53.6]}
+gdf = gpd.GeoDataFrame(soundings, geometry=[Point(137_111, 456_755), Point(137_101, 456_789)], crs="EPSG:28992")
 m = Map.from_geodataframe(gdf, hover_columns=["name", "depth"], color_column="depth", legend_name="Depth [m]")
 m.to_html("boreholes.html")
 ```
