@@ -72,7 +72,7 @@ from shapely.geometry import shape
 from mapyta import Map
 
 # The cone penetration tests in the centre of Utrecht, from the BRO (Basisregistratie Ondergrond)
-URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/3e521f319373b2c084df01fd9c4a5472a8472339/docs/_data/utrecht-cpts.geojson"
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/4d4fa745603a9d7f92d092edf0edb0cf2ddcc243/docs/_data/utrecht-cpts.geojson"
 cpts = requests.get(URL, timeout=30).json()["features"]
 
 # The quality class the BRO registers for each test

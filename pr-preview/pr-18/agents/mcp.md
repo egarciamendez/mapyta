@@ -115,12 +115,13 @@ Without it the server still writes the HTML map and says that no image was made.
 ## The working directory
 
 The server reads data files from one folder and writes maps into that same folder, and nowhere else. A path that leaves it is refused, and
-an existing file is only overwritten when it is a map this server made earlier.
+an existing file is only overwritten when it is a map or an image this server made earlier.
 
 The folder is, in this order: the `--root` argument, the `MAPYTA_MCP_ROOT` environment variable, or the directory the client starts the
 server in, which for coding agents and editors is your project.
 
-The server fetches nothing from the internet. The map it writes loads its background tiles in the browser, as every Mapyta map does.
+The server downloads no data from the internet. The map it writes loads its background tiles in the browser, as every Mapyta map does;
+when a PNG is asked for, the headless browser on the server's machine loads those tiles too.
 
 ## What to ask
 
@@ -203,7 +204,8 @@ automatically; any other CRS is named in `source_crs`. Tooltips and popups accep
 
 Small data goes inline. Larger data is passed as a file, so it never has to pass through the model: GeoJSON, CSV (with `x`/`y`,
 `lon`/`lat` or WKT columns), GeoPackage, Shapefile, FlatGeobuf, KML, GPX and GML are read, in whatever CRS they are stored. CSV files may be
-separated by commas, semicolons or tabs, and numbers written with a decimal comma (`155000,5`) are read as numbers.
+separated by commas, semicolons or tabs, and in a semicolon or tab separated file numbers written with a decimal comma (`155000,5`) are
+read as numbers.
 
 The tables below are generated from the server's own schema.
 
@@ -218,7 +220,7 @@ The tables below are generated from the server's own schema.
 | `basemap` | `basemap key, or a list of them` | Background map. A list gives the reader a choice. See list_map_options. |
 | `source_crs` | `str \| None` | CRS of all inline coordinates, e.g. 'EPSG:28992'. When omitted, Dutch RD New is detected and anything else is read as WGS84. |
 | `center` | `Center \| None` | Map center. The map fits its data when omitted. |
-| `zoom` | `int \| None` | Initial zoom level. Only used together with center. |
+| `zoom` | `int \| None` | Initial zoom level, from 0 (the world) to 19 (a building). Only used together with center. |
 | `legend` | `Legend \| None` | A legend of named colors, for the colors of markers and shapes. |
 | `layer_control` | `bool \| None` | Show the layer toggle. On by default when the map has groups or several basemaps. |
 | `fullscreen` | `bool` | Add a fullscreen button. |

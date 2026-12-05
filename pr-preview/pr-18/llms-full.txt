@@ -36,7 +36,8 @@ Without a `center`, the map fits its data.
 
 1. **Coordinates are `(x, y)`: longitude first, then latitude.** `Point(5.12, 52.09)` is Utrecht; `Point(52.09, 5.12)` is in the Indian Ocean.
    The only exceptions take `(lat, lon)` tuples and say so: `Map(center=(lat, lon))` and the tuple form of `add_heatmap`,
-   `add_heatmap_with_time` and `add_text`. Shapely Points are `(lon, lat)` everywhere.
+   `add_heatmap_with_time` and `add_text`. Shapely geometries are `(x, y)` everywhere: `(lon, lat)` in WGS84, `(easting, northing)` in a
+   projected CRS.
 2. **Do not reproject Dutch RD New (EPSG:28992).** It is detected from the coordinate range and transformed for you: `Point(155_000, 463_000)`
    just works. For any other CRS pass `Map(source_crs="EPSG:...")`.
 3. **`add_geojson`, `add_choropleth` and `add_dataframe` expect WGS84** and do not transform. Reproject a GeoDataFrame first
@@ -46,8 +47,9 @@ Without a `center`, the map fits its data.
    `stroke={"color": "red", "weight": 2}`. Marker and caption styles are CSS dicts: `marker_style={"font-size": "24px", "color": "green"}`.
 6. **Many points go through `add_points`, not a loop over `add_point`.** One call writes one compact layer. Above a few thousand points add
    `cluster=ClusterStyle()`.
-7. **Feature groups are stateful.** After `create_feature_group("Name")`, every `add_*` call lands in that group until the next
-   `create_feature_group`, `set_feature_group` or `reset_target()`. Call `add_layer_control()` once, at the end.
+7. **Feature groups are stateful.** After `create_feature_group("Name")`, every `add_*` call that draws data lands in that group until the
+   next `create_feature_group`, `set_feature_group` or `reset_target()`; basemaps from `add_tile_layer` always go on the map itself. Call
+   `add_layer_control()` once, at the end.
 8. **PNG export needs the `export` extra and a browser.** Prefer `to_html` unless an image was asked for.
 9. **Do not reach for Folium first.** `m.folium_map` is the escape hatch for what Mapyta does not offer, not the starting point.
 
@@ -60,7 +62,7 @@ Without a `center`, the map fits its data.
 | Fixed-size circle | `add_circle(point, style=CircleStyle(radius=, stroke=, fill=))` |
 | Line | `add_linestring(line, stroke=, tooltip=, popup=)` |
 | Polygon | `add_polygon(polygon, stroke=, fill=, tooltip=, popup=)` |
-| Any Shapely geometry | `add_geometry(geom, ...)`, which dispatches on the type, multi-geometries included |
+| A Shapely geometry of any type | `add_geometry(geom, ...)`, which dispatches on the type, multi-geometries included (not `GeometryCollection`) |
 | GeoJSON dict, string or file | `add_geojson(data, hover_fields=, style=, highlight=)` |
 | Pandas or Polars frame with a WKT column | `add_dataframe(df, geometry_col="geometry", hover_fields=)` |
 | GeoDataFrame | `Map.from_geodataframe(gdf, hover_columns=, popup_columns=, color_column=, colors=, legend_name=)` |
@@ -71,7 +73,7 @@ Without a `center`, the map fits its data.
 | Color scale legend | `add_colorbar(colors, vmin, vmax, legend_name)` |
 | Toggleable layers | `create_feature_group(name)`, then `add_*`, then `add_layer_control()` |
 | One-of-many layers | `add_layer_dropdown()` instead of `add_layer_control()` |
-| Find a feature | `add_search_control()`; hide non-matching markers with `add_filter_control()` |
+| Find a feature | `add_search_control()`; hide non-matching markers of `add_points` layers with `add_filter_control()` |
 | Hide until zoomed in | `min_zoom=` on most `add_*` methods |
 | Animation | `add_ant_path`, `add_heatmap_with_time`, `add_timestamped_geojson` |
 | Let the reader draw | `enable_draw(tools=["polygon", "marker"], on_submit=)` |
@@ -235,26 +237,26 @@ pip install mapyta
 
 | Page | Concept |
 |------|---------|
-| [Your First Map](first-map.md) | Create a map with a single point and export to HTML |
-| [Lines & Polygons](geometries.md) | Add linestrings, polygons, and multi-geometries |
-| [Markers](markers.md) | Emoji, Font Awesome, and circle markers |
-| [Tooltips & Popups](tooltips-popups.md) | Markdown tooltips, click popups, and raw HTML |
-| [Feature Groups](layers.md) | Toggleable layers with layer control |
-| [Choropleth Maps](choropleth.md) | Color-code areas by numeric value |
-| [Heatmaps](heatmaps.md) | Visualize point density |
-| [Marker Clusters](clusters.md) | Group hundreds of markers at low zoom |
-| [GeoPandas Integration](geodataframe.md) | Build a map directly from a GeoDataFrame |
-| [DataFrames (Pandas & Polars)](dataframe.md) | Add any DataFrame with a WKT geometry column |
-| [Open data (CBS & PDOK)](open-data.md) | Real Dutch datasets: provinces, population density, BAG buildings |
-| [Coordinate Detection](coordinates.md) | Automatic RD New → WGS84 transformation |
-| [Map Configuration](configuration.md) | Tile providers, zoom, and optional plugins |
-| [Text Annotations](text-annotations.md) | Floating labels and site plan markers |
-| [Export](export.md) | HTML, PNG, GeoJSON, download button, async, BytesIO |
-| [Drawing Tools](drawing.md) | Let users draw on the map and capture their input |
-| [Animated Layers](animated.md) | Ant paths, heatmap-with-time, timestamped GeoJSON |
-| [Advanced](advanced.md) | Merge maps, GeoJSON layers, escape hatch |
-| [Zoom-dependent Visibility](min-zoom.md) | Hide layers until the user zooms in |
-| [FAQ](faq.md) | Common questions and answers |
+| [Your First Map](https://egarciamendez.github.io/mapyta/pr-preview/pr-18/tutorial/first-map.md) | Create a map with a single point and export to HTML |
+| [Lines & Polygons](https://egarciamendez.github.io/mapyta/pr-preview/pr-18/tutorial/geometries.md) | Add linestrings, polygons, and multi-geometries |
+| [Markers](https://egarciamendez.github.io/mapyta/pr-preview/pr-18/tutorial/markers.md) | Emoji, Font Awesome, and circle markers |
+| [Tooltips & Popups](https://egarciamendez.github.io/mapyta/pr-preview/pr-18/tutorial/tooltips-popups.md) | Markdown tooltips, click popups, and raw HTML |
+| [Feature Groups](https://egarciamendez.github.io/mapyta/pr-preview/pr-18/tutorial/layers.md) | Toggleable layers with layer control |
+| [Choropleth Maps](https://egarciamendez.github.io/mapyta/pr-preview/pr-18/tutorial/choropleth.md) | Color-code areas by numeric value |
+| [Heatmaps](https://egarciamendez.github.io/mapyta/pr-preview/pr-18/tutorial/heatmaps.md) | Visualize point density |
+| [Marker Clusters](https://egarciamendez.github.io/mapyta/pr-preview/pr-18/tutorial/clusters.md) | Group hundreds of markers at low zoom |
+| [GeoPandas Integration](https://egarciamendez.github.io/mapyta/pr-preview/pr-18/tutorial/geodataframe.md) | Build a map directly from a GeoDataFrame |
+| [DataFrames (Pandas & Polars)](https://egarciamendez.github.io/mapyta/pr-preview/pr-18/tutorial/dataframe.md) | Add any DataFrame with a WKT geometry column |
+| [Open data (CBS & PDOK)](https://egarciamendez.github.io/mapyta/pr-preview/pr-18/tutorial/open-data.md) | Real Dutch datasets: provinces, population density, BAG buildings |
+| [Coordinate Detection](https://egarciamendez.github.io/mapyta/pr-preview/pr-18/tutorial/coordinates.md) | Automatic RD New → WGS84 transformation |
+| [Map Configuration](https://egarciamendez.github.io/mapyta/pr-preview/pr-18/tutorial/configuration.md) | Tile providers, zoom, and optional plugins |
+| [Text Annotations](https://egarciamendez.github.io/mapyta/pr-preview/pr-18/tutorial/text-annotations.md) | Floating labels and site plan markers |
+| [Export](https://egarciamendez.github.io/mapyta/pr-preview/pr-18/tutorial/export.md) | HTML, PNG, GeoJSON, download button, async, BytesIO |
+| [Drawing Tools](https://egarciamendez.github.io/mapyta/pr-preview/pr-18/tutorial/drawing.md) | Let users draw on the map and capture their input |
+| [Animated Layers](https://egarciamendez.github.io/mapyta/pr-preview/pr-18/tutorial/animated.md) | Ant paths, heatmap-with-time, timestamped GeoJSON |
+| [Advanced](https://egarciamendez.github.io/mapyta/pr-preview/pr-18/tutorial/advanced.md) | Merge maps, GeoJSON layers, escape hatch |
+| [Zoom-dependent Visibility](https://egarciamendez.github.io/mapyta/pr-preview/pr-18/tutorial/min-zoom.md) | Hide layers until the user zooms in |
+| [FAQ](https://egarciamendez.github.io/mapyta/pr-preview/pr-18/tutorial/faq.md) | Common questions and answers |
 
 ## About the example data
 
@@ -382,7 +384,7 @@ m.to_html("utrecht_walk.html")
 
 **`FillStyle`** controls polygon fills: `color` and `opacity`. Skip it for the default blue at 20% opacity.
 
-**Markdown in tooltips** supports `**bold**`, `*italic*`, `` `code` ``, `[links](url)`, `# headers`, and `- list items`. Use `\n` for line breaks.
+**Markdown in tooltips** supports `**bold**`, `*italic*`, `` `code` ``, `[links](https://egarciamendez.github.io/mapyta/pr-preview/pr-18/tutorial/url)`, `# headers`, and `- list items`. Use `\n` for line breaks.
 
 !!! info "All geometry types"
 
@@ -541,7 +543,7 @@ from shapely.geometry import shape
 from mapyta import Map
 
 # The cone penetration tests in the centre of Utrecht, from the BRO (Basisregistratie Ondergrond)
-URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/3e521f319373b2c084df01fd9c4a5472a8472339/docs/_data/utrecht-cpts.geojson"
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/4d4fa745603a9d7f92d092edf0edb0cf2ddcc243/docs/_data/utrecht-cpts.geojson"
 cpts = requests.get(URL, timeout=30).json()["features"]
 
 # The quality class the BRO registers for each test
@@ -800,7 +802,7 @@ On load, only the first group is shown. Selecting an option hides the others.
 
 ## Search control
 
-Add a search box to any map with `add_search_control()`. See the [Search Control](search.md) tutorial for full details and examples.
+Add a search box to any map with `add_search_control()`. See the [Search Control](https://egarciamendez.github.io/mapyta/pr-preview/pr-18/tutorial/search.md) tutorial for full details and examples.
 
 
 ---
@@ -887,7 +889,7 @@ import requests
 from mapyta import Map
 
 # The ten districts (wijken) of Utrecht with their population on 1 January 2024, from CBS
-URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/3e521f319373b2c084df01fd9c4a5472a8472339/docs/_data/utrecht-districts.geojson"
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/4d4fa745603a9d7f92d092edf0edb0cf2ddcc243/docs/_data/utrecht-districts.geojson"
 geojson = requests.get(URL, timeout=30).json()
 
 m = Map(title="District Finder")
@@ -973,7 +975,7 @@ The search control finds one feature and flies to it, leaving the rest of the ma
 not *where is this one* but *which of these belong together*, use `add_filter_control()` instead: it takes the map down
 to the markers matching what you type, and brings them back when you clear the box.
 
-It filters the bulk layers of [`add_points()`](markers.md#many-points-at-once), which is where the scale that makes filtering worth having
+It filters the bulk layers of [`add_points()`](https://egarciamendez.github.io/mapyta/pr-preview/pr-18/tutorial/markers.md#many-points-at-once), which is where the scale that makes filtering worth having
 comes from.
 
 ```python
@@ -982,7 +984,7 @@ from shapely.geometry import shape
 from mapyta import Map
 
 # The cone penetration tests in the centre of Utrecht, from the BRO (Basisregistratie Ondergrond)
-URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/3e521f319373b2c084df01fd9c4a5472a8472339/docs/_data/utrecht-cpts.geojson"
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/4d4fa745603a9d7f92d092edf0edb0cf2ddcc243/docs/_data/utrecht-cpts.geojson"
 cpts = requests.get(URL, timeout=30).json()["features"]
 
 names = [cpt["properties"]["bro_id"] for cpt in cpts]
@@ -1044,7 +1046,7 @@ import requests
 from mapyta import Map
 
 # The ten districts (wijken) of Utrecht with their population on 1 January 2024, from CBS
-URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/3e521f319373b2c084df01fd9c4a5472a8472339/docs/_data/utrecht-districts.geojson"
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/4d4fa745603a9d7f92d092edf0edb0cf2ddcc243/docs/_data/utrecht-districts.geojson"
 geojson = requests.get(URL, timeout=30).json()
 
 m = Map(title="Population Density in Utrecht")
@@ -1084,7 +1086,7 @@ import requests
 from mapyta import Map
 
 # The ten districts (wijken) of Utrecht with their population on 1 January 2024, from CBS
-URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/3e521f319373b2c084df01fd9c4a5472a8472339/docs/_data/utrecht-districts.geojson"
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/4d4fa745603a9d7f92d092edf0edb0cf2ddcc243/docs/_data/utrecht-districts.geojson"
 geojson = requests.get(URL, timeout=30).json()
 
 m = Map(title="Population Density — Blues palette")
@@ -1107,7 +1109,7 @@ import requests
 from mapyta import Map
 
 # The ten districts (wijken) of Utrecht with their population on 1 January 2024, from CBS
-URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/3e521f319373b2c084df01fd9c4a5472a8472339/docs/_data/utrecht-districts.geojson"
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/4d4fa745603a9d7f92d092edf0edb0cf2ddcc243/docs/_data/utrecht-districts.geojson"
 geojson = requests.get(URL, timeout=30).json()
 
 m = Map(title="Population Density — Custom colors")
@@ -1142,7 +1144,7 @@ import requests
 from mapyta import Map
 
 # The ten districts (wijken) of Utrecht with their population on 1 January 2024, from CBS
-URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/3e521f319373b2c084df01fd9c4a5472a8472339/docs/_data/utrecht-districts.geojson"
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/4d4fa745603a9d7f92d092edf0edb0cf2ddcc243/docs/_data/utrecht-districts.geojson"
 geojson = requests.get(URL, timeout=30).json()
 
 m = Map(title="Urbanity")
@@ -1169,7 +1171,7 @@ from shapely.geometry import shape
 from mapyta import Map, CircleStyle, StrokeStyle, FillStyle
 
 # The cone penetration tests in the centre of Utrecht, from the BRO (Basisregistratie Ondergrond)
-URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/3e521f319373b2c084df01fd9c4a5472a8472339/docs/_data/utrecht-cpts.geojson"
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/4d4fa745603a9d7f92d092edf0edb0cf2ddcc243/docs/_data/utrecht-cpts.geojson"
 cpts = requests.get(URL, timeout=30).json()["features"]
 recent = [cpt for cpt in cpts if cpt["properties"]["date"] >= "2020"]
 
@@ -1266,7 +1268,7 @@ m.add_legend(entries=KINDS, title="Kind")
 
 !!! tip "Filtering as well as explaining"
 
-    A legend explains the colors but cannot switch classes off. Put each class in its own [feature group](layers.md) and add `add_layer_control()` alongside the legend: readers then get both the color key and a "show only museums" filter.
+    A legend explains the colors but cannot switch classes off. Put each class in its own [feature group](https://egarciamendez.github.io/mapyta/pr-preview/pr-18/tutorial/layers.md) and add `add_layer_control()` alongside the legend: readers then get both the color key and a "show only museums" filter.
 
 
 ---
@@ -1281,7 +1283,7 @@ from shapely.geometry import shape
 from mapyta import Map, HeatmapStyle
 
 # The national monuments (rijksmonumenten) in the centre of Utrecht, from the Rijksdienst voor het Cultureel Erfgoed
-URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/3e521f319373b2c084df01fd9c4a5472a8472339/docs/_data/utrecht-monuments.geojson"
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/4d4fa745603a9d7f92d092edf0edb0cf2ddcc243/docs/_data/utrecht-monuments.geojson"
 monuments = requests.get(URL, timeout=30).json()["features"]
 points = [shape(monument["geometry"]) for monument in monuments]
 
@@ -1326,7 +1328,7 @@ from shapely.geometry import shape
 from mapyta import Map
 
 # The national monuments (rijksmonumenten) in the centre of Utrecht, from the Rijksdienst voor het Cultureel Erfgoed
-URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/3e521f319373b2c084df01fd9c4a5472a8472339/docs/_data/utrecht-monuments.geojson"
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/4d4fa745603a9d7f92d092edf0edb0cf2ddcc243/docs/_data/utrecht-monuments.geojson"
 monuments = requests.get(URL, timeout=30).json()["features"]
 
 # Leave out the houses: churches, bridges, almshouses and the like remain
@@ -2300,7 +2302,7 @@ Or call a named function already on the page:
 m.enable_draw(on_submit="myGlobalHandler")
 ```
 
-This generates `window["myGlobalHandler"](geojson)`.
+This generates `window["myGlobalHandler"](https://egarciamendez.github.io/mapyta/pr-preview/pr-18/tutorial/geojson)`.
 
 ## DrawConfig reference
 
@@ -2335,7 +2337,7 @@ from shapely.geometry import shape
 from mapyta import Map
 
 # The railway from Amsterdam Centraal to Eindhoven Centraal via Utrecht and 's-Hertogenbosch, from ProRail
-URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/3e521f319373b2c084df01fd9c4a5472a8472339/docs/_data/intercity-amsterdam-eindhoven.geojson"
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/4d4fa745603a9d7f92d092edf0edb0cf2ddcc243/docs/_data/intercity-amsterdam-eindhoven.geojson"
 route = shape(requests.get(URL, timeout=30).json()["features"][0]["geometry"])
 
 m = Map(title="Intercity route — Amsterdam to Eindhoven")
@@ -2382,7 +2384,7 @@ from shapely.geometry import shape
 from mapyta import Map
 
 # One in every 60 buildings in Utrecht with its year of construction, from the BAG
-URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/3e521f319373b2c084df01fd9c4a5472a8472339/docs/_data/utrecht-buildings.geojson"
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/4d4fa745603a9d7f92d092edf0edb0cf2ddcc243/docs/_data/utrecht-buildings.geojson"
 buildings = requests.get(URL, timeout=30).json()["features"]
 
 periods = {"Before 1900": 1899, "1900–1945": 1945, "1946–1970": 1970, "1971–1995": 1995, "1996–2010": 2010, "After 2010": 9999}
@@ -2439,7 +2441,7 @@ import requests
 from mapyta import Map
 
 # A ride from Utrecht Centraal to the Science Park, one position every 30 seconds
-URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/3e521f319373b2c084df01fd9c4a5472a8472339/docs/_data/utrecht-bike-commute.geojson"
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/4d4fa745603a9d7f92d092edf0edb0cf2ddcc243/docs/_data/utrecht-bike-commute.geojson"
 geojson = requests.get(URL, timeout=30).json()
 
 m = Map(title="Bike commute replay")
@@ -2775,7 +2777,7 @@ m = Map(config=MapConfig(tile_layer="esri_satellite"))
 Built-in keys: `openstreetmap`, `cartodb_positron`, `cartodb_dark`, `esri_satellite`, `esri_topo`, `stamen_terrain`, `stamen_toner`, `kadaster_brt`, `kadaster_luchtfoto`, `kadaster_grijs`, `cartodb_voyager`, `esri_streets`, `esri_gray`, `esri_ocean`, `opentopomap`, `stamen_watercolor`, `stadia_alidade`, `stadia_dark`.
 
 The `cartodb_*` layers need a CARTO API key (`MapConfig(carto_api_key=...)`), and the `stamen_*` and `stadia_*` layers a
-Stadia Maps account; see [Map Configuration](configuration.md#available-tile-providers).
+Stadia Maps account; see [Map Configuration](https://egarciamendez.github.io/mapyta/pr-preview/pr-18/tutorial/configuration.md#available-tile-providers).
 
 Pass a raw XYZ URL for a provider not in the list:
 

@@ -2330,7 +2330,8 @@ Without a <code>center</code>, the map fits its data.</p>
 <ol>
 <li><strong>Coordinates are <code>(x, y)</code>: longitude first, then latitude.</strong> <code>Point(5.12, 52.09)</code> is Utrecht; <code>Point(52.09, 5.12)</code> is in the Indian Ocean.
    The only exceptions take <code>(lat, lon)</code> tuples and say so: <code>Map(center=(lat, lon))</code> and the tuple form of <code>add_heatmap</code>,
-   <code>add_heatmap_with_time</code> and <code>add_text</code>. Shapely Points are <code>(lon, lat)</code> everywhere.</li>
+   <code>add_heatmap_with_time</code> and <code>add_text</code>. Shapely geometries are <code>(x, y)</code> everywhere: <code>(lon, lat)</code> in WGS84, <code>(easting, northing)</code> in a
+   projected CRS.</li>
 <li><strong>Do not reproject Dutch RD New (EPSG:28992).</strong> It is detected from the coordinate range and transformed for you: <code>Point(155_000, 463_000)</code>
    just works. For any other CRS pass <code>Map(source_crs="EPSG:...")</code>.</li>
 <li><strong><code>add_geojson</code>, <code>add_choropleth</code> and <code>add_dataframe</code> expect WGS84</strong> and do not transform. Reproject a GeoDataFrame first
@@ -2340,8 +2341,9 @@ Without a <code>center</code>, the map fits its data.</p>
    <code>stroke={"color": "red", "weight": 2}</code>. Marker and caption styles are CSS dicts: <code>marker_style={"font-size": "24px", "color": "green"}</code>.</li>
 <li><strong>Many points go through <code>add_points</code>, not a loop over <code>add_point</code>.</strong> One call writes one compact layer. Above a few thousand points add
    <code>cluster=ClusterStyle()</code>.</li>
-<li><strong>Feature groups are stateful.</strong> After <code>create_feature_group("Name")</code>, every <code>add_*</code> call lands in that group until the next
-   <code>create_feature_group</code>, <code>set_feature_group</code> or <code>reset_target()</code>. Call <code>add_layer_control()</code> once, at the end.</li>
+<li><strong>Feature groups are stateful.</strong> After <code>create_feature_group("Name")</code>, every <code>add_*</code> call that draws data lands in that group until the
+   next <code>create_feature_group</code>, <code>set_feature_group</code> or <code>reset_target()</code>; basemaps from <code>add_tile_layer</code> always go on the map itself. Call
+   <code>add_layer_control()</code> once, at the end.</li>
 <li><strong>PNG export needs the <code>export</code> extra and a browser.</strong> Prefer <code>to_html</code> unless an image was asked for.</li>
 <li><strong>Do not reach for Folium first.</strong> <code>m.folium_map</code> is the escape hatch for what Mapyta does not offer, not the starting point.</li>
 </ol>
@@ -2375,8 +2377,8 @@ Without a <code>center</code>, the map fits its data.</p>
 <td><code>add_polygon(polygon, stroke=, fill=, tooltip=, popup=)</code></td>
 </tr>
 <tr>
-<td>Any Shapely geometry</td>
-<td><code>add_geometry(geom, ...)</code>, which dispatches on the type, multi-geometries included</td>
+<td>A Shapely geometry of any type</td>
+<td><code>add_geometry(geom, ...)</code>, which dispatches on the type, multi-geometries included (not <code>GeometryCollection</code>)</td>
 </tr>
 <tr>
 <td>GeoJSON dict, string or file</td>
@@ -2420,7 +2422,7 @@ Without a <code>center</code>, the map fits its data.</p>
 </tr>
 <tr>
 <td>Find a feature</td>
-<td><code>add_search_control()</code>; hide non-matching markers with <code>add_filter_control()</code></td>
+<td><code>add_search_control()</code>; hide non-matching markers of <code>add_points</code> layers with <code>add_filter_control()</code></td>
 </tr>
 <tr>
 <td>Hide until zoomed in</td>
