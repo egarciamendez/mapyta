@@ -10,6 +10,54 @@ There are two ways to work, and they suit different people:
 | write Python, with an agent such as Claude Code, Cursor or Copilot | [Agent instructions](#agent-instructions) | The agent reads a short guide and writes ordinary Mapyta code into your project |
 | want a map and no code, in a chat app such as Claude Desktop | [MCP server](mcp.md) | The agent describes the map and the server builds the HTML file |
 
+## The quickest start: let your agent set it up
+
+Paste one of these prompts into your agent and it does the setup for you.
+
+=== "I write Python with an agent"
+
+    For Claude Code, Cursor, Copilot and other coding agents that work in your project:
+
+    ```text
+    Set up Mapyta in this project so you can build interactive maps for me.
+
+    1. Install it: `uv add mapyta` if this project uses uv, otherwise
+       `pip install mapyta`.
+    2. Run `python -m mapyta agents` and read the guide it prints. Follow it
+       whenever you write Mapyta code.
+    3. Add a short "Maps" section to this project's agent instructions file
+       (AGENTS.md, CLAUDE.md or the rules file this project already uses;
+       create AGENTS.md if there is none) that says: use Mapyta for maps, and
+       run `python -m mapyta agents` before writing Mapyta code.
+    4. Prove that it works: build a small example map, save it as HTML, and
+       tell me where the file is.
+    ```
+
+=== "I want maps without code"
+
+    For coding agents and editors that can add an MCP server themselves:
+
+    ```text
+    Add the Mapyta MCP server to your MCP configuration for this project.
+
+    It is a local stdio server, started with this command:
+
+        uvx --from "mapyta[mcp]" mapyta-mcp
+
+    If you do not start MCP servers in this project's folder, append `--root`
+    followed by the absolute path of this folder, so the server can read my
+    data files and write maps here.
+
+    When the server is connected, call its `list_map_options` tool to check
+    that it works, then tell me what I can ask you to map. If I have to
+    restart or approve something first, tell me exactly what.
+    ```
+
+    Chat apps such as Claude Desktop cannot change their own configuration; for those, follow the
+    [MCP server](mcp.md#install) page, which takes a minute.
+
+Prefer to do it by hand, or want to know what these prompts set up? Read on.
+
 ## Agent instructions
 
 The [agent guide](guide.md) is one page: the rules that prevent the usual mistakes, the API at a glance, and recipes that are run by

@@ -114,23 +114,26 @@ at a time.
 
 ## Using Mapyta with AI agents
 
-Working with a coding agent such as Claude Code, Cursor or Copilot? Mapyta ships a guide written for agents, so the first map is right
-instead of a guess at the API. It comes with the package and always matches the installed version:
+Working with a coding agent such as Claude Code, Cursor or Copilot? Paste this prompt and it sets itself up:
 
-```bash
-python -m mapyta agents
+```text
+Set up Mapyta in this project so you can build interactive maps for me.
+
+1. Install it: `uv add mapyta` if this project uses uv, otherwise
+   `pip install mapyta`.
+2. Run `python -m mapyta agents` and read the guide it prints. Follow it
+   whenever you write Mapyta code.
+3. Add a short "Maps" section to this project's agent instructions file
+   (AGENTS.md, CLAUDE.md or the rules file this project already uses;
+   create AGENTS.md if there is none) that says: use Mapyta for maps, and
+   run `python -m mapyta agents` before writing Mapyta code.
+4. Prove that it works: build a small example map, save it as HTML, and
+   tell me where the file is.
 ```
 
-Point your agent at it by adding this to the `AGENTS.md`, `CLAUDE.md` or rules file of your project:
-
-```markdown
-## Maps
-
-Use Mapyta for maps. Before writing Mapyta code, run `python -m mapyta agents` and follow the guide it prints.
-```
-
-The same guide is available as an [Agent Skill](https://egarciamendez.github.io/mapyta/agents/#as-an-agent-skill), and the whole
-documentation as Markdown through [`llms.txt`](https://egarciamendez.github.io/mapyta/llms.txt).
+The guide it reads ships with the package, so it always matches the installed version. It is also available as an
+[Agent Skill](https://egarciamendez.github.io/mapyta/agents/#as-an-agent-skill), and the whole documentation as Markdown through
+[`llms.txt`](https://egarciamendez.github.io/mapyta/llms.txt).
 
 Want a map without writing code? The **MCP server** lets an agent in Claude Desktop, Cursor, VS Code or any other MCP client build one
 from a description:
@@ -139,7 +142,8 @@ from a description:
 claude mcp add mapyta -- uvx --from "mapyta[mcp]" mapyta-mcp
 ```
 
-See **[Mapyta with AI agents](https://egarciamendez.github.io/mapyta/agents/)** for the setup per client and what the server can do.
+See **[Mapyta with AI agents](https://egarciamendez.github.io/mapyta/agents/)** for a prompt that lets your agent add the server itself,
+the setup per client, and what the server can do.
 
 ## Contributing
 
