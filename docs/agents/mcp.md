@@ -161,22 +161,32 @@ spec = {
             "group": "Museums",
             "marker": "🏛️",
             "points": [
-                {"x": 5.1178, "y": 52.0865, "caption": "Centraal Museum", "tooltip": "**Centraal Museum**"},
-                {"x": 5.1197, "y": 52.0820, "caption": "Spoorwegmuseum", "tooltip": "**Spoorwegmuseum**"},
+                {"x": 5.1260, "y": 52.0838, "caption": "Centraal Museum", "tooltip": "**Centraal Museum**"},
+                {"x": 5.1311, "y": 52.0880, "caption": "Spoorwegmuseum", "tooltip": "**Spoorwegmuseum**"},
             ],
         },
         {
             "type": "shapes",
             "group": "Walk",
             "stroke": {"color": "#e74c3c", "weight": 4, "dash_array": "6 8"},
-            "shapes": [{"wkt": "LINESTRING (5.1178 52.0865, 5.1213 52.0908, 5.1197 52.0820)", "tooltip": "A short walk"}],
+            "shapes": [
+                {
+                    "wkt": "LINESTRING (5.1263 52.0841, 5.1278 52.0847, 5.1284 52.0843, 5.1301 52.0852, 5.1294 52.0866, 5.1304 52.0868, 5.1302 52.0882)",
+                    "tooltip": "A short walk",
+                }
+            ],
         },
         {
             "type": "shapes",
             "fill": {"color": "#2ecc71", "opacity": 0.25},
             "stroke": {"color": "#27ae60", "weight": 2},
             # RD New coordinates are detected and transformed
-            "shapes": [{"wkt": "POLYGON ((137300 455600, 137700 455600, 137700 455950, 137300 455950, 137300 455600))", "tooltip": "Wilhelminapark"}],
+            "shapes": [
+                {
+                    "wkt": "POLYGON ((138159 455349, 138214 455442, 138225 455551, 138136 455870, 137965 455557, 137993 455323, 138050 455286, 138159 455349))",
+                    "tooltip": "Wilhelminapark",
+                }
+            ],
         },
     ],
     "legend": {"entries": [{"color": "#e74c3c", "label": "Walk"}, {"color": "#2ecc71", "label": "Park"}]},
@@ -253,7 +263,7 @@ from pathlib import Path
 from mapyta.mcp.builder import render_map
 from mapyta.mcp.spec import MapSpec
 
-spec = MapSpec.model_validate({"layers": [{"type": "markers", "points": [{"x": 5.1213, "y": 52.0908, "caption": "Dom"}]}]})
+spec = MapSpec.model_validate({"layers": [{"type": "markers", "points": [{"x": 5.1214, "y": 52.0906, "caption": "Dom"}]}]})
 result = render_map(spec, root=Path.cwd())
 print(result.html_path)
 ```
