@@ -9,17 +9,15 @@ Three plugins turn static maps into animated ones: ant paths trace routes with m
 An ant path is a polyline with a moving dash pattern — the gaps appear to travel forward along the route, making direction of travel immediately obvious.
 
 ```python
-from shapely.geometry import LineString
+import requests
+from shapely.geometry import shape
 from mapyta import Map
 
-m = Map(title="Intercity route — Amsterdam to Eindhoven")
+# The railway from Amsterdam Centraal to Eindhoven Centraal via Utrecht and 's-Hertogenbosch, from ProRail
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/3e521f319373b2c084df01fd9c4a5472a8472339/docs/_data/intercity-amsterdam-eindhoven.geojson"
+route = shape(requests.get(URL, timeout=30).json()["features"][0]["geometry"])
 
-route = LineString([
-    (4.9041, 52.3676),  # Amsterdam
-    (5.1214, 52.0907),  # Utrecht
-    (5.3037, 51.6978),  # 's-Hertogenbosch
-    (5.4697, 51.4416),  # Eindhoven
-])
+m = Map(title="Intercity route — Amsterdam to Eindhoven")
 
 m.add_ant_path(
     route,
@@ -58,25 +56,27 @@ m.to_html("ant_path.html")
 `add_heatmap_with_time()` displays a heatmap that changes over time. A playback slider is injected into the map so users can step through or scrub between time steps.
 
 ```python
-import random
-from shapely.geometry import Point
+import requests
+from shapely.geometry import shape
 from mapyta import Map
 
-random.seed(0)
+# One in every 60 buildings in Utrecht with its year of construction, from the BAG
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/3e521f319373b2c084df01fd9c4a5472a8472339/docs/_data/utrecht-buildings.geojson"
+buildings = requests.get(URL, timeout=30).json()["features"]
 
-months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]
+periods = {"Before 1900": 1899, "1900–1945": 1945, "1946–1970": 1970, "1971–1995": 1995, "1996–2010": 2010, "After 2010": 9999}
 
-# Simulate a hotspot that drifts north-east over time
-data = [
-    [Point(5.10 + i * 0.004 + random.gauss(0, 0.02), 52.07 + i * 0.003 + random.gauss(0, 0.01))
-     for _ in range(60)]
-    for i in range(len(months))
-]
+# One list of points per period: the buildings completed in it
+data = [[] for _ in periods]
+for building in buildings:
+    year = building["properties"]["year"]
+    step = next(i for i, last_year in enumerate(periods.values()) if year <= last_year)
+    data[step].append(shape(building["geometry"]))
 
-m = Map(title="Monthly activity — H1 2024")
+m = Map(title="Where Utrecht was built, period by period")
 m.add_heatmap_with_time(
     data=data,
-    index=months,
+    index=list(periods),
     radius=18,
     max_opacity=0.7,
     auto_play=True,
@@ -85,6 +85,8 @@ m.add_heatmap_with_time(
 m.to_html("heatmap_with_time.html")
 
 ```
+
+Step through the periods and the hotspot moves outward: from the old city inside the canal ring, through the pre-war and post-war neighbourhoods around it, to Leidsche Rijn in the west after 1996.
 
 Each entry in `data` is one time step and must be the same length as `index`. Points can be Shapely `Point` objects (longitude, latitude) or raw `(lat, lon)` or `(lat, lon, intensity)` tuples.
 
@@ -112,57 +114,27 @@ Each entry in `data` is one time step and must be the same length as `index`. Po
 `add_timestamped_geojson()` animates a GeoJSON `FeatureCollection` over time. Each feature must have a `times` property — an array of ISO 8601 timestamps, one per coordinate.
 
 ```python
+import requests
 from mapyta import Map
 
-geojson = {
-    "type": "FeatureCollection",
-    "features": [
-        {
-            "type": "Feature",
-            "geometry": {
-                "type": "LineString",
-                "coordinates": [
-                    [5.108, 52.090],
-                    [5.115, 52.093],
-                    [5.122, 52.096],
-                    [5.130, 52.098],
-                ],
-            },
-            "properties": {
-                "times": [
-                    "2024-06-01T08:00:00",
-                    "2024-06-01T08:15:00",
-                    "2024-06-01T08:30:00",
-                    "2024-06-01T08:45:00",
-                ],
-                "style": {"color": "#e67e22", "weight": 4},
-                "icon": "circle",
-                "iconstyle": {
-                    "fillColor": "#e67e22",
-                    "fillOpacity": 1,
-                    "stroke": True,
-                    "radius": 6,
-                    "color": "#fff",
-                    "weight": 2,
-                },
-                "popup": "Morning commute",
-            },
-        }
-    ],
-}
+# A ride from Utrecht Centraal to the Science Park, one position every 30 seconds
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/3e521f319373b2c084df01fd9c4a5472a8472339/docs/_data/utrecht-bike-commute.geojson"
+geojson = requests.get(URL, timeout=30).json()
 
-m = Map(title="GPS trace replay")
+m = Map(title="Bike commute replay")
 m.add_timestamped_geojson(
     geojson,
     auto_play=True,
     loop=False,
     transition_time=500,
-    period="PT15M",
-    date_options="HH:mm",
+    period="PT30S",
+    date_options="HH:mm:ss",
 )
 m.to_html("gps_replay.html")
 
 ```
+
+The route follows real streets, taken from the TOP10NL road network. The timestamps are not a recording: they place a rider at a steady 18 km/h along it. The file holds a single feature in the format described [below](#geojson-feature-format).
 
 ### Parameters
 

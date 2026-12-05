@@ -12,26 +12,33 @@ m = Map(
     config=MapConfig(zoom_start=12),
 )
 
-# Always visible — neighbourhood outline
+# Always visible — district outline
 m.add_polygon(
-    Polygon([(5.108, 52.083), (5.135, 52.083), (5.135, 52.098), (5.108, 52.098)]),
+    Polygon([
+        (5.1268, 52.0974), (5.1298, 52.0853), (5.1224, 52.0787), (5.1155, 52.0809), (5.1120, 52.0847),
+        (5.1097, 52.0839), (5.1088, 52.0850), (5.1050, 52.0818), (5.0983, 52.0852), (5.1063, 52.0910),
+        (5.1063, 52.0936), (5.1107, 52.0957), (5.1152, 52.0971), (5.1196, 52.0964),
+    ]),
     tooltip="**Binnenstad Utrecht**",
     stroke=StrokeStyle(color="#2c3e50", weight=2),
     fill=FillStyle(color="#ecf0f1", opacity=0.4),
 )
 
-# Visible from zoom 14 — main street
+# Visible from zoom 14 — the southern stretch of the main canal
 m.add_linestring(
-    LineString([(5.115, 52.090), (5.122, 52.093)]),
+    LineString([
+        (5.1232, 52.0817), (5.1229, 52.0819), (5.1225, 52.0823), (5.1225, 52.0829),
+        (5.1227, 52.0837), (5.1227, 52.0843), (5.1219, 52.0863), (5.1213, 52.0884),
+    ]),
     tooltip="Oudegracht",
     stroke=StrokeStyle(color="#e67e22", weight=3),
     min_zoom=14,
 )
 
 # Visible from zoom 15 — individual points of interest
-m.add_point(Point(5.1213, 52.0908), marker="🏛️", tooltip="**Dom Tower**", min_zoom=15)
-m.add_point(Point(5.1178, 52.0865), marker="🖼️", tooltip="**Centraal Museum**", min_zoom=15)
-m.add_point(Point(5.1152, 52.0932), marker="📚", tooltip="**University Library**", min_zoom=15)
+m.add_point(Point(5.1214, 52.0906), marker="🏛️", tooltip="**Dom Tower**", min_zoom=15)
+m.add_point(Point(5.1260, 52.0838), marker="🖼️", tooltip="**Centraal Museum**", min_zoom=15)
+m.add_point(Point(5.1236, 52.0949), marker="📚", tooltip="**University Library**", min_zoom=15)
 
 m.to_html("min_zoom.html")
 
@@ -87,7 +94,7 @@ m = Map(center=(52.090, 5.120), config=MapConfig(zoom_start=12))
 
 # Icon is always visible; the "Dom Tower" label appears only from zoom 15
 m.add_point(
-    Point(5.1213, 52.0908),
+    Point(5.1214, 52.0906),
     marker="🏛️",
     caption="Dom Tower",
     min_zoom_caption=15,
@@ -108,8 +115,8 @@ from mapyta import Map
 m = Map()
 
 m.create_feature_group("🏛️ Museums")
-m.add_point(Point(5.1213, 52.0908), marker="🏛️", tooltip="Dom Tower", min_zoom=14)
-m.add_point(Point(5.1178, 52.0865), marker="🖼️", tooltip="Centraal Museum", min_zoom=14)
+m.add_point(Point(5.1214, 52.0906), marker="🏛️", tooltip="Dom Tower", min_zoom=14)
+m.add_point(Point(5.1260, 52.0838), marker="🖼️", tooltip="Centraal Museum", min_zoom=14)
 
 m.reset_target()
 m.add_layer_control()
@@ -126,7 +133,8 @@ from mapyta import Map
 
 m = Map()
 
-for geom in [Point(5.12, 52.09), LineString([(5.11, 52.09), (5.13, 52.09)])]:
+# The Dom Tower and Zadelstraat, the street leading up to it
+for geom in [Point(5.1214, 52.0906), LineString([(5.1185, 52.0899), (5.1203, 52.0904)])]:
     m.add_geometry(geom, tooltip="Zoom in to see me", min_zoom=14)
 
 ```

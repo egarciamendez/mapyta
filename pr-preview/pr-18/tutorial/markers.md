@@ -10,14 +10,14 @@ m = Map(title="Marker Styles")
 
 # Emoji marker
 m.add_point(
-    point=Point(5.1213, 52.0908),
+    point=Point(5.1214, 52.0906),
     marker="🏛️",
     tooltip="**Dom Tower** (emoji marker)",
 )
 
 # Font Awesome icon marker with custom CSS
 m.add_point(
-    point=Point(5.1178, 52.0865),
+    point=Point(5.1260, 52.0838),
     marker="fa-house",
     tooltip="**Centraal Museum** (Font Awesome marker)",
     marker_style={"font-size": "24px", "color": "green"},
@@ -25,7 +25,7 @@ m.add_point(
 
 # Circle marker (fixed pixel size, doesn't scale with zoom)
 m.add_circle(
-    point=Point(5.1378, 52.0871),
+    point=Point(5.1475, 52.0853),
     tooltip="**Rietveld Schröder House** (circle marker)",
     style=CircleStyle(
         radius=12,
@@ -67,20 +67,32 @@ m.to_html("markers.html")
 `add_points()` draws a whole set of markers as a single GeoJSON layer instead of one Leaflet marker per point. Reach for it when a loop over `add_point()` would turn hundreds of points into an HTML file that takes seconds to open.
 
 ```python
-import random
-from shapely.geometry import Point
+import requests
+from shapely.geometry import shape
 from mapyta import Map
 
-random.seed(7)
-STATUS = [("#1a9850", "Approved"), ("#fee08b", "In review"), ("#d73027", "Rejected")]
+# The cone penetration tests in the centre of Utrecht, from the BRO (Basisregistratie Ondergrond)
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/3e521f319373b2c084df01fd9c4a5472a8472339/docs/_data/utrecht-cpts.geojson"
+cpts = requests.get(URL, timeout=30).json()["features"]
+
+# The quality class the BRO registers for each test
+QUALITY = {
+    "klasse1": ("#1a9850", "Class 1"),
+    "klasse2": ("#91cf60", "Class 2"),
+    "klasse3": ("#fee08b", "Class 3"),
+    "klasse4": ("#d73027", "Class 4"),
+    "onbekend": ("#999999", "Unknown"),
+    "nvt": ("#cccccc", "Not applicable"),
+}
 
 points, captions, colors, tooltips = [], [], [], []
-for i in range(150):
-    color, label = random.choice(STATUS)
-    points.append(Point(5.12 + random.uniform(-0.03, 0.03), 52.09 + random.uniform(-0.015, 0.015)))
-    captions.append(f"CPT-{i + 1:03d}")
+for cpt in cpts:
+    properties = cpt["properties"]
+    color, label = QUALITY[properties["quality_class"]]
+    points.append(shape(cpt["geometry"]))
+    captions.append(properties["bro_id"])
     colors.append(color)
-    tooltips.append(f"**CPT-{i + 1:03d}**\n\nStatus: {label}")
+    tooltips.append(f"**{properties['bro_id']}**\n\nDate: {properties['date']}\n\nDepth: {properties['final_depth']} m\n\nQuality: {label}")
 
 m = Map(title="Cone penetration tests")
 m.add_points(
@@ -90,12 +102,12 @@ m.add_points(
     colors=colors,
     tooltips=tooltips,
     name="CPTs",
-    min_zoom_caption=15,
+    min_zoom_caption=17,
 )
-m.add_legend(entries=STATUS, title="Status")
+m.add_legend(entries=list(QUALITY.values()), title="Quality class")
 
 m.to_html("bulk-points.html")
 
 ```
 
-Zoom past level 15 and the captions appear; the markers themselves stay visible at every zoom.
+Zoom past level 17 and the captions appear; the markers themselves stay visible at every zoom.

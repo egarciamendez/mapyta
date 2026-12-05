@@ -3,23 +3,29 @@
 When you have hundreds of markers, the map becomes unreadable at low zoom. Marker clusters group nearby points into numbered bubbles that expand as you zoom in.
 
 ```python
-import random
-from shapely.geometry import Point
+import requests
+from shapely.geometry import shape
 from mapyta import Map
 
-random.seed(42)
-cafes = [Point(5.12 + random.uniform(-0.02, 0.02), 52.09 + random.uniform(-0.01, 0.01)) for _ in range(50)]
-labels = ["☕"] * 50
-tooltips = [f"**Café #{i + 1}**" for i in range(50)]
+# The national monuments (rijksmonumenten) in the centre of Utrecht, from the Rijksdienst voor het Cultureel Erfgoed
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/3e521f319373b2c084df01fd9c4a5472a8472339/docs/_data/utrecht-monuments.geojson"
+monuments = requests.get(URL, timeout=30).json()["features"]
 
-m = Map(title="Utrecht Cafés")
-m.add_marker_cluster(points=cafes, labels=labels, tooltips=tooltips, name="Cafés")
+# Leave out the houses: churches, bridges, almshouses and the like remain
+landmarks = [monument for monument in monuments if monument["properties"]["category"] != "Woningen en woningbouwcomplexen"]
+
+points = [shape(monument["geometry"]) for monument in landmarks]
+labels = ["🏛️"] * len(landmarks)
+tooltips = [f"**{monument['properties']['type']}**\nRijksmonument {monument['properties']['number']}" for monument in landmarks]
+
+m = Map(title="Utrecht Monuments")
+m.add_marker_cluster(points=points, labels=labels, tooltips=tooltips, name="Monuments")
 
 m.to_html("clusters.html")
 
 ```
 
-At low zoom you'll see cluster bubbles with counts. Zoom in and they split into individual ☕ markers.
+At low zoom you'll see cluster bubbles with counts. Zoom in and they split into individual 🏛️ markers.
 
 ## Parameters
 

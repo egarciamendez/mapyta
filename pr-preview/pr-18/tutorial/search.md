@@ -8,11 +8,12 @@ from shapely.geometry import Point
 from mapyta import Map
 
 m = Map(title="City Finder")
-m.add_point(Point(4.9003, 52.3728), marker="🏙️", caption="Amsterdam")
-m.add_point(Point(5.1214, 52.0907), marker="🏙️", caption="Utrecht")
-m.add_point(Point(4.4777, 51.9244), marker="🏙️", caption="Rotterdam")
-m.add_point(Point(4.3007, 52.0705), marker="🏙️", caption="Den Haag")
-m.add_point(Point(5.4697, 51.4416), marker="🏙️", caption="Eindhoven")
+# Each city is marked at its central station
+m.add_point(Point(4.9008, 52.3791), marker="🏙️", caption="Amsterdam")
+m.add_point(Point(5.1089, 52.0908), marker="🏙️", caption="Utrecht")
+m.add_point(Point(4.4665, 51.9243), marker="🏙️", caption="Rotterdam")
+m.add_point(Point(4.3245, 52.0809), marker="🏙️", caption="Den Haag")
+m.add_point(Point(5.4798, 51.4430), marker="🏙️", caption="Eindhoven")
 
 m.add_search_control(placeholder="Find city...")
 
@@ -53,13 +54,13 @@ geojson = {
     "type": "FeatureCollection",
     "features": [
         {"type": "Feature", "properties": {"naam": "Amsterdam", "code": "0363"},
-         "geometry": {"type": "Point", "coordinates": [4.9003, 52.3728]}},
+         "geometry": {"type": "Point", "coordinates": [4.9008, 52.3791]}},
         {"type": "Feature", "properties": {"naam": "Utrecht", "code": "0344"},
-         "geometry": {"type": "Point", "coordinates": [5.1214, 52.0907]}},
+         "geometry": {"type": "Point", "coordinates": [5.1089, 52.0908]}},
         {"type": "Feature", "properties": {"naam": "Rotterdam", "code": "0599"},
-         "geometry": {"type": "Point", "coordinates": [4.4777, 51.9244]}},
+         "geometry": {"type": "Point", "coordinates": [4.4665, 51.9243]}},
         {"type": "Feature", "properties": {"naam": "Den Haag", "code": "0518"},
-         "geometry": {"type": "Point", "coordinates": [4.3007, 52.0705]}},
+         "geometry": {"type": "Point", "coordinates": [4.3245, 52.0809]}},
     ],
 }
 
@@ -75,48 +76,29 @@ For polygon layers like choropleths, put the layer in a named feature group, the
 and `geom_type="Polygon"` so the map fits the polygon bounds on match:
 
 ```python
+import requests
 from mapyta import Map
 
-geojson = {
-    "type": "FeatureCollection",
-    "features": [
-        {
-            "type": "Feature",
-            "properties": {"name": "Binnenstad", "score": 92},
-            "geometry": {"type": "Polygon",
-                         "coordinates": [[[5.10, 52.08], [5.14, 52.08], [5.14, 52.10], [5.10, 52.10], [5.10, 52.08]]]},
-        },
-        {
-            "type": "Feature",
-            "properties": {"name": "West", "score": 74},
-            "geometry": {"type": "Polygon",
-                         "coordinates": [[[5.06, 52.08], [5.10, 52.08], [5.10, 52.10], [5.06, 52.10], [5.06, 52.08]]]},
-        },
-        {
-            "type": "Feature",
-            "properties": {"name": "Oost", "score": 85},
-            "geometry": {"type": "Polygon",
-                         "coordinates": [[[5.14, 52.08], [5.18, 52.08], [5.18, 52.10], [5.14, 52.10], [5.14, 52.08]]]},
-        },
-    ],
-}
+# The ten districts (wijken) of Utrecht with their population on 1 January 2024, from CBS
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/3e521f319373b2c084df01fd9c4a5472a8472339/docs/_data/utrecht-districts.geojson"
+geojson = requests.get(URL, timeout=30).json()
 
-m = Map(title="Neighbourhood Finder")
+m = Map(title="District Finder")
 
-m.create_feature_group("Neighbourhoods")
+m.create_feature_group("Districts")
 m.add_choropleth(
     geojson_data=geojson,
-    value_column="score",
+    value_column="density",
     key_on="feature.properties.name",
-    legend_name="Liveability Score",
-    hover_fields=["name", "score"],
+    legend_name="Residents per km²",
+    hover_fields=["name", "population", "density"],
 )
 m.reset_target()
 
 m.add_search_control(
-    layer_name="Neighbourhoods",
+    layer_name="Districts",
     property_name="name",
-    placeholder="Find neighbourhood...",
+    placeholder="Find district...",
     zoom=14,
     geom_type="Polygon",
 )
@@ -136,11 +118,11 @@ from shapely.geometry import Point
 from mapyta import Map
 
 m = Map(title="Amsterdam Attractions")
-m.add_point(Point(4.8852, 52.3600), marker="🏛️", tooltip="Rijksmuseum, Dutch Golden Age paintings and applied arts")
-m.add_point(Point(4.8783, 52.3584), marker="🎨", tooltip="Van Gogh Museum, world's largest Van Gogh collection")
-m.add_point(Point(4.8799, 52.3748), marker="📖", tooltip="Anne Frank House, wartime hiding place and museum")
-m.add_point(Point(4.9009, 52.3731), marker="🏙️", tooltip="Royal Palace Amsterdam, official residence of the King")
-m.add_point(Point(4.9041, 52.3667), marker="⛪", tooltip="Westerkerk, tallest church tower in Amsterdam")
+m.add_point(Point(4.8854, 52.3599), marker="🏛️", tooltip="Rijksmuseum, Dutch Golden Age paintings and applied arts")
+m.add_point(Point(4.8813, 52.3579), marker="🎨", tooltip="Van Gogh Museum, world's largest Van Gogh collection")
+m.add_point(Point(4.8843, 52.3749), marker="📖", tooltip="Anne Frank House, wartime hiding place and museum")
+m.add_point(Point(4.8909, 52.3732), marker="🏙️", tooltip="Royal Palace Amsterdam, official residence of the King")
+m.add_point(Point(4.8835, 52.3745), marker="⛪", tooltip="Westerkerk, tallest church tower in Amsterdam")
 
 m.add_search_control(property_name="tooltip", placeholder="Search attractions...")
 
@@ -166,11 +148,11 @@ from shapely.geometry import Point
 from mapyta import Map
 
 m = Map(title="Amsterdam Parks")
-m.add_point(Point(4.8783, 52.3618), marker="🌳", caption="Vondelpark")
-m.add_point(Point(4.8595, 52.3577), marker="🌳", caption="Rembrandt Park")
-m.add_point(Point(4.9024, 52.3575), marker="🌳", caption="Oosterpark")
-m.add_point(Point(4.9280, 52.3648), marker="🌳", caption="Flevopark")
-m.add_point(Point(4.8639, 52.3722), marker="🌳", caption="Westerpark")
+m.add_point(Point(4.8667, 52.3578), marker="🌳", caption="Vondelpark")
+m.add_point(Point(4.8466, 52.3638), marker="🌳", caption="Rembrandtpark")
+m.add_point(Point(4.9204, 52.3602), marker="🌳", caption="Oosterpark")
+m.add_point(Point(4.9505, 52.3614), marker="🌳", caption="Flevopark")
+m.add_point(Point(4.8708, 52.3871), marker="🌳", caption="Westerpark")
 
 m.add_search_control(placeholder="Find a park...")
 
@@ -188,27 +170,32 @@ It filters the bulk layers of [`add_points()`](markers.md#many-points-at-once), 
 comes from.
 
 ```python
-from shapely.geometry import Point
+import requests
+from shapely.geometry import shape
 from mapyta import Map
 
-names = ["CPT-001", "CPT-002", "CPT-003", "CPT-004", "CPT-005", "CPT-006"]
-projects = ["Zuidasdok", "Zuidasdok", "Zuidasdok", "Afsluitdijk", "Afsluitdijk", "Afsluitdijk"]
-points = [Point(135_000 + i * 900, 455_000 + (i % 2) * 700) for i in range(6)]
+# The cone penetration tests in the centre of Utrecht, from the BRO (Basisregistratie Ondergrond)
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/3e521f319373b2c084df01fd9c4a5472a8472339/docs/_data/utrecht-cpts.geojson"
+cpts = requests.get(URL, timeout=30).json()["features"]
 
-m = Map(title="Soundings by project")
+names = [cpt["properties"]["bro_id"] for cpt in cpts]
+years = [cpt["properties"]["date"][:4] for cpt in cpts]
+
+m = Map(title="Soundings by year")
 m.add_points(
-    points,
+    [shape(cpt["geometry"]) for cpt in cpts],
     marker="triangle-bottom",
     captions=names,
-    search_texts=[f"{name} {project}" for name, project in zip(names, projects, strict=True)],
+    search_texts=[f"{name} {year}" for name, year in zip(names, years, strict=True)],
+    min_zoom_caption=17,
 )
-m.add_filter_control(placeholder="Sounding or project...")
+m.add_filter_control(placeholder="Sounding or year...")
 
 ```
 
-Type `"zuidasdok"` and three markers remain, though no caption on the map says so. That is what `search_texts` is for:
-a point is matched on it rather than on what it displays, so it can be reached by the project it belongs to, a client
-reference, or any other name the map has no room for. A point without one is matched on its caption, which is why the
+Type `"2023"` and only the soundings made in that year remain, though no caption on the map says so. That is what
+`search_texts` is for: a point is matched on it rather than on what it displays, so it can be reached by the year it was
+made in, the project it belongs to, a client reference, or any other name the map has no room for. A point without one is matched on its caption, which is why the
 box works with no extra arguments at all.
 
 Matching is case-insensitive and substring-based, so a partial name narrows the map as you type.

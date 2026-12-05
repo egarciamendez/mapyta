@@ -145,7 +145,7 @@ m.add_point(Point(4.9, 52.37), marker="fa-location-dot")  # Font Awesome
 Pass a Markdown string to `tooltip`:
 
 ```python
-m.add_point(Point(4.9, 52.37), tooltip="**Amsterdam** — population 872 680")
+m.add_point(Point(4.9, 52.37), tooltip="**Amsterdam** — population 931 298")
 ```
 
 For full HTML control, wrap the string in `RawHTML`:
@@ -153,7 +153,7 @@ For full HTML control, wrap the string in `RawHTML`:
 ```python
 from mapyta import RawHTML
 
-m.add_point(Point(4.9, 52.37), tooltip=RawHTML("<b>Amsterdam</b><br>Pop: 872 680"))
+m.add_point(Point(4.9, 52.37), tooltip=RawHTML("<b>Amsterdam</b><br>Pop: 931 298"))
 ```
 
 ---
@@ -169,10 +169,10 @@ from mapyta import Map
 m = Map()
 
 m.create_feature_group("Museums")
-m.add_point(Point(4.9, 52.37), marker="🏛️", tooltip="Rijksmuseum")
+m.add_point(Point(4.8854, 52.3599), marker="🏛️", tooltip="Rijksmuseum")
 
 m.create_feature_group("Parks")
-m.add_polygon(Polygon([(4.88, 52.35), (4.92, 52.35), (4.92, 52.38), (4.88, 52.38)]))
+m.add_polygon(Polygon([(4.9176, 52.3582), (4.9249, 52.3601), (4.9237, 52.3619), (4.9162, 52.3607)]), tooltip="Oosterpark")
 
 m.reset_target()
 m.add_layer_control()

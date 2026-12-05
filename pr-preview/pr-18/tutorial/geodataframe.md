@@ -20,8 +20,8 @@ from mapyta import Map
 gdf = gpd.GeoDataFrame(
     {
         "name": ["Utrecht", "Amsterdam", "Rotterdam"],
-        "population": [361_924, 872_680, 651_446],
-        "geometry": [Point(5.1214, 52.0907), Point(4.9041, 52.3676), Point(4.4777, 51.9244)],
+        "population": [374_238, 931_298, 670_610],
+        "geometry": [Point(5.1089, 52.0908), Point(4.9008, 52.3791), Point(4.4665, 51.9243)],
     },
     crs="EPSG:4326",
 )

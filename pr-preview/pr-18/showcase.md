@@ -44,9 +44,9 @@ from mapyta import Map
 
 m = Map(title="Hello Utrecht")
 m.add_point(
-    point=Point(5.121311, 52.090648),
+    point=Point(5.1214, 52.0906),  # the Dom Tower
     tooltip="**Utrecht**",
-    popup="**Utrecht**\nCity in the Netherlands\nPopulation: ~350k",
+    popup="**Utrecht**\nCity in the Netherlands\nPopulation: ~374k",
     caption="UTR",
 )
 
@@ -67,17 +67,25 @@ from mapyta import Map
 
 m = Map(title="Geometries")
 m.add_polygon(
-    polygon=Polygon([(5.10, 52.08), (5.14, 52.08), (5.14, 52.10), (5.10, 52.10)]),
+    polygon=Polygon([
+        (5.1268, 52.0974), (5.1298, 52.0853), (5.1224, 52.0787), (5.1155, 52.0809), (5.1120, 52.0847),
+        (5.1097, 52.0839), (5.1088, 52.0850), (5.1050, 52.0818), (5.0983, 52.0852), (5.1063, 52.0910),
+        (5.1063, 52.0936), (5.1107, 52.0957), (5.1152, 52.0971), (5.1196, 52.0964),
+    ]),
     tooltip="**Binnenstad**",
     stroke={"color": "green", "weight": 2},
     fill={"color": "blue", "opacity": 0.15},
 )
 m.add_linestring(
-    line=LineString([(5.108, 52.089), (5.117, 52.086), (5.127, 52.084)]),
-    tooltip="**Tram route**",
+    line=LineString([
+        (5.1112, 52.0902), (5.1105, 52.0906), (5.1094, 52.0919), (5.1122, 52.0927), (5.1145, 52.0930),
+        (5.1148, 52.0931), (5.1149, 52.0924), (5.1153, 52.0918), (5.1164, 52.0909), (5.1171, 52.0907),
+        (5.1199, 52.0909), (5.1201, 52.0903), (5.1211, 52.0906),
+    ]),
+    tooltip="**Walking route**\n*Centraal → Dom Tower*",
     stroke={"color": "red", "weight": 4, "dash_array": "10 6"},
 )
-m.add_point(Point(5.121, 52.091), marker="📍", tooltip="**Dom Tower**")
+m.add_point(Point(5.1214, 52.0906), marker="📍", tooltip="**Dom Tower**")
 m.set_bounds(padding=0.005)
 
 ```
@@ -96,15 +104,15 @@ from shapely.geometry import Point
 from mapyta import Map, CircleStyle, StrokeStyle, FillStyle
 
 m = Map(title="Marker Styles")
-m.add_point(Point(5.1213, 52.0908), marker="🏛️", tooltip="**Dom Tower** (emoji)")
+m.add_point(Point(5.1214, 52.0906), marker="🏛️", tooltip="**Dom Tower** (emoji)")
 m.add_point(
-    point=Point(5.1178, 52.0865),
+    point=Point(5.1260, 52.0838),
     marker="fa-house",
     tooltip="**Centraal Museum** (Font Awesome)",
     marker_style={"font-size": "24px", "color": "green"},
 )
 m.add_circle(
-    point=Point(5.1378, 52.0871),
+    point=Point(5.1475, 52.0853),
     tooltip="**Rietveld House** (circle)",
     style=CircleStyle(radius=12, stroke=StrokeStyle(color="#8e44ad", weight=2), fill=FillStyle(color="#8e44ad", opacity=0.5)),
 )
@@ -127,7 +135,7 @@ from mapyta import Map
 
 m = Map(title="Rich Text")
 m.add_point(
-    point=Point(5.1213, 52.0908),
+    point=Point(5.1214, 52.0906),
     marker="📖",
     tooltip="**Dom Tower**\n*tallest church tower in NL*",
     popup="### Dom Tower\n\n- Built: **1382**\n- Height: `112.5 m`\n- [Wikipedia](https://en.wikipedia.org/wiki/Dom_Tower,_Utrecht)",
@@ -145,27 +153,20 @@ m.add_point(
 Shade regions by a numeric value and get a color legend automatically.
 
 ```python
+import requests
 from mapyta import Map
 
-geojson = {
-    "type": "FeatureCollection",
-    "features": [
-        {"type": "Feature", "properties": {"name": "Binnenstad", "score": 92},
-         "geometry": {"type": "Polygon", "coordinates": [[[5.10, 52.08], [5.14, 52.08], [5.14, 52.10], [5.10, 52.10], [5.10, 52.08]]]}},
-        {"type": "Feature", "properties": {"name": "West", "score": 74},
-         "geometry": {"type": "Polygon", "coordinates": [[[5.06, 52.08], [5.10, 52.08], [5.10, 52.10], [5.06, 52.10], [5.06, 52.08]]]}},
-        {"type": "Feature", "properties": {"name": "Oost", "score": 85},
-         "geometry": {"type": "Polygon", "coordinates": [[[5.14, 52.08], [5.18, 52.08], [5.18, 52.10], [5.14, 52.10], [5.14, 52.08]]]}},
-    ],
-}
+# The ten districts (wijken) of Utrecht with their population on 1 January 2024, from CBS
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/3e521f319373b2c084df01fd9c4a5472a8472339/docs/_data/utrecht-districts.geojson"
+geojson = requests.get(URL, timeout=30).json()
 
-m = Map(title="Neighbourhood Scores")
+m = Map(title="Population Density in Utrecht")
 m.add_choropleth(
     geojson_data=geojson,
-    value_column="score",
+    value_column="density",
     key_on="feature.properties.name",
-    legend_name="Liveability Score",
-    hover_fields=["name", "score"],
+    legend_name="Residents per km²",
+    hover_fields=["name", "population", "density"],
     fill_opacity=0.7,
 )
 
@@ -180,15 +181,16 @@ m.add_choropleth(
 For dense point data, a heatmap shows intensity patterns at a glance.
 
 ```python
-import random
-from shapely.geometry import Point
+import requests
+from shapely.geometry import shape
 from mapyta import Map, HeatmapStyle
 
-random.seed(42)
-points = [Point(5.12 + random.gauss(0, 0.03), 52.09 + random.gauss(0, 0.015)) for _ in range(200)]
+# The national monuments (rijksmonumenten) in the centre of Utrecht, from the Rijksdienst voor het Cultureel Erfgoed
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/3e521f319373b2c084df01fd9c4a5472a8472339/docs/_data/utrecht-monuments.geojson"
+monuments = requests.get(URL, timeout=30).json()["features"]
 
-m = Map(title="Activity Heatmap")
-m.add_heatmap(points=points, style=HeatmapStyle(radius=20, blur=15, min_opacity=0.4))
+m = Map(title="Monument Density")
+m.add_heatmap(points=[shape(monument["geometry"]) for monument in monuments], style=HeatmapStyle(radius=20, blur=15, min_opacity=0.4))
 
 ```
 
@@ -202,19 +204,23 @@ Hundreds of markers stay readable — nearby points group into numbered bubbles
 that expand as you zoom in.
 
 ```python
-import random
-from shapely.geometry import Point
+import requests
+from shapely.geometry import shape
 from mapyta import Map
 
-random.seed(42)
-cafes = [Point(5.12 + random.uniform(-0.02, 0.02), 52.09 + random.uniform(-0.01, 0.01)) for _ in range(50)]
+# The national monuments (rijksmonumenten) in the centre of Utrecht, from the Rijksdienst voor het Cultureel Erfgoed
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/3e521f319373b2c084df01fd9c4a5472a8472339/docs/_data/utrecht-monuments.geojson"
+monuments = requests.get(URL, timeout=30).json()["features"]
 
-m = Map(title="Utrecht Cafés")
+# Leave out the houses: churches, bridges, almshouses and the like remain
+landmarks = [monument for monument in monuments if monument["properties"]["category"] != "Woningen en woningbouwcomplexen"]
+
+m = Map(title="Utrecht Monuments")
 m.add_marker_cluster(
-    points=cafes,
-    labels=["☕"] * 50,
-    tooltips=[f"**Café #{i + 1}**" for i in range(50)],
-    name="Cafés",
+    points=[shape(monument["geometry"]) for monument in landmarks],
+    labels=["🏛️"] * len(landmarks),
+    tooltips=[f"**{monument['properties']['type']}**\nRijksmonument {monument['properties']['number']}" for monument in landmarks],
+    name="Monuments",
 )
 
 ```
@@ -233,9 +239,9 @@ import pandas as pd
 from mapyta import Map
 
 df = pd.DataFrame({
-    "geometry": ["POINT (4.9041 52.3676)", "POINT (5.1214 52.0907)", "POINT (4.4777 51.9244)"],
+    "geometry": ["POINT (4.9008 52.3791)", "POINT (5.1089 52.0908)", "POINT (4.4665 51.9243)"],
     "city": ["Amsterdam", "Utrecht", "Rotterdam"],
-    "population": [872_680, 361_924, 651_446],
+    "population": [931_298, 374_238, 670_610],
 })
 
 m = Map(title="Dutch Cities")
@@ -258,11 +264,11 @@ from shapely.geometry import Point
 from mapyta import Map
 
 m = Map(title="City Finder")
-m.add_point(Point(4.9003, 52.3728), marker="🏙️", caption="Amsterdam")
-m.add_point(Point(5.1214, 52.0907), marker="🏙️", caption="Utrecht")
-m.add_point(Point(4.4777, 51.9244), marker="🏙️", caption="Rotterdam")
-m.add_point(Point(4.3007, 52.0705), marker="🏙️", caption="Den Haag")
-m.add_point(Point(5.4697, 51.4416), marker="🏙️", caption="Eindhoven")
+m.add_point(Point(4.9008, 52.3791), marker="🏙️", caption="Amsterdam")
+m.add_point(Point(5.1089, 52.0908), marker="🏙️", caption="Utrecht")
+m.add_point(Point(4.4665, 51.9243), marker="🏙️", caption="Rotterdam")
+m.add_point(Point(4.3245, 52.0809), marker="🏙️", caption="Den Haag")
+m.add_point(Point(5.4798, 51.4430), marker="🏙️", caption="Eindhoven")
 m.add_search_control(placeholder="Find city...")
 
 ```
@@ -296,16 +302,15 @@ Ant paths trace a route with marching-ants motion, making direction of travel
 obvious at a glance.
 
 ```python
-from shapely.geometry import LineString
+import requests
+from shapely.geometry import shape
 from mapyta import Map
 
+# The railway from Amsterdam Centraal to Eindhoven Centraal via Utrecht and 's-Hertogenbosch, from ProRail
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/3e521f319373b2c084df01fd9c4a5472a8472339/docs/_data/intercity-amsterdam-eindhoven.geojson"
+route = shape(requests.get(URL, timeout=30).json()["features"][0]["geometry"])
+
 m = Map(title="Intercity route — Amsterdam to Eindhoven")
-route = LineString([
-    (4.9041, 52.3676),  # Amsterdam
-    (5.1214, 52.0907),  # Utrecht
-    (5.3037, 51.6978),  # 's-Hertogenbosch
-    (5.4697, 51.4416),  # Eindhoven
-])
 m.add_ant_path(route, tooltip="**Amsterdam → Eindhoven**", color="#e74c3c", pulse_color="#ffffff", weight=5, delay=400)
 m.set_bounds(padding=0.08)
 

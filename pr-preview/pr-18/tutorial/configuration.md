@@ -16,7 +16,7 @@ config = MapConfig(
 )
 
 m = Map(title="Gray Canvas", config=config)
-m.add_point(Point(5.1213, 52.0908), marker="📍", tooltip="**Utrecht**")
+m.add_point(Point(5.1214, 52.0906), marker="📍", tooltip="**Utrecht**")
 
 m.to_html("gray_canvas.html")
 
@@ -109,7 +109,7 @@ m = Map(
         max_native_zoom=19,
     ),
 )
-m.add_point(Point(5.1213, 52.0908), marker="📍", tooltip="**Dom Tower**")
+m.add_point(Point(5.1214, 52.0906), marker="📍", tooltip="**Dom Tower**")
 
 m.to_html("max_native_zoom.html")
 ```
@@ -134,7 +134,7 @@ m = Map(
         tile_layer=["openstreetmap", "esri_gray", "kadaster_brt"],
     ),
 )
-m.add_point(Point(5.1213, 52.0908), marker="📍", tooltip="**Utrecht**")
+m.add_point(Point(5.1214, 52.0906), marker="📍", tooltip="**Utrecht**")
 m.add_layer_control(collapsed=False)
 
 ```
@@ -162,7 +162,7 @@ m = Map(
     title="Reset view",
     config=MapConfig(zoom_start=14, home_button=True, measure_control=True),
 )
-m.add_point(Point(5.1213, 52.0908), marker="📍", tooltip="**Dom Tower**")
+m.add_point(Point(5.1214, 52.0906), marker="📍", tooltip="**Dom Tower**")
 
 m.to_html("home_button.html")
 ```
@@ -183,7 +183,7 @@ m = Map(
     title="RD New cursor readout",
     config=MapConfig(mouse_position_crs="EPSG:28992"),
 )
-m.add_point(Point(5.1213, 52.0908), marker="📍", tooltip="**Dom Tower**")
+m.add_point(Point(5.1214, 52.0906), marker="📍", tooltip="**Dom Tower**")
 
 ```
 
