@@ -101,6 +101,13 @@ repository root, where `.gitignore` keeps them out of git.
 - **Optional Selenium**: image export is behind the `export` optional dependency (`pip install mapyta[export]`). The
   guard in `export.py` provides a clear install message on `ImportError`.
 
+### Commits
+
+- Commit as the repository owner, Enrique García, using the name and e-mail of his own commits in `git log`. Never commit as Claude or any other tool.
+- A commit message is a single line in conventional-commit form (`docs: ...`, `fix: ...`). No body.
+- Never mention Claude or any AI tool in a commit: no `Co-Authored-By` trailer, no session link, no "generated with" line.
+- Keep pull request descriptions short and to the point.
+
 ### Style conventions
 
 - Docstrings follow NumPy convention (enforced by ruff `pydocstyle`).
