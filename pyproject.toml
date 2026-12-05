@@ -23,7 +23,8 @@ classifiers = [
     "License :: OSI Approved :: MIT License",
 ]
 dependencies = [
-    "folium>=0.20.0",
+    # 1.0.0 emits GeoJson.on_each_feature without the semicolon before it, which breaks every add_points layer in the browser
+    "folium>=0.20.0,<1.0",
     "geopandas>=1.1.3",
     "pyproj>=3.7.2",
     "shapely>=2.1.2",
