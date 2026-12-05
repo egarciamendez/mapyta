@@ -724,6 +724,90 @@ class TestLayers:
         assert "Amsterdam" in m.to_html()
         assert summary == ["markers: 2 points (clustered)"]
 
+    STATUS_CSV = "naam,lon,lat,status\nA,4.90,52.37,gereed\nB,5.12,52.09,gepland\nC,4.47,51.92,gereed\nD,5.10,52.00,\n"
+
+    def test_markers_colored_by_a_column(self, tmp_path: Path) -> None:
+        """
+        Scenario: Markers from a file are colored by a category column.
+
+        Given: A CSV with a status per row, one of them empty
+        When: A markers layer is built with color_by set to that column and a color chosen for one status
+        Then: The chosen color is used, the other status gets a palette color, and a legend names both
+        """
+        (tmp_path / "punten.csv").write_text(self.STATUS_CSV, encoding="utf-8")
+        layer = {"type": "markers", "file": {"path": "punten.csv"}, "color_by": "status", "color_map": {"gereed": "#27ae60"}}
+
+        m, summary, _ = build_map(_spec(layer), tmp_path)
+
+        html = m.get_standalone_html()
+        assert summary == ["markers: 4 points colored by 'status' (gereed, gepland)"]
+        assert html.count("#27ae60") >= 3
+        assert "#1f77b4" in html
+        assert "gepland" in html
+        assert ">status<" in html
+
+    def test_color_by_gives_every_value_a_color(self, tmp_path: Path) -> None:
+        """
+        Scenario: A category column has more values than the palette has colors.
+
+        Given: A CSV with twelve different types
+        When: A markers layer is colored by type
+        Then: The map is built and every type is named in the summary
+        """
+        rows = "".join(f"{4.9 + i / 100},52.37,type-{i}\n" for i in range(12))
+        (tmp_path / "punten.csv").write_text("lon,lat,type\n" + rows, encoding="utf-8")
+
+        _, summary, _ = build_map(_spec({"type": "markers", "file": {"path": "punten.csv"}, "color_by": "type"}), tmp_path)
+
+        assert "type-0, type-1" in summary[0]
+        assert "type-11" in summary[0]
+
+    def test_color_by_refuses_a_column_that_is_not_a_category(self, tmp_path: Path) -> None:
+        """
+        Scenario: color_by names a column with a different value on every row.
+
+        Given: A CSV with thirteen different names
+        When: A markers layer is colored by name
+        Then: It is refused with the number of values and a hint
+        """
+        rows = "".join(f"{4.9 + i / 100},52.37,naam-{i}\n" for i in range(13))
+        (tmp_path / "punten.csv").write_text("lon,lat,naam\n" + rows, encoding="utf-8")
+
+        with pytest.raises(MapSpecError, match="'naam' has 13 different values, too many to color by"):
+            build_map(_spec({"type": "markers", "file": {"path": "punten.csv"}, "color_by": "naam"}), tmp_path)
+
+    def test_color_by_with_unknown_column_lists_the_columns(self, tmp_path: Path) -> None:
+        """
+        Scenario: color_by names a column the file does not have.
+
+        Given: A CSV without a 'soort' column
+        When: A markers layer is colored by 'soort'
+        Then: The error names the columns that exist
+        """
+        (tmp_path / "punten.csv").write_text(self.STATUS_CSV, encoding="utf-8")
+
+        with pytest.raises(MapSpecError, match="status"):
+            build_map(_spec({"type": "markers", "file": {"path": "punten.csv"}, "color_by": "soort"}), tmp_path)
+
+    @pytest.mark.parametrize(
+        ("layer", "message"),
+        [
+            ({"points": [{"x": 4.9, "y": 52.37}], "color_by": "status"}, "give inline points their own 'color'"),
+            ({"file": {"path": "p.csv"}, "color_by": "status", "color_column": "kleur"}, "not both"),
+            ({"file": {"path": "p.csv"}, "color_map": {"a": "red"}}, "'color_map' needs 'color_by'"),
+        ],
+    )
+    def test_color_by_combinations_that_make_no_sense_are_refused(self, layer: dict[str, Any], message: str) -> None:
+        """
+        Scenario: color_by is combined with options it cannot work with.
+
+        Given: A markers layer with inline points, a color column, or a color map without color_by
+        When: The specification is validated
+        Then: It is refused with a message that says what to change
+        """
+        with pytest.raises(ValidationError, match=message):
+            _spec({"type": "markers", **layer})
+
     def test_markers_from_file_skip_other_geometries(self, tmp_path: Path) -> None:
         """
         Scenario: A file for a markers layer holds more than points.

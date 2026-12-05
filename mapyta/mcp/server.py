@@ -102,9 +102,10 @@ def create_server(root: Path) -> MCPServer:
     def create_map(**arguments: Any) -> list[Any]:  # noqa: ANN401
         """Build an interactive map and write it as a standalone HTML file.
 
-        Layer types: 'markers' (points with captions, tooltips and colors), 'shapes' (lines and polygons as WKT), 'geojson' (a dataset in one
-        style), 'choropleth' (polygons colored by a value), 'heatmap' (point density) and 'labels' (text). Returns the path of the HTML file,
-        a summary per layer, the extent of the map, and the map as a PNG image when 'png' is true.
+        Layer types: 'markers' (points with captions, tooltips and colors; 'color_by' colors the markers of a file by a category column),
+        'shapes' (lines and polygons as WKT), 'geojson' (a dataset in one style), 'choropleth' (polygons colored by a value), 'heatmap'
+        (point density) and 'labels' (text). Returns the path of the HTML file, a summary per layer, the extent of the map, and the map
+        as a PNG image when 'png' is true.
         """
         try:
             result = render_map(MapSpec.model_validate(arguments), root)

@@ -82,6 +82,14 @@ class MarkersLayer(_Layer):
     tooltip_column: str | None = Field(default=None, description="File only: column shown on hover.")
     popup_column: str | None = Field(default=None, description="File only: column shown on click.")
     color_column: str | None = Field(default=None, description="File only: column with a CSS color per marker.")
+    color_by: str | None = Field(
+        default=None,
+        description="File only: column with a category per marker, e.g. a status. Each value gets its own color and the map gets a legend.",
+    )
+    color_map: dict[str, str] | None = Field(
+        default=None,
+        description="With color_by: the CSS color of a value, e.g. {'gereed': '#27ae60'}. Values left out get a color from a default palette.",
+    )
     marker: str | None = Field(
         default=None,
         description="Symbol for every marker: an emoji ('📍'), a Font Awesome name ('fa-house') or a Glyphicon name ('home').",
@@ -92,6 +100,12 @@ class MarkersLayer(_Layer):
     @model_validator(mode="after")
     def _one_source(self) -> "MarkersLayer":
         _require_one_source(self.type, points=self.points, file=self.file)
+        if self.color_by is not None and self.file is None:
+            raise ValueError("'color_by' colors the markers of a file; give inline points their own 'color'")
+        if self.color_by is not None and self.color_column is not None:
+            raise ValueError("Use 'color_by' or 'color_column', not both")
+        if self.color_map is not None and self.color_by is None:
+            raise ValueError("'color_map' needs 'color_by'")
         return self
 
 
