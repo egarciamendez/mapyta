@@ -8,7 +8,7 @@ from shapely.geometry import shape
 from mapyta import Map
 
 # The national monuments (rijksmonumenten) in the centre of Utrecht, from the Rijksdienst voor het Cultureel Erfgoed
-URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/b674efc05aefe60812edd5047225a89e7b093d36/docs/_data/utrecht-monuments.geojson"
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/d5d0f2c00dc4a2d0a0a11b78d7fe480656446da7/docs/_data/utrecht-monuments.geojson"
 monuments = requests.get(URL, timeout=30).json()["features"]
 
 # Leave out the houses: churches, bridges, almshouses and the like remain
