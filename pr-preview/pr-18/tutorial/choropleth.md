@@ -7,7 +7,7 @@ import requests
 from mapyta import Map
 
 # The ten districts (wijken) of Utrecht with their population on 1 January 2024, from CBS
-URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/d5d0f2c00dc4a2d0a0a11b78d7fe480656446da7/docs/_data/utrecht-districts.geojson"
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/7bf43c1de4674d8a45bd16e0c7d6def0f8cb2ab2/docs/_data/utrecht-districts.geojson"
 geojson = requests.get(URL, timeout=30).json()
 
 m = Map(title="Population Density in Utrecht")
@@ -47,7 +47,7 @@ import requests
 from mapyta import Map
 
 # The ten districts (wijken) of Utrecht with their population on 1 January 2024, from CBS
-URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/d5d0f2c00dc4a2d0a0a11b78d7fe480656446da7/docs/_data/utrecht-districts.geojson"
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/7bf43c1de4674d8a45bd16e0c7d6def0f8cb2ab2/docs/_data/utrecht-districts.geojson"
 geojson = requests.get(URL, timeout=30).json()
 
 m = Map(title="Population Density — Blues palette")
@@ -70,7 +70,7 @@ import requests
 from mapyta import Map
 
 # The ten districts (wijken) of Utrecht with their population on 1 January 2024, from CBS
-URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/d5d0f2c00dc4a2d0a0a11b78d7fe480656446da7/docs/_data/utrecht-districts.geojson"
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/7bf43c1de4674d8a45bd16e0c7d6def0f8cb2ab2/docs/_data/utrecht-districts.geojson"
 geojson = requests.get(URL, timeout=30).json()
 
 m = Map(title="Population Density — Custom colors")
@@ -105,7 +105,7 @@ import requests
 from mapyta import Map
 
 # The ten districts (wijken) of Utrecht with their population on 1 January 2024, from CBS
-URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/d5d0f2c00dc4a2d0a0a11b78d7fe480656446da7/docs/_data/utrecht-districts.geojson"
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/7bf43c1de4674d8a45bd16e0c7d6def0f8cb2ab2/docs/_data/utrecht-districts.geojson"
 geojson = requests.get(URL, timeout=30).json()
 
 m = Map(title="Urbanity")
@@ -132,7 +132,7 @@ from shapely.geometry import shape
 from mapyta import Map, CircleStyle, StrokeStyle, FillStyle
 
 # The cone penetration tests in the centre of Utrecht, from the BRO (Basisregistratie Ondergrond)
-URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/d5d0f2c00dc4a2d0a0a11b78d7fe480656446da7/docs/_data/utrecht-cpts.geojson"
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/7bf43c1de4674d8a45bd16e0c7d6def0f8cb2ab2/docs/_data/utrecht-cpts.geojson"
 cpts = requests.get(URL, timeout=30).json()["features"]
 recent = [cpt for cpt in cpts if cpt["properties"]["date"] >= "2020"]
 
