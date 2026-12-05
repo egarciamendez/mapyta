@@ -8,7 +8,7 @@ from shapely.geometry import shape
 from mapyta import Map, HeatmapStyle
 
 # The national monuments (rijksmonumenten) in the centre of Utrecht, from the Rijksdienst voor het Cultureel Erfgoed
-URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/183e8c205a4d08fbc6961cd85d87510b030306a4/docs/_data/utrecht-monuments.geojson"
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/b674efc05aefe60812edd5047225a89e7b093d36/docs/_data/utrecht-monuments.geojson"
 monuments = requests.get(URL, timeout=30).json()["features"]
 points = [shape(monument["geometry"]) for monument in monuments]
 

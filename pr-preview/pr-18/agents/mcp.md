@@ -208,7 +208,7 @@ separated by commas, semicolons or tabs, and in a semicolon or tab separated fil
 read as numbers.
 
 Markers read from a file can be colored by a category: `color_by` names the column, every value gets its own color and the map gets a
-legend. `color_map` picks the color of a value yourself.
+legend. The column can hold at most 12 different values; more than that is refused. `color_map` picks the color of a value yourself.
 
 The tables below are generated from the server's own schema.
 
@@ -245,7 +245,7 @@ Markers, given inline or read from a file with point geometries. Selected with `
 | `tooltip_column` | `str \| None` | File only: column shown on hover. |
 | `popup_column` | `str \| None` | File only: column shown on click. |
 | `color_column` | `str \| None` | File only: column with a CSS color per marker. |
-| `color_by` | `str \| None` | File only: column with a category per marker, e.g. a status. Each value gets its own color and the map gets a legend. |
+| `color_by` | `str \| None` | File only: column with a category per marker, e.g. a status. Each of at most 12 values gets a color, with a legend. |
 | `color_map` | `dict[str, str] \| None` | With color_by: the CSS color of a value, e.g. {'gereed': '#27ae60'}. Values left out get a color from a default palette. |
 | `marker` | `str \| None` | Symbol for every marker: an emoji ('📍'), a Font Awesome name ('fa-house') or a Glyphicon name ('home'). |
 | `cluster` | `bool` | Group nearby markers into bubbles. Turn on above a few thousand markers. |

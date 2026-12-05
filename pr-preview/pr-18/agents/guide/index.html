@@ -2343,7 +2343,7 @@ Without a <code>center</code>, the map fits its data.</p>
    <code>cluster=ClusterStyle()</code>.</li>
 <li><strong>Feature groups are stateful.</strong> After <code>create_feature_group("Name")</code>, every <code>add_*</code> call that draws data lands in that group until the
    next <code>create_feature_group</code>, <code>set_feature_group</code> or <code>reset_target()</code>; basemaps from <code>add_tile_layer</code> always go on the map itself. Call
-   <code>add_layer_control()</code> once, at the end.</li>
+   <code>reset_target()</code> before <code>add_timestamped_geojson</code>, which cannot be drawn inside a group. Call <code>add_layer_control()</code> once, at the end.</li>
 <li><strong>PNG export needs the <code>export</code> extra and a browser.</strong> Prefer <code>to_html</code> unless an image was asked for.</li>
 <li><strong>Do not reach for Folium first.</strong> <code>m.folium_map</code> is the escape hatch for what Mapyta does not offer, not the starting point.</li>
 </ol>
