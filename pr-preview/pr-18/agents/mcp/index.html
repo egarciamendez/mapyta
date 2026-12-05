@@ -2549,6 +2549,25 @@ writes Mapyta code you can read, change and commit.</p>
 <h2 id="install">Install</h2>
 <p>The server is part of the package, behind the <code>mcp</code> extra. With <a href="https://docs.astral.sh/uv/">uv</a> installed there is nothing to install by
 hand: the client starts the server with <code>uvx</code>, which fetches it on first use.</p>
+<div class="admonition tip">
+<p class="admonition-title">Let your agent do it</p>
+<p>A coding agent can add the server itself. Paste this prompt:</p>
+<div class="highlight"><pre><span></span><code>Add the Mapyta MCP server to your MCP configuration for this project.
+
+It is a local stdio server, started with this command:
+
+    uvx --from "mapyta[mcp]" mapyta-mcp
+
+If you do not start MCP servers in this project's folder, append `--root`
+followed by the absolute path of this folder, so the server can read my
+data files and write maps here.
+
+When the server is connected, call its `list_map_options` tool to check
+that it works, then tell me what I can ask you to map. If I have to
+restart or approve something first, tell me exactly what.
+</code></pre></div>
+</div>
+<p>Or add it by hand:</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:5"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><input id="__tabbed_1_5" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Claude Code</label><label for="__tabbed_1_2">Claude Desktop</label><label for="__tabbed_1_3">Cursor</label><label for="__tabbed_1_4">VS Code</label><label for="__tabbed_1_5">Without uv</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
@@ -2671,7 +2690,7 @@ server in, which for coding agents and editors is your project.</p>
             &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot; /&gt;
             &lt;style&gt;
-                #map_36711743491ba8f6a998ee8e98697c4b {
+                #map_5ca0dc3c8274928442aaf4bc860adbf7 {
                     position: relative;
                     width: 100.0%;
                     height: 100.0%;
@@ -2710,16 +2729,16 @@ server in, which for coding agents and editors is your project.</p>
 &lt;body&gt;
     
     &lt;div style=&quot;position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:1000;background:rgba(255,255,255,0.9);padding:8px 20px;border-radius:6px;font-family:Arial,sans-serif;font-size:16px;font-weight:bold;box-shadow:0 2px 6px rgba(0,0,0,0.3);pointer-events:none;&quot;&gt;Utrecht&lt;/div&gt;
-    &lt;style&gt;.legend_9c19f7c556124fc{display:flex;flex-direction:row;align-items:center;margin-top:4px;}.legend_9c19f7c556124fcs{width:14px;height:14px;flex:none;border-radius:2px;border:1px solid rgba(0,0,0,0.25);margin-right:8px;}&lt;/style&gt;&lt;div style=&quot;position:fixed;bottom:10px;right:10px;z-index:1000;background:rgba(255,255,255,0.92);padding:8px 12px;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,0.3);font-family:Arial,sans-serif;font-size:12px;color:#333;pointer-events:none;&quot;&gt;&lt;div class=&quot;legend_9c19f7c556124fc&quot;&gt;&lt;span class=&quot;legend_9c19f7c556124fcs&quot; style=&quot;background:#e74c3c;&quot;&gt;&lt;/span&gt;Walk&lt;/div&gt;&lt;div class=&quot;legend_9c19f7c556124fc&quot;&gt;&lt;span class=&quot;legend_9c19f7c556124fcs&quot; style=&quot;background:#2ecc71;&quot;&gt;&lt;/span&gt;Park&lt;/div&gt;&lt;/div&gt;
+    &lt;style&gt;.legend_b5e18cfb7c46456{display:flex;flex-direction:row;align-items:center;margin-top:4px;}.legend_b5e18cfb7c46456s{width:14px;height:14px;flex:none;border-radius:2px;border:1px solid rgba(0,0,0,0.25);margin-right:8px;}&lt;/style&gt;&lt;div style=&quot;position:fixed;bottom:10px;right:10px;z-index:1000;background:rgba(255,255,255,0.92);padding:8px 12px;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,0.3);font-family:Arial,sans-serif;font-size:12px;color:#333;pointer-events:none;&quot;&gt;&lt;div class=&quot;legend_b5e18cfb7c46456&quot;&gt;&lt;span class=&quot;legend_b5e18cfb7c46456s&quot; style=&quot;background:#e74c3c;&quot;&gt;&lt;/span&gt;Walk&lt;/div&gt;&lt;div class=&quot;legend_b5e18cfb7c46456&quot;&gt;&lt;span class=&quot;legend_b5e18cfb7c46456s&quot; style=&quot;background:#2ecc71;&quot;&gt;&lt;/span&gt;Park&lt;/div&gt;&lt;/div&gt;
     
-            &lt;div class=&quot;folium-map&quot; id=&quot;map_36711743491ba8f6a998ee8e98697c4b&quot; &gt;&lt;/div&gt;
+            &lt;div class=&quot;folium-map&quot; id=&quot;map_5ca0dc3c8274928442aaf4bc860adbf7&quot; &gt;&lt;/div&gt;
         
 &lt;/body&gt;
 &lt;script&gt;
     
     
-            var map_36711743491ba8f6a998ee8e98697c4b = L.map(
-                &quot;map_36711743491ba8f6a998ee8e98697c4b&quot;,
+            var map_5ca0dc3c8274928442aaf4bc860adbf7 = L.map(
+                &quot;map_5ca0dc3c8274928442aaf4bc860adbf7&quot;,
                 {
                     center: [0.0, 0.0],
                     crs: L.CRS.EPSG3857,
@@ -2731,13 +2750,13 @@ server in, which for coding agents and editors is your project.</p>
 
                 }
             );
-            L.control.scale().addTo(map_36711743491ba8f6a998ee8e98697c4b);
+            L.control.scale().addTo(map_5ca0dc3c8274928442aaf4bc860adbf7);
 
             
 
         
     
-            var tile_layer_93a945c97740b81dff4c6ebd6981e058 = L.tileLayer(
+            var tile_layer_36a0eff7fa669c69103cf9c3eca7fea0 = L.tileLayer(
                 &quot;https://tile.openstreetmap.org/{z}/{x}/{y}.png&quot;,
                 {
   &quot;minZoom&quot;: 0,
@@ -2754,10 +2773,10 @@ server in, which for coding agents and editors is your project.</p>
             );
         
     
-            tile_layer_93a945c97740b81dff4c6ebd6981e058.addTo(map_36711743491ba8f6a998ee8e98697c4b);
+            tile_layer_36a0eff7fa669c69103cf9c3eca7fea0.addTo(map_5ca0dc3c8274928442aaf4bc860adbf7);
         
     
-            var mouse_position_cfc32abc82c315eec0a108ca4a03f245 = new L.Control.MousePosition(
+            var mouse_position_19b33acb401db68f24ae071a60b6f4a4 = new L.Control.MousePosition(
                 {
   &quot;position&quot;: &quot;bottomleft&quot;,
   &quot;separator&quot;: &quot; | &quot;,
@@ -2767,20 +2786,20 @@ server in, which for coding agents and editors is your project.</p>
   &quot;prefix&quot;: &quot;&quot;,
 }
             );
-            mouse_position_cfc32abc82c315eec0a108ca4a03f245.options[&quot;latFormatter&quot;] =
+            mouse_position_19b33acb401db68f24ae071a60b6f4a4.options[&quot;latFormatter&quot;] =
                 undefined;
-            mouse_position_cfc32abc82c315eec0a108ca4a03f245.options[&quot;lngFormatter&quot;] =
+            mouse_position_19b33acb401db68f24ae071a60b6f4a4.options[&quot;lngFormatter&quot;] =
                 undefined;
-            map_36711743491ba8f6a998ee8e98697c4b.addControl(mouse_position_cfc32abc82c315eec0a108ca4a03f245);
+            map_5ca0dc3c8274928442aaf4bc860adbf7.addControl(mouse_position_19b33acb401db68f24ae071a60b6f4a4);
         
     
-            var feature_group_7dc57b059c89b21b7140ceec465a7a1b = L.featureGroup(
+            var feature_group_4c2f6ac71d50375667d35c26faf61a18 = L.featureGroup(
                 {
 }
             );
         
     
-        function geo_json_1f43ac3584e4cf2eec46f7eeb730d3ea_pointToLayer(feature, latlng) {
+        function geo_json_1033791ddbd7fde779d6d021bc735442_pointToLayer(feature, latlng) {
             var opts = {
 };
             
@@ -2793,48 +2812,48 @@ server in, which for coding agents and editors is your project.</p>
             return new L.Marker(latlng, opts)
         }
 
-        function geo_json_1f43ac3584e4cf2eec46f7eeb730d3ea_onEachFeature(feature, layer) {
+        function geo_json_1033791ddbd7fde779d6d021bc735442_onEachFeature(feature, layer) {
             (function(feature, layer) { var p = feature.properties; var color = p.color ? &#x27;;color:&#x27; + p.color : &#x27;&#x27;; var caption = p.caption ? &quot;&lt;div style=\&quot;font-size:12px;font-family:Arial, sans-serif;color:#333333;font-weight:bold;background-color:transparent;border:none;padding:2px 6px;white-space:nowrap;text-align:center;position:absolute;left:50%;top:18px;transform:translateX(-50%)\&quot;&gt;&quot; + p.caption + &#x27;&lt;/div&gt;&#x27; : &#x27;&#x27;; layer.setIcon(L.divIcon({html: &quot;&lt;div style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;&gt;&quot; + &quot;&lt;div style=\&quot;font-size:16px;color:black;text-align:center;line-height:1&quot; + color + &quot;\&quot;&gt;\ud83c\udfdb\ufe0f&lt;/div&gt;&quot; + caption + &#x27;&lt;/div&gt;&#x27;, iconSize: [26, 26], iconAnchor: [13, 13], className: &#x27;empty&#x27;})); if (p.tooltip) { layer.bindTooltip(&quot;&lt;div&gt;&quot; + p.tooltip + &#x27;&lt;/div&gt;&#x27;, {sticky: true}); } if (p.popup) { layer.bindPopup(p.popup, {maxWidth: 300}); }})(feature, layer);
 
             layer.on({
             });
         };
-        var geo_json_1f43ac3584e4cf2eec46f7eeb730d3ea = L.geoJson(null, {
-                onEachFeature: geo_json_1f43ac3584e4cf2eec46f7eeb730d3ea_onEachFeature,
+        var geo_json_1033791ddbd7fde779d6d021bc735442 = L.geoJson(null, {
+                onEachFeature: geo_json_1033791ddbd7fde779d6d021bc735442_onEachFeature,
             
-                pointToLayer: geo_json_1f43ac3584e4cf2eec46f7eeb730d3ea_pointToLayer,
+                pointToLayer: geo_json_1033791ddbd7fde779d6d021bc735442_pointToLayer,
             ...{
 }
         });
 
-        function geo_json_1f43ac3584e4cf2eec46f7eeb730d3ea_add (data) {
-            geo_json_1f43ac3584e4cf2eec46f7eeb730d3ea
+        function geo_json_1033791ddbd7fde779d6d021bc735442_add (data) {
+            geo_json_1033791ddbd7fde779d6d021bc735442
                 .addData(data);
         }
-            geo_json_1f43ac3584e4cf2eec46f7eeb730d3ea_add({&quot;features&quot;: [{&quot;geometry&quot;: {&quot;coordinates&quot;: [5.1178, 52.0865], &quot;type&quot;: &quot;Point&quot;}, &quot;properties&quot;: {&quot;caption&quot;: &quot;Centraal Museum&quot;, &quot;tooltip&quot;: &quot;\u003cstrong\u003eCentraal Museum\u003c/strong\u003e&quot;}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;geometry&quot;: {&quot;coordinates&quot;: [5.1197, 52.082], &quot;type&quot;: &quot;Point&quot;}, &quot;properties&quot;: {&quot;caption&quot;: &quot;Spoorwegmuseum&quot;, &quot;tooltip&quot;: &quot;\u003cstrong\u003eSpoorwegmuseum\u003c/strong\u003e&quot;}, &quot;type&quot;: &quot;Feature&quot;}], &quot;type&quot;: &quot;FeatureCollection&quot;});
-        geo_json_1f43ac3584e4cf2eec46f7eeb730d3ea.setStyle(function(feature) {return feature.properties.style;});
+            geo_json_1033791ddbd7fde779d6d021bc735442_add({&quot;features&quot;: [{&quot;geometry&quot;: {&quot;coordinates&quot;: [5.1178, 52.0865], &quot;type&quot;: &quot;Point&quot;}, &quot;properties&quot;: {&quot;caption&quot;: &quot;Centraal Museum&quot;, &quot;tooltip&quot;: &quot;\u003cstrong\u003eCentraal Museum\u003c/strong\u003e&quot;}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;geometry&quot;: {&quot;coordinates&quot;: [5.1197, 52.082], &quot;type&quot;: &quot;Point&quot;}, &quot;properties&quot;: {&quot;caption&quot;: &quot;Spoorwegmuseum&quot;, &quot;tooltip&quot;: &quot;\u003cstrong\u003eSpoorwegmuseum\u003c/strong\u003e&quot;}, &quot;type&quot;: &quot;Feature&quot;}], &quot;type&quot;: &quot;FeatureCollection&quot;});
+        geo_json_1033791ddbd7fde779d6d021bc735442.setStyle(function(feature) {return feature.properties.style;});
 
         
     
-            geo_json_1f43ac3584e4cf2eec46f7eeb730d3ea.addTo(feature_group_7dc57b059c89b21b7140ceec465a7a1b);
+            geo_json_1033791ddbd7fde779d6d021bc735442.addTo(feature_group_4c2f6ac71d50375667d35c26faf61a18);
         
     
-            feature_group_7dc57b059c89b21b7140ceec465a7a1b.addTo(map_36711743491ba8f6a998ee8e98697c4b);
+            feature_group_4c2f6ac71d50375667d35c26faf61a18.addTo(map_5ca0dc3c8274928442aaf4bc860adbf7);
         
     
-            var feature_group_7fcd02a6e5948240a283fec403fc84f8 = L.featureGroup(
+            var feature_group_e6ca6a5b6aaf170dac5393e4c24223db = L.featureGroup(
                 {
 }
             );
         
     
-            var poly_line_60c24b1a69a781072caedf62399d5abc = L.polyline(
+            var poly_line_b804638d6450f5f87a88246495c520d2 = L.polyline(
                 [[52.0865, 5.1178], [52.0908, 5.1213], [52.082, 5.1197]],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;#e74c3c&quot;, &quot;dashArray&quot;: &quot;6 8&quot;, &quot;dashOffset&quot;: null, &quot;fill&quot;: false, &quot;fillColor&quot;: &quot;#e74c3c&quot;, &quot;fillOpacity&quot;: 0.2, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;noClip&quot;: false, &quot;opacity&quot;: 1.0, &quot;smoothFactor&quot;: 1.0, &quot;stroke&quot;: true, &quot;weight&quot;: 4.0}
-            ).addTo(feature_group_7fcd02a6e5948240a283fec403fc84f8);
+            ).addTo(feature_group_e6ca6a5b6aaf170dac5393e4c24223db);
         
     
-            poly_line_60c24b1a69a781072caedf62399d5abc.bindTooltip(
+            poly_line_b804638d6450f5f87a88246495c520d2.bindTooltip(
                 `&lt;div&gt;
                      A short walk
                  &lt;/div&gt;`,
@@ -2844,16 +2863,16 @@ server in, which for coding agents and editors is your project.</p>
             );
         
     
-            feature_group_7fcd02a6e5948240a283fec403fc84f8.addTo(map_36711743491ba8f6a998ee8e98697c4b);
+            feature_group_e6ca6a5b6aaf170dac5393e4c24223db.addTo(map_5ca0dc3c8274928442aaf4bc860adbf7);
         
     
-            var polygon_da3ac8b45e7722942492c3c20280ba6e = L.polygon(
+            var polygon_48790a9dce2f8206535aa499fb9fd0e1 = L.polygon(
                 [[[52.088378624802786, 5.128946654321714], [52.08839126323751, 5.13478290709396], [52.091537046996976, 5.134765158875854], [52.091524407409494, 5.128928495485579], [52.088378624802786, 5.128946654321714]]],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;#27ae60&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;#2ecc71&quot;, &quot;fillOpacity&quot;: 0.25, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;noClip&quot;: false, &quot;opacity&quot;: 1.0, &quot;smoothFactor&quot;: 1.0, &quot;stroke&quot;: true, &quot;weight&quot;: 2.0}
-            ).addTo(map_36711743491ba8f6a998ee8e98697c4b);
+            ).addTo(map_5ca0dc3c8274928442aaf4bc860adbf7);
         
     
-            polygon_da3ac8b45e7722942492c3c20280ba6e.bindTooltip(
+            polygon_48790a9dce2f8206535aa499fb9fd0e1.bindTooltip(
                 `&lt;div&gt;
                      Wilhelminapark
                  &lt;/div&gt;`,
@@ -2863,28 +2882,28 @@ server in, which for coding agents and editors is your project.</p>
             );
         
     
-            var layer_control_11b643bea74f32c4800066e1df6322b6_layers = {
+            var layer_control_f65ff4c1a88156451c4f967afc2a38db_layers = {
                 base_layers : {
-                    &quot;OpenStreetMap&quot; : tile_layer_93a945c97740b81dff4c6ebd6981e058,
+                    &quot;OpenStreetMap&quot; : tile_layer_36a0eff7fa669c69103cf9c3eca7fea0,
                 },
                 overlays :  {
-                    &quot;Museums&quot; : feature_group_7dc57b059c89b21b7140ceec465a7a1b,
-                    &quot;Walk&quot; : feature_group_7fcd02a6e5948240a283fec403fc84f8,
+                    &quot;Museums&quot; : feature_group_4c2f6ac71d50375667d35c26faf61a18,
+                    &quot;Walk&quot; : feature_group_e6ca6a5b6aaf170dac5393e4c24223db,
                 },
             };
-            let layer_control_11b643bea74f32c4800066e1df6322b6 = L.control.layers(
-                layer_control_11b643bea74f32c4800066e1df6322b6_layers.base_layers,
-                layer_control_11b643bea74f32c4800066e1df6322b6_layers.overlays,
+            let layer_control_f65ff4c1a88156451c4f967afc2a38db = L.control.layers(
+                layer_control_f65ff4c1a88156451c4f967afc2a38db_layers.base_layers,
+                layer_control_f65ff4c1a88156451c4f967afc2a38db_layers.overlays,
                 {
   &quot;position&quot;: &quot;topright&quot;,
   &quot;collapsed&quot;: true,
   &quot;autoZIndex&quot;: true,
 }
-            ).addTo(map_36711743491ba8f6a998ee8e98697c4b);
+            ).addTo(map_5ca0dc3c8274928442aaf4bc860adbf7);
 
         
     
-            map_36711743491ba8f6a998ee8e98697c4b.fitBounds(
+            map_5ca0dc3c8274928442aaf4bc860adbf7.fitBounds(
                 [[52.082, 5.1178], [52.0865, 5.1197], [52.082, 5.1178], [52.0908, 5.1213], [52.088378624802786, 5.128928495485579], [52.091537046996976, 5.13478290709396]],
                 {}
             );

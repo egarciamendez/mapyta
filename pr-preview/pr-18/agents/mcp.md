@@ -14,6 +14,28 @@ standard through which chat apps and coding agents call tools like this one.
 The server is part of the package, behind the `mcp` extra. With [uv](https://docs.astral.sh/uv/) installed there is nothing to install by
 hand: the client starts the server with `uvx`, which fetches it on first use.
 
+!!! tip "Let your agent do it"
+
+    A coding agent can add the server itself. Paste this prompt:
+
+    ```text
+    Add the Mapyta MCP server to your MCP configuration for this project.
+
+    It is a local stdio server, started with this command:
+
+        uvx --from "mapyta[mcp]" mapyta-mcp
+
+    If you do not start MCP servers in this project's folder, append `--root`
+    followed by the absolute path of this folder, so the server can read my
+    data files and write maps here.
+
+    When the server is connected, call its `list_map_options` tool to check
+    that it works, then tell me what I can ask you to map. If I have to
+    restart or approve something first, tell me exactly what.
+    ```
+
+Or add it by hand:
+
 === "Claude Code"
 
     ```bash

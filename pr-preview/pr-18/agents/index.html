@@ -1998,6 +1998,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#the-quickest-start-let-your-agent-set-it-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The quickest start: let your agent set it up
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#agent-instructions" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2188,6 +2199,48 @@ instead of a guess at the API.</p>
 </tr>
 </tbody>
 </table>
+<h2 id="the-quickest-start-let-your-agent-set-it-up">The quickest start: let your agent set it up</h2>
+<p>Paste one of these prompts into your agent and it does the setup for you.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">I write Python with an agent</label><label for="__tabbed_1_2">I want maps without code</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>For Claude Code, Cursor, Copilot and other coding agents that work in your project:</p>
+<div class="highlight"><pre><span></span><code>Set up Mapyta in this project so you can build interactive maps for me.
+
+1. Install it: `uv add mapyta` if this project uses uv, otherwise
+   `pip install mapyta`.
+2. Run `python -m mapyta agents` and read the guide it prints. Follow it
+   whenever you write Mapyta code.
+3. Add a short "Maps" section to this project's agent instructions file
+   (AGENTS.md, CLAUDE.md or the rules file this project already uses;
+   create AGENTS.md if there is none) that says: use Mapyta for maps, and
+   run `python -m mapyta agents` before writing Mapyta code.
+4. Prove that it works: build a small example map, save it as HTML, and
+   tell me where the file is.
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>For coding agents and editors that can add an MCP server themselves:</p>
+<div class="highlight"><pre><span></span><code>Add the Mapyta MCP server to your MCP configuration for this project.
+
+It is a local stdio server, started with this command:
+
+    uvx --from "mapyta[mcp]" mapyta-mcp
+
+If you do not start MCP servers in this project's folder, append `--root`
+followed by the absolute path of this folder, so the server can read my
+data files and write maps here.
+
+When the server is connected, call its `list_map_options` tool to check
+that it works, then tell me what I can ask you to map. If I have to
+restart or approve something first, tell me exactly what.
+</code></pre></div>
+<p>Chat apps such as Claude Desktop cannot change their own configuration; for those, follow the
+<a href="mcp/#install">MCP server</a> page, which takes a minute.</p>
+</div>
+</div>
+</div>
+<p>Prefer to do it by hand, or want to know what these prompts set up? Read on.</p>
 <h2 id="agent-instructions">Agent instructions</h2>
 <p>The <a href="guide/">agent guide</a> is one page: the rules that prevent the usual mistakes, the API at a glance, and recipes that are run by
 the test suite. It reaches an agent in four ways. Pick the one that fits how you work; they all carry the same text.</p>

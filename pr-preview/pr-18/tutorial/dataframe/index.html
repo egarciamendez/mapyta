@@ -2350,7 +2350,7 @@
             &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot; /&gt;
             &lt;style&gt;
-                #map_008a3452f362d217b25adbbc233581be {
+                #map_2a240137137f237f6571308fe963013a {
                     position: relative;
                     width: 100.0%;
                     height: 100.0%;
@@ -2406,14 +2406,14 @@
     
     &lt;div style=&quot;position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:1000;background:rgba(255,255,255,0.9);padding:8px 20px;border-radius:6px;font-family:Arial,sans-serif;font-size:16px;font-weight:bold;box-shadow:0 2px 6px rgba(0,0,0,0.3);pointer-events:none;&quot;&gt;Dutch Cities&lt;/div&gt;
     
-            &lt;div class=&quot;folium-map&quot; id=&quot;map_008a3452f362d217b25adbbc233581be&quot; &gt;&lt;/div&gt;
+            &lt;div class=&quot;folium-map&quot; id=&quot;map_2a240137137f237f6571308fe963013a&quot; &gt;&lt;/div&gt;
         
 &lt;/body&gt;
 &lt;script&gt;
     
     
-            var map_008a3452f362d217b25adbbc233581be = L.map(
-                &quot;map_008a3452f362d217b25adbbc233581be&quot;,
+            var map_2a240137137f237f6571308fe963013a = L.map(
+                &quot;map_2a240137137f237f6571308fe963013a&quot;,
                 {
                     center: [0.0, 0.0],
                     crs: L.CRS.EPSG3857,
@@ -2425,13 +2425,13 @@
 
                 }
             );
-            L.control.scale().addTo(map_008a3452f362d217b25adbbc233581be);
+            L.control.scale().addTo(map_2a240137137f237f6571308fe963013a);
 
             
 
         
     
-            var tile_layer_d35264141b4e7028744d66536a51bb15 = L.tileLayer(
+            var tile_layer_6d875c803282684cf2bf0f923d058bf7 = L.tileLayer(
                 &quot;https://tile.openstreetmap.org/{z}/{x}/{y}.png&quot;,
                 {
   &quot;minZoom&quot;: 0,
@@ -2448,10 +2448,10 @@
             );
         
     
-            tile_layer_d35264141b4e7028744d66536a51bb15.addTo(map_008a3452f362d217b25adbbc233581be);
+            tile_layer_6d875c803282684cf2bf0f923d058bf7.addTo(map_2a240137137f237f6571308fe963013a);
         
     
-            var mouse_position_5d3a3955e95cd60260375b0c1a05ca95 = new L.Control.MousePosition(
+            var mouse_position_fb2bab87f446f9584e064836b70e19c1 = new L.Control.MousePosition(
                 {
   &quot;position&quot;: &quot;bottomleft&quot;,
   &quot;separator&quot;: &quot; | &quot;,
@@ -2461,59 +2461,59 @@
   &quot;prefix&quot;: &quot;&quot;,
 }
             );
-            mouse_position_5d3a3955e95cd60260375b0c1a05ca95.options[&quot;latFormatter&quot;] =
+            mouse_position_fb2bab87f446f9584e064836b70e19c1.options[&quot;latFormatter&quot;] =
                 undefined;
-            mouse_position_5d3a3955e95cd60260375b0c1a05ca95.options[&quot;lngFormatter&quot;] =
+            mouse_position_fb2bab87f446f9584e064836b70e19c1.options[&quot;lngFormatter&quot;] =
                 undefined;
-            map_008a3452f362d217b25adbbc233581be.addControl(mouse_position_5d3a3955e95cd60260375b0c1a05ca95);
+            map_2a240137137f237f6571308fe963013a.addControl(mouse_position_fb2bab87f446f9584e064836b70e19c1);
         
     
-        function geo_json_c5ce5bab69e95cf63e7b4ef5d3a47175_styler(feature) {
+        function geo_json_144fd40cc77673851260c59ebd30c333_styler(feature) {
             switch(feature.properties.city) {
                 default:
                     return {&quot;color&quot;: &quot;#3388ff&quot;, &quot;fillOpacity&quot;: 0.2, &quot;weight&quot;: 2};
             }
         }
-        function geo_json_c5ce5bab69e95cf63e7b4ef5d3a47175_highlighter(feature) {
+        function geo_json_144fd40cc77673851260c59ebd30c333_highlighter(feature) {
             switch(feature.properties.city) {
                 default:
                     return {&quot;fillOpacity&quot;: 0.4, &quot;weight&quot;: 5};
             }
         }
 
-        function geo_json_c5ce5bab69e95cf63e7b4ef5d3a47175_onEachFeature(feature, layer) {
+        function geo_json_144fd40cc77673851260c59ebd30c333_onEachFeature(feature, layer) {
 
             layer.on({
                 mouseout: function(e) {
                     if(typeof e.target.setStyle === &quot;function&quot;){
-                            geo_json_c5ce5bab69e95cf63e7b4ef5d3a47175.resetStyle(e.target);
+                            geo_json_144fd40cc77673851260c59ebd30c333.resetStyle(e.target);
                     }
                 },
                 mouseover: function(e) {
                     if(typeof e.target.setStyle === &quot;function&quot;){
-                        const highlightStyle = geo_json_c5ce5bab69e95cf63e7b4ef5d3a47175_highlighter(e.target.feature)
+                        const highlightStyle = geo_json_144fd40cc77673851260c59ebd30c333_highlighter(e.target.feature)
                         e.target.setStyle(highlightStyle);
                     }
                 },
             });
         };
-        var geo_json_c5ce5bab69e95cf63e7b4ef5d3a47175 = L.geoJson(null, {
-                onEachFeature: geo_json_c5ce5bab69e95cf63e7b4ef5d3a47175_onEachFeature,
+        var geo_json_144fd40cc77673851260c59ebd30c333 = L.geoJson(null, {
+                onEachFeature: geo_json_144fd40cc77673851260c59ebd30c333_onEachFeature,
             
-                style: geo_json_c5ce5bab69e95cf63e7b4ef5d3a47175_styler,
+                style: geo_json_144fd40cc77673851260c59ebd30c333_styler,
             ...{
 }
         });
 
-        function geo_json_c5ce5bab69e95cf63e7b4ef5d3a47175_add (data) {
-            geo_json_c5ce5bab69e95cf63e7b4ef5d3a47175
+        function geo_json_144fd40cc77673851260c59ebd30c333_add (data) {
+            geo_json_144fd40cc77673851260c59ebd30c333
                 .addData(data);
         }
-            geo_json_c5ce5bab69e95cf63e7b4ef5d3a47175_add({&quot;features&quot;: [{&quot;geometry&quot;: {&quot;coordinates&quot;: [4.9041, 52.3676], &quot;type&quot;: &quot;Point&quot;}, &quot;properties&quot;: {&quot;city&quot;: &quot;Amsterdam&quot;, &quot;population&quot;: 872680}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;geometry&quot;: {&quot;coordinates&quot;: [5.1214, 52.0907], &quot;type&quot;: &quot;Point&quot;}, &quot;properties&quot;: {&quot;city&quot;: &quot;Utrecht&quot;, &quot;population&quot;: 361924}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;geometry&quot;: {&quot;coordinates&quot;: [4.4777, 51.9244], &quot;type&quot;: &quot;Point&quot;}, &quot;properties&quot;: {&quot;city&quot;: &quot;Rotterdam&quot;, &quot;population&quot;: 651446}, &quot;type&quot;: &quot;Feature&quot;}], &quot;type&quot;: &quot;FeatureCollection&quot;});
+            geo_json_144fd40cc77673851260c59ebd30c333_add({&quot;features&quot;: [{&quot;geometry&quot;: {&quot;coordinates&quot;: [4.9041, 52.3676], &quot;type&quot;: &quot;Point&quot;}, &quot;properties&quot;: {&quot;city&quot;: &quot;Amsterdam&quot;, &quot;population&quot;: 872680}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;geometry&quot;: {&quot;coordinates&quot;: [5.1214, 52.0907], &quot;type&quot;: &quot;Point&quot;}, &quot;properties&quot;: {&quot;city&quot;: &quot;Utrecht&quot;, &quot;population&quot;: 361924}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;geometry&quot;: {&quot;coordinates&quot;: [4.4777, 51.9244], &quot;type&quot;: &quot;Point&quot;}, &quot;properties&quot;: {&quot;city&quot;: &quot;Rotterdam&quot;, &quot;population&quot;: 651446}, &quot;type&quot;: &quot;Feature&quot;}], &quot;type&quot;: &quot;FeatureCollection&quot;});
 
         
     
-    geo_json_c5ce5bab69e95cf63e7b4ef5d3a47175.bindTooltip(
+    geo_json_144fd40cc77673851260c59ebd30c333.bindTooltip(
     function(layer){
     let div = L.DomUtil.create(&#x27;div&#x27;);
     
@@ -2548,22 +2548,22 @@
 });
                      
     
-            geo_json_c5ce5bab69e95cf63e7b4ef5d3a47175.addTo(map_008a3452f362d217b25adbbc233581be);
+            geo_json_144fd40cc77673851260c59ebd30c333.addTo(map_2a240137137f237f6571308fe963013a);
         
     
-            map_008a3452f362d217b25adbbc233581be.fitBounds(
+            map_2a240137137f237f6571308fe963013a.fitBounds(
                 [[51.9244, 4.4777], [52.3676, 5.1214]],
                 {}
             );
         
     
-            tile_layer_d35264141b4e7028744d66536a51bb15.addTo(map_008a3452f362d217b25adbbc233581be);
+            tile_layer_6d875c803282684cf2bf0f923d058bf7.addTo(map_2a240137137f237f6571308fe963013a);
         
     
-            geo_json_c5ce5bab69e95cf63e7b4ef5d3a47175.addTo(map_008a3452f362d217b25adbbc233581be);
+            geo_json_144fd40cc77673851260c59ebd30c333.addTo(map_2a240137137f237f6571308fe963013a);
         
     
-            map_008a3452f362d217b25adbbc233581be.fitBounds(
+            map_2a240137137f237f6571308fe963013a.fitBounds(
                 [[51.9244, 4.4777], [52.3676, 5.1214]],
                 {}
             );
@@ -2620,7 +2620,7 @@
             &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot; /&gt;
             &lt;style&gt;
-                #map_246b3fad5e25279a88ecd39646569331 {
+                #map_d09a9c3b525b622a136e333af4126c5f {
                     position: relative;
                     width: 100.0%;
                     height: 100.0%;
@@ -2676,14 +2676,14 @@
     
     &lt;div style=&quot;position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:1000;background:rgba(255,255,255,0.9);padding:8px 20px;border-radius:6px;font-family:Arial,sans-serif;font-size:16px;font-weight:bold;box-shadow:0 2px 6px rgba(0,0,0,0.3);pointer-events:none;&quot;&gt;Cities&lt;/div&gt;
     
-            &lt;div class=&quot;folium-map&quot; id=&quot;map_246b3fad5e25279a88ecd39646569331&quot; &gt;&lt;/div&gt;
+            &lt;div class=&quot;folium-map&quot; id=&quot;map_d09a9c3b525b622a136e333af4126c5f&quot; &gt;&lt;/div&gt;
         
 &lt;/body&gt;
 &lt;script&gt;
     
     
-            var map_246b3fad5e25279a88ecd39646569331 = L.map(
-                &quot;map_246b3fad5e25279a88ecd39646569331&quot;,
+            var map_d09a9c3b525b622a136e333af4126c5f = L.map(
+                &quot;map_d09a9c3b525b622a136e333af4126c5f&quot;,
                 {
                     center: [0.0, 0.0],
                     crs: L.CRS.EPSG3857,
@@ -2695,13 +2695,13 @@
 
                 }
             );
-            L.control.scale().addTo(map_246b3fad5e25279a88ecd39646569331);
+            L.control.scale().addTo(map_d09a9c3b525b622a136e333af4126c5f);
 
             
 
         
     
-            var tile_layer_8d2c1d9f9f8307043b4d308cf6109cc4 = L.tileLayer(
+            var tile_layer_989fbc859c92ce2530868e8c8c88ac43 = L.tileLayer(
                 &quot;https://tile.openstreetmap.org/{z}/{x}/{y}.png&quot;,
                 {
   &quot;minZoom&quot;: 0,
@@ -2718,10 +2718,10 @@
             );
         
     
-            tile_layer_8d2c1d9f9f8307043b4d308cf6109cc4.addTo(map_246b3fad5e25279a88ecd39646569331);
+            tile_layer_989fbc859c92ce2530868e8c8c88ac43.addTo(map_d09a9c3b525b622a136e333af4126c5f);
         
     
-            var mouse_position_c947b854bfab275af8e40d210cdafdff = new L.Control.MousePosition(
+            var mouse_position_0fd1f7fed740c21f31ad20a160be3d5e = new L.Control.MousePosition(
                 {
   &quot;position&quot;: &quot;bottomleft&quot;,
   &quot;separator&quot;: &quot; | &quot;,
@@ -2731,59 +2731,59 @@
   &quot;prefix&quot;: &quot;&quot;,
 }
             );
-            mouse_position_c947b854bfab275af8e40d210cdafdff.options[&quot;latFormatter&quot;] =
+            mouse_position_0fd1f7fed740c21f31ad20a160be3d5e.options[&quot;latFormatter&quot;] =
                 undefined;
-            mouse_position_c947b854bfab275af8e40d210cdafdff.options[&quot;lngFormatter&quot;] =
+            mouse_position_0fd1f7fed740c21f31ad20a160be3d5e.options[&quot;lngFormatter&quot;] =
                 undefined;
-            map_246b3fad5e25279a88ecd39646569331.addControl(mouse_position_c947b854bfab275af8e40d210cdafdff);
+            map_d09a9c3b525b622a136e333af4126c5f.addControl(mouse_position_0fd1f7fed740c21f31ad20a160be3d5e);
         
     
-        function geo_json_34eef0fbc08fe65f60e7a0f9be2033f8_styler(feature) {
+        function geo_json_831f38baf4aa4722cb495ced708b22ba_styler(feature) {
             switch(feature.properties.city) {
                 default:
                     return {&quot;color&quot;: &quot;#3388ff&quot;, &quot;fillOpacity&quot;: 0.2, &quot;weight&quot;: 2};
             }
         }
-        function geo_json_34eef0fbc08fe65f60e7a0f9be2033f8_highlighter(feature) {
+        function geo_json_831f38baf4aa4722cb495ced708b22ba_highlighter(feature) {
             switch(feature.properties.city) {
                 default:
                     return {&quot;fillOpacity&quot;: 0.4, &quot;weight&quot;: 5};
             }
         }
 
-        function geo_json_34eef0fbc08fe65f60e7a0f9be2033f8_onEachFeature(feature, layer) {
+        function geo_json_831f38baf4aa4722cb495ced708b22ba_onEachFeature(feature, layer) {
 
             layer.on({
                 mouseout: function(e) {
                     if(typeof e.target.setStyle === &quot;function&quot;){
-                            geo_json_34eef0fbc08fe65f60e7a0f9be2033f8.resetStyle(e.target);
+                            geo_json_831f38baf4aa4722cb495ced708b22ba.resetStyle(e.target);
                     }
                 },
                 mouseover: function(e) {
                     if(typeof e.target.setStyle === &quot;function&quot;){
-                        const highlightStyle = geo_json_34eef0fbc08fe65f60e7a0f9be2033f8_highlighter(e.target.feature)
+                        const highlightStyle = geo_json_831f38baf4aa4722cb495ced708b22ba_highlighter(e.target.feature)
                         e.target.setStyle(highlightStyle);
                     }
                 },
             });
         };
-        var geo_json_34eef0fbc08fe65f60e7a0f9be2033f8 = L.geoJson(null, {
-                onEachFeature: geo_json_34eef0fbc08fe65f60e7a0f9be2033f8_onEachFeature,
+        var geo_json_831f38baf4aa4722cb495ced708b22ba = L.geoJson(null, {
+                onEachFeature: geo_json_831f38baf4aa4722cb495ced708b22ba_onEachFeature,
             
-                style: geo_json_34eef0fbc08fe65f60e7a0f9be2033f8_styler,
+                style: geo_json_831f38baf4aa4722cb495ced708b22ba_styler,
             ...{
 }
         });
 
-        function geo_json_34eef0fbc08fe65f60e7a0f9be2033f8_add (data) {
-            geo_json_34eef0fbc08fe65f60e7a0f9be2033f8
+        function geo_json_831f38baf4aa4722cb495ced708b22ba_add (data) {
+            geo_json_831f38baf4aa4722cb495ced708b22ba
                 .addData(data);
         }
-            geo_json_34eef0fbc08fe65f60e7a0f9be2033f8_add({&quot;features&quot;: [{&quot;geometry&quot;: {&quot;coordinates&quot;: [4.9041, 52.3676], &quot;type&quot;: &quot;Point&quot;}, &quot;properties&quot;: {&quot;city&quot;: &quot;Amsterdam&quot;}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;geometry&quot;: {&quot;coordinates&quot;: [5.1214, 52.0907], &quot;type&quot;: &quot;Point&quot;}, &quot;properties&quot;: {&quot;city&quot;: &quot;Utrecht&quot;}, &quot;type&quot;: &quot;Feature&quot;}], &quot;type&quot;: &quot;FeatureCollection&quot;});
+            geo_json_831f38baf4aa4722cb495ced708b22ba_add({&quot;features&quot;: [{&quot;geometry&quot;: {&quot;coordinates&quot;: [4.9041, 52.3676], &quot;type&quot;: &quot;Point&quot;}, &quot;properties&quot;: {&quot;city&quot;: &quot;Amsterdam&quot;}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;geometry&quot;: {&quot;coordinates&quot;: [5.1214, 52.0907], &quot;type&quot;: &quot;Point&quot;}, &quot;properties&quot;: {&quot;city&quot;: &quot;Utrecht&quot;}, &quot;type&quot;: &quot;Feature&quot;}], &quot;type&quot;: &quot;FeatureCollection&quot;});
 
         
     
-    geo_json_34eef0fbc08fe65f60e7a0f9be2033f8.bindTooltip(
+    geo_json_831f38baf4aa4722cb495ced708b22ba.bindTooltip(
     function(layer){
     let div = L.DomUtil.create(&#x27;div&#x27;);
     
@@ -2818,22 +2818,22 @@
 });
                      
     
-            geo_json_34eef0fbc08fe65f60e7a0f9be2033f8.addTo(map_246b3fad5e25279a88ecd39646569331);
+            geo_json_831f38baf4aa4722cb495ced708b22ba.addTo(map_d09a9c3b525b622a136e333af4126c5f);
         
     
-            map_246b3fad5e25279a88ecd39646569331.fitBounds(
+            map_d09a9c3b525b622a136e333af4126c5f.fitBounds(
                 [[52.0907, 4.9041], [52.3676, 5.1214]],
                 {}
             );
         
     
-            tile_layer_8d2c1d9f9f8307043b4d308cf6109cc4.addTo(map_246b3fad5e25279a88ecd39646569331);
+            tile_layer_989fbc859c92ce2530868e8c8c88ac43.addTo(map_d09a9c3b525b622a136e333af4126c5f);
         
     
-            geo_json_34eef0fbc08fe65f60e7a0f9be2033f8.addTo(map_246b3fad5e25279a88ecd39646569331);
+            geo_json_831f38baf4aa4722cb495ced708b22ba.addTo(map_d09a9c3b525b622a136e333af4126c5f);
         
     
-            map_246b3fad5e25279a88ecd39646569331.fitBounds(
+            map_d09a9c3b525b622a136e333af4126c5f.fitBounds(
                 [[52.0907, 4.9041], [52.3676, 5.1214]],
                 {}
             );
@@ -2889,7 +2889,7 @@
             &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot; /&gt;
             &lt;style&gt;
-                #map_24f1510058677c664e6186a8c873babe {
+                #map_89edf548ea2c9d3e5b38ebb9cedc8b23 {
                     position: relative;
                     width: 100.0%;
                     height: 100.0%;
@@ -2945,14 +2945,14 @@
     
     &lt;div style=&quot;position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:1000;background:rgba(255,255,255,0.9);padding:8px 20px;border-radius:6px;font-family:Arial,sans-serif;font-size:16px;font-weight:bold;box-shadow:0 2px 6px rgba(0,0,0,0.3);pointer-events:none;&quot;&gt;Shapes&lt;/div&gt;
     
-            &lt;div class=&quot;folium-map&quot; id=&quot;map_24f1510058677c664e6186a8c873babe&quot; &gt;&lt;/div&gt;
+            &lt;div class=&quot;folium-map&quot; id=&quot;map_89edf548ea2c9d3e5b38ebb9cedc8b23&quot; &gt;&lt;/div&gt;
         
 &lt;/body&gt;
 &lt;script&gt;
     
     
-            var map_24f1510058677c664e6186a8c873babe = L.map(
-                &quot;map_24f1510058677c664e6186a8c873babe&quot;,
+            var map_89edf548ea2c9d3e5b38ebb9cedc8b23 = L.map(
+                &quot;map_89edf548ea2c9d3e5b38ebb9cedc8b23&quot;,
                 {
                     center: [0.0, 0.0],
                     crs: L.CRS.EPSG3857,
@@ -2964,13 +2964,13 @@
 
                 }
             );
-            L.control.scale().addTo(map_24f1510058677c664e6186a8c873babe);
+            L.control.scale().addTo(map_89edf548ea2c9d3e5b38ebb9cedc8b23);
 
             
 
         
     
-            var tile_layer_d5f18b15edd847cc5a1ca060b3c461ed = L.tileLayer(
+            var tile_layer_480b427dcc798529f6fd13c63e4ffc3b = L.tileLayer(
                 &quot;https://tile.openstreetmap.org/{z}/{x}/{y}.png&quot;,
                 {
   &quot;minZoom&quot;: 0,
@@ -2987,10 +2987,10 @@
             );
         
     
-            tile_layer_d5f18b15edd847cc5a1ca060b3c461ed.addTo(map_24f1510058677c664e6186a8c873babe);
+            tile_layer_480b427dcc798529f6fd13c63e4ffc3b.addTo(map_89edf548ea2c9d3e5b38ebb9cedc8b23);
         
     
-            var mouse_position_31c19a6cf6fc2e187308ba46b3bb91b0 = new L.Control.MousePosition(
+            var mouse_position_e1d6a20e899a6a2f54ee731d1377d411 = new L.Control.MousePosition(
                 {
   &quot;position&quot;: &quot;bottomleft&quot;,
   &quot;separator&quot;: &quot; | &quot;,
@@ -3000,59 +3000,59 @@
   &quot;prefix&quot;: &quot;&quot;,
 }
             );
-            mouse_position_31c19a6cf6fc2e187308ba46b3bb91b0.options[&quot;latFormatter&quot;] =
+            mouse_position_e1d6a20e899a6a2f54ee731d1377d411.options[&quot;latFormatter&quot;] =
                 undefined;
-            mouse_position_31c19a6cf6fc2e187308ba46b3bb91b0.options[&quot;lngFormatter&quot;] =
+            mouse_position_e1d6a20e899a6a2f54ee731d1377d411.options[&quot;lngFormatter&quot;] =
                 undefined;
-            map_24f1510058677c664e6186a8c873babe.addControl(mouse_position_31c19a6cf6fc2e187308ba46b3bb91b0);
+            map_89edf548ea2c9d3e5b38ebb9cedc8b23.addControl(mouse_position_e1d6a20e899a6a2f54ee731d1377d411);
         
     
-        function geo_json_040085dab86727197164602ba9db802e_styler(feature) {
+        function geo_json_41c8867e7c238051d20e592109fb59ad_styler(feature) {
             switch(feature.properties.label) {
                 default:
                     return {&quot;color&quot;: &quot;#3388ff&quot;, &quot;fillOpacity&quot;: 0.2, &quot;weight&quot;: 2};
             }
         }
-        function geo_json_040085dab86727197164602ba9db802e_highlighter(feature) {
+        function geo_json_41c8867e7c238051d20e592109fb59ad_highlighter(feature) {
             switch(feature.properties.label) {
                 default:
                     return {&quot;fillOpacity&quot;: 0.4, &quot;weight&quot;: 5};
             }
         }
 
-        function geo_json_040085dab86727197164602ba9db802e_onEachFeature(feature, layer) {
+        function geo_json_41c8867e7c238051d20e592109fb59ad_onEachFeature(feature, layer) {
 
             layer.on({
                 mouseout: function(e) {
                     if(typeof e.target.setStyle === &quot;function&quot;){
-                            geo_json_040085dab86727197164602ba9db802e.resetStyle(e.target);
+                            geo_json_41c8867e7c238051d20e592109fb59ad.resetStyle(e.target);
                     }
                 },
                 mouseover: function(e) {
                     if(typeof e.target.setStyle === &quot;function&quot;){
-                        const highlightStyle = geo_json_040085dab86727197164602ba9db802e_highlighter(e.target.feature)
+                        const highlightStyle = geo_json_41c8867e7c238051d20e592109fb59ad_highlighter(e.target.feature)
                         e.target.setStyle(highlightStyle);
                     }
                 },
             });
         };
-        var geo_json_040085dab86727197164602ba9db802e = L.geoJson(null, {
-                onEachFeature: geo_json_040085dab86727197164602ba9db802e_onEachFeature,
+        var geo_json_41c8867e7c238051d20e592109fb59ad = L.geoJson(null, {
+                onEachFeature: geo_json_41c8867e7c238051d20e592109fb59ad_onEachFeature,
             
-                style: geo_json_040085dab86727197164602ba9db802e_styler,
+                style: geo_json_41c8867e7c238051d20e592109fb59ad_styler,
             ...{
 }
         });
 
-        function geo_json_040085dab86727197164602ba9db802e_add (data) {
-            geo_json_040085dab86727197164602ba9db802e
+        function geo_json_41c8867e7c238051d20e592109fb59ad_add (data) {
+            geo_json_41c8867e7c238051d20e592109fb59ad
                 .addData(data);
         }
-            geo_json_040085dab86727197164602ba9db802e_add({&quot;features&quot;: [{&quot;geometry&quot;: {&quot;coordinates&quot;: [[[4.85, 52.35], [4.95, 52.35], [4.95, 52.4], [4.85, 52.4], [4.85, 52.35]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;properties&quot;: {&quot;label&quot;: &quot;Zone A&quot;}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;geometry&quot;: {&quot;coordinates&quot;: [[4.9, 52.37], [5.0, 52.38], [5.1, 52.35]], &quot;type&quot;: &quot;LineString&quot;}, &quot;properties&quot;: {&quot;label&quot;: &quot;Route 1&quot;}, &quot;type&quot;: &quot;Feature&quot;}], &quot;type&quot;: &quot;FeatureCollection&quot;});
+            geo_json_41c8867e7c238051d20e592109fb59ad_add({&quot;features&quot;: [{&quot;geometry&quot;: {&quot;coordinates&quot;: [[[4.85, 52.35], [4.95, 52.35], [4.95, 52.4], [4.85, 52.4], [4.85, 52.35]]], &quot;type&quot;: &quot;Polygon&quot;}, &quot;properties&quot;: {&quot;label&quot;: &quot;Zone A&quot;}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;geometry&quot;: {&quot;coordinates&quot;: [[4.9, 52.37], [5.0, 52.38], [5.1, 52.35]], &quot;type&quot;: &quot;LineString&quot;}, &quot;properties&quot;: {&quot;label&quot;: &quot;Route 1&quot;}, &quot;type&quot;: &quot;Feature&quot;}], &quot;type&quot;: &quot;FeatureCollection&quot;});
 
         
     
-    geo_json_040085dab86727197164602ba9db802e.bindTooltip(
+    geo_json_41c8867e7c238051d20e592109fb59ad.bindTooltip(
     function(layer){
     let div = L.DomUtil.create(&#x27;div&#x27;);
     
@@ -3087,22 +3087,22 @@
 });
                      
     
-            geo_json_040085dab86727197164602ba9db802e.addTo(map_24f1510058677c664e6186a8c873babe);
+            geo_json_41c8867e7c238051d20e592109fb59ad.addTo(map_89edf548ea2c9d3e5b38ebb9cedc8b23);
         
     
-            map_24f1510058677c664e6186a8c873babe.fitBounds(
+            map_89edf548ea2c9d3e5b38ebb9cedc8b23.fitBounds(
                 [[52.35, 4.85], [52.4, 5.1]],
                 {}
             );
         
     
-            tile_layer_d5f18b15edd847cc5a1ca060b3c461ed.addTo(map_24f1510058677c664e6186a8c873babe);
+            tile_layer_480b427dcc798529f6fd13c63e4ffc3b.addTo(map_89edf548ea2c9d3e5b38ebb9cedc8b23);
         
     
-            geo_json_040085dab86727197164602ba9db802e.addTo(map_24f1510058677c664e6186a8c873babe);
+            geo_json_41c8867e7c238051d20e592109fb59ad.addTo(map_89edf548ea2c9d3e5b38ebb9cedc8b23);
         
     
-            map_24f1510058677c664e6186a8c873babe.fitBounds(
+            map_89edf548ea2c9d3e5b38ebb9cedc8b23.fitBounds(
                 [[52.35, 4.85], [52.4, 5.1]],
                 {}
             );
