@@ -72,6 +72,7 @@ _CATEGORY_COLORS = (
     "#ad494a",
 )
 """Colors handed out to the values of a ``color_by`` column, in order of appearance."""
+_LEGEND_CORNERS = ("bottomright", "bottomleft", "topright", "topleft")
 _MAX_CATEGORIES = len(_CATEGORY_COLORS)
 """More values than this is not a category, and there is a distinct color for each of them."""
 _PNG_END = b"\x00\x00\x00\x00IEND\xaeB`\x82"
@@ -496,7 +497,14 @@ def _points_only(features: list[dict[str, Any]], layer_type: str, notes: list[st
     return points
 
 
-def _category_colors(m: Map, features: list[dict[str, Any]], layer: MarkersLayer) -> tuple[list[str], str]:
+def _legend_corner(layer: MarkersLayer, spec: MapSpec) -> str:
+    """Corner for the legend of a ``color_by`` layer: one per such layer, and not the corner of the map's own legend."""
+    corners = [corner for corner in _LEGEND_CORNERS if spec.legend is None or corner != spec.legend.position]
+    colored = [other for other in spec.layers if isinstance(other, MarkersLayer) and other.color_by is not None]
+    return corners[next(index for index, other in enumerate(colored) if other is layer) % len(corners)]
+
+
+def _category_colors(m: Map, features: list[dict[str, Any]], layer: MarkersLayer, spec: MapSpec) -> tuple[list[str], str]:
     """Color the markers by the value of the layer's ``color_by`` column and add the legend that explains the colors.
 
     Returns
@@ -522,7 +530,7 @@ def _category_colors(m: Map, features: list[dict[str, Any]], layer: MarkersLayer
     free = (color for color in _CATEGORY_COLORS if color not in taken)
     colors = {category: chosen.get(category) or next(free) for category in categories}
     if colors:
-        m.add_legend([(color, category) for category, color in colors.items()], title=column)
+        m.add_legend([(color, category) for category, color in colors.items()], title=column, position=_legend_corner(layer, spec))
     remark = f" colored by '{column}' ({', '.join(categories)})" if colors else f"; '{column}' is empty, so all have the default color"
     return ["" if value is None else colors[str(value)] for value in values], remark
 
@@ -552,7 +560,7 @@ def _add_markers(m: Map, layer: MarkersLayer, spec: MapSpec, root: Path, notes: 
 
     colors, colored_by = _column(features, columns["color"], "markers"), ""
     if layer.color_by is not None:
-        colors, colored_by = _category_colors(m, features, layer)
+        colors, colored_by = _category_colors(m, features, layer, spec)
     m.add_points(
         [Point(feature["geometry"]["coordinates"][:2]) for feature in features],
         marker=layer.marker,

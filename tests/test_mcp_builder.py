@@ -843,6 +843,23 @@ class TestLayers:
 
         assert summary == ["markers: 2 points; 'status' is empty, so all have the default color"]
 
+    def test_legends_of_colored_layers_do_not_cover_each_other(self, tmp_path: Path) -> None:
+        """
+        Scenario: A map has two layers colored by a column and a legend of its own.
+
+        Given: Two markers layers with color_by and a map legend in the bottom right corner
+        When: The map is built
+        Then: The three legends each sit in a corner of their own
+        """
+        (tmp_path / "punten.csv").write_text(self.STATUS_CSV, encoding="utf-8")
+        layer = {"type": "markers", "file": {"path": "punten.csv"}, "color_by": "status"}
+        legend = {"entries": [{"color": "red", "label": "Project"}]}
+
+        with patch.object(Map, "add_legend", autospec=True, side_effect=Map.add_legend) as add_legend:
+            build_map(_spec(layer, {**layer, "color_by": "naam"}, legend=legend), tmp_path)
+
+        assert [call.kwargs["position"] for call in add_legend.call_args_list] == ["bottomleft", "topright", "bottomright"]
+
     def test_color_by_refuses_a_column_that_is_not_a_category(self, tmp_path: Path) -> None:
         """
         Scenario: color_by names a column with a different value on every row.
