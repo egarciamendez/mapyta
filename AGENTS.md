@@ -52,7 +52,8 @@ uv run --group docs python scripts/build_docs_data.py cpts monuments
 ## Architecture
 
 `mapyta` is a high-level interactive map builder wrapping [Folium](https://python-visualization.github.io/folium/) (
-which wraps Leaflet.js). The public API is a single `Map` class; everything else is internal. Around it sit two ways for AI agents to use
+which wraps Leaflet.js). The public API is the `Map` class, the configuration dataclasses in `config.py` and the names re-exported from `__init__.py`; everything else is
+internal. Around it sit two ways for AI agents to use
 the library: a guide that ships in the package, and an MCP server.
 
 ### Module responsibilities
@@ -67,7 +68,7 @@ the library: a guide that ships in the package, and an MCP server.
 | `geojson.py`     | Loads GeoJSON from dicts, file paths, or strings                                                                                                                   |
 | `markdown.py`    | Converts Markdown to HTML for tooltips/popups; `RawHTML` wrapper bypasses conversion                                                                               |
 | `style.py`       | `resolve_style()` helper that coerces `dict                                                                                                                        | dataclass | None` to a typed dataclass |
-| `export.py`      | PNG/SVG export via headless Chrome (Selenium); guarded by `check_selenium()` which raises `ImportError` if the `export` optional dependency group is not installed |
+| `export.py`      | PNG export via headless Chrome (Selenium); guarded by `check_selenium()` which raises `ImportError` if the `export` optional dependency group is not installed |
 | `agents.py`      | Renders the agent guide (`agent_guide.md`, shipped in the wheel) as Markdown or as an Agent Skill                                                                  |
 | `__main__.py`    | `python -m mapyta agents` prints that guide; `python -m mapyta mcp` starts the MCP server                                                                          |
 | `mcp/spec.py`    | Pydantic models of the declarative map specification, the input of the `create_map` MCP tool                                                                       |

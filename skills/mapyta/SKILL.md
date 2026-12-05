@@ -41,7 +41,8 @@ Without a `center`, the map fits its data.
 
 1. **Coordinates are `(x, y)`: longitude first, then latitude.** `Point(5.12, 52.09)` is Utrecht; `Point(52.09, 5.12)` is in the Indian Ocean.
    The only exceptions take `(lat, lon)` tuples and say so: `Map(center=(lat, lon))` and the tuple form of `add_heatmap`,
-   `add_heatmap_with_time` and `add_text`. Shapely Points are `(lon, lat)` everywhere.
+   `add_heatmap_with_time` and `add_text`. Shapely geometries are `(x, y)` everywhere: `(lon, lat)` in WGS84, `(easting, northing)` in a
+   projected CRS.
 2. **Do not reproject Dutch RD New (EPSG:28992).** It is detected from the coordinate range and transformed for you: `Point(155_000, 463_000)`
    just works. For any other CRS pass `Map(source_crs="EPSG:...")`.
 3. **`add_geojson`, `add_choropleth` and `add_dataframe` expect WGS84** and do not transform. Reproject a GeoDataFrame first
@@ -51,8 +52,9 @@ Without a `center`, the map fits its data.
    `stroke={"color": "red", "weight": 2}`. Marker and caption styles are CSS dicts: `marker_style={"font-size": "24px", "color": "green"}`.
 6. **Many points go through `add_points`, not a loop over `add_point`.** One call writes one compact layer. Above a few thousand points add
    `cluster=ClusterStyle()`.
-7. **Feature groups are stateful.** After `create_feature_group("Name")`, every `add_*` call lands in that group until the next
-   `create_feature_group`, `set_feature_group` or `reset_target()`. Call `add_layer_control()` once, at the end.
+7. **Feature groups are stateful.** After `create_feature_group("Name")`, every `add_*` call that draws data lands in that group until the
+   next `create_feature_group`, `set_feature_group` or `reset_target()`; basemaps from `add_tile_layer` always go on the map itself. Call
+   `add_layer_control()` once, at the end.
 8. **PNG export needs the `export` extra and a browser.** Prefer `to_html` unless an image was asked for.
 9. **Do not reach for Folium first.** `m.folium_map` is the escape hatch for what Mapyta does not offer, not the starting point.
 
@@ -65,7 +67,7 @@ Without a `center`, the map fits its data.
 | Fixed-size circle | `add_circle(point, style=CircleStyle(radius=, stroke=, fill=))` |
 | Line | `add_linestring(line, stroke=, tooltip=, popup=)` |
 | Polygon | `add_polygon(polygon, stroke=, fill=, tooltip=, popup=)` |
-| Any Shapely geometry | `add_geometry(geom, ...)`, which dispatches on the type, multi-geometries included |
+| A Shapely geometry of any type | `add_geometry(geom, ...)`, which dispatches on the type, multi-geometries included (not `GeometryCollection`) |
 | GeoJSON dict, string or file | `add_geojson(data, hover_fields=, style=, highlight=)` |
 | Pandas or Polars frame with a WKT column | `add_dataframe(df, geometry_col="geometry", hover_fields=)` |
 | GeoDataFrame | `Map.from_geodataframe(gdf, hover_columns=, popup_columns=, color_column=, colors=, legend_name=)` |
@@ -76,7 +78,7 @@ Without a `center`, the map fits its data.
 | Color scale legend | `add_colorbar(colors, vmin, vmax, legend_name)` |
 | Toggleable layers | `create_feature_group(name)`, then `add_*`, then `add_layer_control()` |
 | One-of-many layers | `add_layer_dropdown()` instead of `add_layer_control()` |
-| Find a feature | `add_search_control()`; hide non-matching markers with `add_filter_control()` |
+| Find a feature | `add_search_control()`; hide non-matching markers of `add_points` layers with `add_filter_control()` |
 | Hide until zoomed in | `min_zoom=` on most `add_*` methods |
 | Animation | `add_ant_path`, `add_heatmap_with_time`, `add_timestamped_geojson` |
 | Let the reader draw | `enable_draw(tools=["polygon", "marker"], on_submit=)` |

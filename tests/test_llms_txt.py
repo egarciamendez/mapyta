@@ -118,3 +118,24 @@ def test_generated_pages_are_left_out(site: Path) -> None:
     """Test that the generated API reference and the landing page are linked or skipped, not copied."""
     assert not (site / "index.md").exists()
     assert not (site / CONFIG["plugins"]["api-autonav"]["api_root_uri"]).exists()
+
+
+def test_absolute_links_rebases_relative_links_outside_code() -> None:
+    """Test that a relative link points at its page on the site, while absolute links, anchors and code are left alone."""
+    page = "See [first](first-map.md#intro), [up](../agents/mcp.md), [site](https://example.org/x) and [here](#top).\n```python\na[0](b.md)\n```"
+
+    result = SCRIPT.absolute_links(page, "tutorial/index.md", "https://docs.example/mapyta/")
+
+    assert "[first](https://docs.example/mapyta/tutorial/first-map.md#intro)" in result
+    assert "[up](https://docs.example/mapyta/agents/mcp.md)" in result
+    assert "[site](https://example.org/x)" in result
+    assert "[here](#top)" in result
+    assert "a[0](b.md)" in result
+
+
+def test_llms_full_txt_has_no_relative_links(site: Path) -> None:
+    """Test that the links of the tutorial pages still resolve from the combined file."""
+    text = (site / "llms-full.txt").read_text(encoding="utf-8")
+
+    assert f"]({CONFIG['site_url'].rstrip('/')}/tutorial/first-map.md)" in text
+    assert "](first-map.md)" not in text

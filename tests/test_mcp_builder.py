@@ -271,6 +271,53 @@ class TestFileLoading:
         assert features[0]["properties"]["Diepte"] == 12.5
         assert features[0]["properties"]["Status"] == "gereed"
 
+    def test_csv_with_whole_numbers_among_decimal_commas(self, tmp_path: Path) -> None:
+        """
+        Scenario: A column mixes whole numbers with numbers that have a decimal comma.
+
+        Given: A semicolon-separated CSV where one x is written as 4 and the other as 5,5
+        When: It is loaded
+        Then: Both rows are read
+        """
+        (tmp_path / "punten.csv").write_text("x;y\n4;52\n5,5;52\n", encoding="utf-8")
+
+        features = load_features(FileSource(path="punten.csv"), tmp_path)
+
+        assert [f["geometry"]["coordinates"] for f in features] == [(4.0, 52.0), (5.5, 52.0)]
+
+    def test_rows_without_coordinates_are_noted(self, tmp_path: Path) -> None:
+        """
+        Scenario: A table has a row without coordinates.
+
+        Given: A CSV with two located rows and one row with empty coordinates
+        When: A markers layer is built from it
+        Then: Two markers are drawn and a note says one row was skipped
+        """
+        (tmp_path / "punten.csv").write_text("naam,lon,lat\nA,4.9,52.37\nB,,\nC,5.12,52.09\n", encoding="utf-8")
+
+        _, summary, notes = build_map(_spec({"type": "markers", "file": {"path": "punten.csv"}}), tmp_path)
+
+        assert summary == ["markers: 2 points"]
+        assert notes == ["'punten.csv': skipped 1 of 3 rows without coordinates"]
+
+    def test_shapefile_part_outside_the_working_directory_is_refused(self, tmp_path: Path) -> None:
+        """
+        Scenario: One of the files a Shapefile consists of is a link to a file elsewhere.
+
+        Given: A Shapefile in the working directory whose .dbf links to a file outside it
+        When: It is loaded
+        Then: It is refused
+        """
+        root = tmp_path / "work"
+        root.mkdir()
+        gpd.GeoDataFrame({"naam": ["A"]}, geometry=[Point(4.9, 52.37)], crs="EPSG:4326").to_file(root / "punten.shp")
+        outside = tmp_path / "geheim.dbf"
+        (root / "punten.dbf").rename(outside)
+        (root / "punten.dbf").symlink_to(outside)
+
+        with pytest.raises(MapSpecError, match="outside the working directory"):
+            load_features(FileSource(path="punten.shp"), root)
+
     def test_comma_separated_csv_keeps_quoted_numbers_as_text(self, tmp_path: Path) -> None:
         """
         Scenario: A comma-separated file holds a quoted value with a comma in it.
@@ -794,9 +841,10 @@ class TestLayers:
         """
         (tmp_path / "zones.geojson").write_text(json.dumps(ZONES), encoding="utf-8")
 
-        _, summary, _ = build_map(_spec({"type": "geojson", "file": {"path": "zones.geojson"}, "stroke": {"color": "black"}}), tmp_path)
+        m, summary, _ = build_map(_spec({"type": "geojson", "file": {"path": "zones.geojson"}}), tmp_path)
 
         assert summary == ["geojson: 2 features"]
+        assert "#3388ff" in m.to_html()
 
     def test_geojson_without_features_is_refused(self, tmp_path: Path) -> None:
         """
@@ -972,7 +1020,9 @@ class TestMapFrame:
 
         m, summary, _ = build_map(_spec(*layers), tmp_path)
 
-        assert sorted(m._feature_groups) == ["Dorpen", "Steden"]  # noqa: SLF001
+        html = m.get_standalone_html()
+        assert html.count('"Steden" :') == 1
+        assert html.count('"Dorpen" :') == 1
         assert summary[0] == "markers: 1 points [group: Steden]"
         assert "L.control.layers" in m.to_html()
 
@@ -1016,10 +1066,10 @@ class TestMapFrame:
             tmp_path,
         )
 
-        html = m.to_html()
+        html = m.get_standalone_html()
         assert "Meetpunten" in html
         assert "Gereed" in html
-        assert m._config.zoom_start == 14  # noqa: SLF001
+        assert '"zoom": 14' in html
         assert notes == []
 
     def test_zoom_without_center_is_noted(self, tmp_path: Path) -> None:
@@ -1152,16 +1202,14 @@ class TestRendering:
         When: The map is rendered with png set to true
         Then: The PNG sits next to the HTML and its bytes are returned
         """
-
-        def fake_to_image(_self: Map, path: Path) -> Path:
-            path.write_bytes(b"\x89PNG fake")
-            return path
-
-        with patch.object(Map, "to_image", fake_to_image):
+        with patch.object(Map, "to_image", return_value=b"\x89PNG\r\n\x1a\n" + b"\x00\x00\x00\x00IEND\xaeB`\x82"):
             result = render_map(_spec(self.SPEC, png=True), tmp_path)
 
         assert result.png_path == tmp_path.resolve() / "map.png"
-        assert result.png_bytes == b"\x89PNG fake"
+        assert result.png_bytes is not None
+        assert result.png_bytes.startswith(b"\x89PNG")
+        assert result.png_bytes.endswith(b"IEND\xaeB`\x82")
+        assert result.png_path.read_bytes() == result.png_bytes
 
     def test_png_of_a_regenerated_map_is_replaced(self, tmp_path: Path) -> None:
         """
@@ -1171,17 +1219,13 @@ class TestRendering:
         When: The map is rendered again with png set to true
         Then: The PNG is replaced
         """
-        versions = iter([b"first", b"second"])
-
-        def fake_to_image(_self: Map, path: Path) -> Path:
-            path.write_bytes(next(versions))
-            return path
-
-        with patch.object(Map, "to_image", fake_to_image):
+        with patch.object(Map, "to_image", side_effect=[b"first", b"second"]):
             render_map(_spec(self.SPEC, png=True), tmp_path)
             result = render_map(_spec(self.SPEC, png=True), tmp_path)
 
-        assert result.png_bytes == b"second"
+        assert result.png_bytes is not None
+        assert result.png_bytes.startswith(b"second")
+        assert result.notes == []
 
     def test_existing_image_is_not_overwritten(self, tmp_path: Path) -> None:
         """
@@ -1200,6 +1244,41 @@ class TestRendering:
         assert result.html_path.is_file()
         assert (tmp_path / "map.png").read_bytes() == b"holiday photo"
         assert "No PNG was made: 'map.png' exists and was not made by this server" in result.notes[0]
+
+    def test_existing_image_survives_a_second_render(self, tmp_path: Path) -> None:
+        """
+        Scenario: The user's image is still there when the same map is rendered again.
+
+        Given: A map.png that is the user's own, and a map.html made by an earlier render
+        When: The map is rendered again with png set to true
+        Then: The image is still untouched
+        """
+        (tmp_path / "map.png").write_bytes(b"holiday photo")
+        render_map(_spec(self.SPEC), tmp_path)
+
+        with patch.object(Map, "to_image") as to_image:
+            result = render_map(_spec(self.SPEC, png=True), tmp_path)
+
+        to_image.assert_not_called()
+        assert (tmp_path / "map.png").read_bytes() == b"holiday photo"
+        assert "No PNG was made" in result.notes[0]
+
+    def test_failed_write_keeps_the_previous_map(self, tmp_path: Path) -> None:
+        """
+        Scenario: Writing the map fails halfway, for instance on a full disk.
+
+        Given: A map made by an earlier render
+        When: The next render fails while writing
+        Then: The previous map is intact, no temporary file is left, and a later render succeeds
+        """
+        first = render_map(_spec(self.SPEC, title="Eerste"), tmp_path).html_path.read_text(encoding="utf-8")
+
+        with patch.object(Path, "replace", side_effect=OSError("No space left on device")), pytest.raises(OSError, match="No space left"):
+            render_map(_spec(self.SPEC, title="Tweede"), tmp_path)
+
+        assert (tmp_path / "map.html").read_text(encoding="utf-8") == first
+        assert [path.name for path in tmp_path.iterdir()] == ["map.html"]
+        assert "Tweede" in render_map(_spec(self.SPEC, title="Tweede"), tmp_path).html_path.read_text(encoding="utf-8")
 
     def test_png_cannot_reach_a_symlink_out_of_the_working_directory(self, tmp_path: Path) -> None:
         """

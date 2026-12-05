@@ -236,7 +236,9 @@ class MapSpec(_Model):
         description="CRS of all inline coordinates, e.g. 'EPSG:28992'. When omitted, Dutch RD New is detected and anything else is read as WGS84.",
     )
     center: Center | None = Field(default=None, description="Map center. The map fits its data when omitted.")
-    zoom: int | None = Field(default=None, ge=0, le=22, description="Initial zoom level. Only used together with center.")
+    zoom: int | None = Field(
+        default=None, ge=0, le=19, description="Initial zoom level, from 0 (the world) to 19 (a building). Only used together with center."
+    )
     legend: Legend | None = Field(default=None, description="A legend of named colors, for the colors of markers and shapes.")
     layer_control: bool | None = Field(default=None, description="Show the layer toggle. On by default when the map has groups or several basemaps.")
     fullscreen: bool = Field(default=False, description="Add a fullscreen button.")

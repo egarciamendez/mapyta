@@ -121,7 +121,7 @@ def create_server(root: Path) -> MCPServer:
     server.tool(
         title="Create map",
         structured_output=False,
-        annotations=ToolAnnotations(read_only_hint=False, destructive_hint=False, open_world_hint=False),
+        annotations=ToolAnnotations(read_only_hint=False, destructive_hint=True, open_world_hint=False),
     )(create_map)
 
     @server.tool(title="Inspect data file", annotations=ToolAnnotations(read_only_hint=True, open_world_hint=False))

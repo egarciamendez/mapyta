@@ -77,12 +77,7 @@ class TestTools:
         When: create_map is called with png set to true
         Then: The reply holds the text and the image
         """
-
-        def fake_to_image(_self: Map, path: Path) -> Path:
-            path.write_bytes(b"\x89PNG fake")
-            return path
-
-        with patch.object(Map, "to_image", fake_to_image):
+        with patch.object(Map, "to_image", return_value=b"\x89PNG fake"):
             result = _call(tmp_path, "create_map", {**SPEC, "png": True})
 
         assert [content.type for content in result.content] == ["text", "image"]

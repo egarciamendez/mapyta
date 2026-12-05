@@ -17,6 +17,7 @@ import re
 import tomllib
 from pathlib import Path
 from typing import Any
+from urllib.parse import urljoin
 
 ROOT = Path(__file__).parents[1]
 DOCS_DIR = ROOT / "docs"
@@ -32,6 +33,7 @@ FENCE_OPTIONS = re.compile(r"^(?P<fence>[ \t]*```\w+)[ \t]+\S.*$", re.MULTILINE)
 HIDDEN_LINE = re.compile(r"^.*# markdown-exec: hide[ \t]*\n", re.MULTILINE)
 # A block that is executed and shows only its output, as the generated reference tables on the MCP server page are
 OUTPUT_ONLY_BLOCK = re.compile(r'^```python exec="true"\n(?P<code>.*?)^```\n', re.MULTILINE | re.DOTALL)
+RELATIVE_LINK = re.compile(r"\]\((?![a-z][a-z0-9+.-]*:|#|/)([^)\s]+)\)")
 SNIPPET = re.compile(r'^--8<-- "(?P<path>[^"]+)"[ \t]*$', re.MULTILINE)
 
 
@@ -103,6 +105,31 @@ def nav_pages(entries: list[Any], section: str = "") -> list[tuple[str, str, str
     return pages
 
 
+def absolute_links(text: str, page: str, site_url: str) -> str:
+    """Make the relative links of a page absolute, so they still work once the page is part of one combined file.
+
+    Parameters
+    ----------
+    text : str
+        Markdown of the page.
+    page : str
+        Path of the page within the site, e.g. ``tutorial/index.md``.
+    site_url : str
+        Address the site is served from, ending in a slash.
+
+    Returns
+    -------
+    str
+        The Markdown with every relative link outside a code block pointing at its page on the site.
+    """
+    lines, in_code = [], False
+    for line in text.split("\n"):
+        if line.lstrip().startswith("```"):
+            in_code = not in_code
+        lines.append(line if in_code else RELATIVE_LINK.sub(lambda match: f"]({urljoin(site_url + page, match.group(1))})", line))
+    return "\n".join(lines)
+
+
 def page_title(text: str, fallback: str) -> str:
     """Return the first level-one heading of a page, or *fallback* when it has none."""
     match = re.search(r"^# (.+)$", text, re.MULTILINE)
@@ -148,12 +175,12 @@ def build(site_dir: Path, config: dict[str, Any] | None = None, site_url: str | 
         text = clean_markdown((DOCS_DIR / page).read_text(encoding="utf-8"))
         write(page, text)
         if page == GUIDE_PAGE:
-            full.insert(0, text)
+            full.insert(0, absolute_links(text, page, site_url))
             continue
         sections.setdefault(section, []).append(f"- [{title or page_title(text, page)}]({site_url}{page})")
         # The showcase repeats the tutorial as one long page, which would only double the size of the full file.
         if section == "Tutorial":
-            full.append(text)
+            full.append(absolute_links(text, page, site_url))
 
     lines = [f"# {config['site_name']}", "", f"> {SUMMARY}", "", "## Start here", ""]
     lines.append(f"- [Mapyta for AI agents]({site_url}{GUIDE_PAGE}): the rules, the API at a glance and tested recipes. Read this first.")
