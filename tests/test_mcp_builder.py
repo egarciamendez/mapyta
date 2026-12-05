@@ -858,7 +858,7 @@ class TestLayers:
         with patch.object(Map, "add_legend", autospec=True, side_effect=Map.add_legend) as add_legend:
             build_map(_spec(layer, {**layer, "color_by": "naam"}, legend=legend), tmp_path)
 
-        assert [call.kwargs["position"] for call in add_legend.call_args_list] == ["bottomleft", "topright", "bottomright"]
+        assert [call.kwargs["position"] for call in add_legend.call_args_list] == ["topright", "topleft", "bottomright"]
 
     def test_color_by_refuses_a_column_that_is_not_a_category(self, tmp_path: Path) -> None:
         """

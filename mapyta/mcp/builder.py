@@ -72,7 +72,8 @@ _CATEGORY_COLORS = (
     "#ad494a",
 )
 """Colors handed out to the values of a ``color_by`` column, in order of appearance."""
-_LEGEND_CORNERS = ("bottomright", "bottomleft", "topright", "topleft")
+_LEGEND_CORNERS = ("bottomright", "topright", "topleft", "bottomleft")
+"""Corners for the legends of ``color_by`` layers, in order of preference; the scale bar and the coordinates sit in the last one."""
 _MAX_CATEGORIES = len(_CATEGORY_COLORS)
 """More values than this is not a category, and there is a distinct color for each of them."""
 _PNG_END = b"\x00\x00\x00\x00IEND\xaeB`\x82"
