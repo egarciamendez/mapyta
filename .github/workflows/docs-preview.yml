@@ -39,6 +39,12 @@ jobs:
         name: Build docs
         run: uv run zensical build --clean --strict
 
+      - if: github.event.action != 'closed'
+        name: Publish the docs as Markdown for AI agents (llms.txt)
+        run: >-
+          uv run python scripts/build_llms_txt.py site
+          --site-url "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/pr-preview/pr-${{ github.event.pull_request.number }}/"
+
       - name: Deploy preview
         if: github.event.action != 'closed'
         uses: JamesIves/github-pages-deploy-action@v4

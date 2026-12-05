@@ -54,9 +54,10 @@ but rather to provide a simple way to create interactive maps without needing to
 - 📊 **[GeoPandas integration](https://egarciamendez.github.io/mapyta/tutorial/geodataframe/)** — `Map.from_geodataframe()` one-liner
 - 🗂️ **[DataFrame support](https://egarciamendez.github.io/mapyta/tutorial/dataframe/)** — `add_dataframe()` works with any Pandas or Polars DataFrame with a WKT geometry column
 - 🌐 **[Auto CRS detection](https://egarciamendez.github.io/mapyta/tutorial/coordinates/)** — RD New (EPSG:28992) coordinates transform automatically
-- 📤 **[Export anywhere](https://egarciamendez.github.io/mapyta/tutorial/export/)** — HTML, PNG, SVG, GeoJSON, async variants, and `BytesIO` buffers
+- 📤 **[Export anywhere](https://egarciamendez.github.io/mapyta/tutorial/export/)** — HTML, PNG, GeoJSON, async variants, and `BytesIO` buffers
 - 🧩 **[Feature groups](https://egarciamendez.github.io/mapyta/tutorial/layers/)** — toggleable layers with a built-in layer control
 - 🔌 **[Set of tile providers](https://egarciamendez.github.io/mapyta/tutorial/configuration/)** — OpenStreetMap, CartoDB, Esri, Stamen, and Kadaster
+- 🤖 **[Ready for AI agents](https://egarciamendez.github.io/mapyta/agents/)** — a guide your coding agent can read, and an MCP server for maps without code
 
 ---
 
@@ -70,7 +71,7 @@ uv add mapyta
 pip install mapyta
 ```
 
-Exporting maps to **PNG/SVG images** additionally needs a headless browser (Chrome,
+Exporting maps to **PNG images** additionally needs a headless browser (Chrome,
 Chromium, or Edge) and the `export` extra:
 
 ```bash
@@ -111,6 +112,39 @@ heatmaps, clusters, drawing tools, and more — each as a live, interactive map 
 through the **[Tutorial](https://egarciamendez.github.io/mapyta/tutorial/)** one concept
 at a time.
 
+## Using Mapyta with AI agents
+
+Working with a coding agent such as Claude Code, Cursor or Copilot? Paste this prompt and it sets itself up:
+
+```text
+Set up Mapyta in this project so you can build interactive maps for me.
+
+1. Install it: `uv add mapyta` if this project uses uv, otherwise
+   `pip install mapyta`.
+2. Run `python -m mapyta agents` and read the guide it prints. Follow it
+   whenever you write Mapyta code.
+3. Add a short "Maps" section to this project's agent instructions file
+   (AGENTS.md, CLAUDE.md or the rules file this project already uses;
+   create AGENTS.md if there is none) that says: use Mapyta for maps, and
+   run `python -m mapyta agents` before writing Mapyta code.
+4. Prove that it works: build a small example map, save it as HTML, and
+   tell me where the file is.
+```
+
+The guide it reads ships with the package, so it always matches the installed version. It is also available as an
+[Agent Skill](https://egarciamendez.github.io/mapyta/agents/#as-an-agent-skill), and the whole documentation as Markdown through
+[`llms.txt`](https://egarciamendez.github.io/mapyta/llms.txt).
+
+Want a map without writing code? The **MCP server** lets an agent in Claude Desktop, Cursor, VS Code or any other MCP client build one
+from a description:
+
+```bash
+claude mcp add mapyta -- uvx --from "mapyta[mcp]" mapyta-mcp
+```
+
+See **[Mapyta with AI agents](https://egarciamendez.github.io/mapyta/agents/)** for a prompt that lets your agent add the server itself,
+the setup per client, and what the server can do.
+
 ## Contributing
 
 Issues and pull requests are welcome. To set up a local development environment:
@@ -121,6 +155,8 @@ cd mapyta
 uv sync --all-extras --all-groups
 uv run pytest
 ```
+
+Agents working on this repository read [`AGENTS.md`](AGENTS.md).
 
 Please open an [issue](https://github.com/egarciamendez/mapyta/issues) to discuss
 substantial changes before starting.

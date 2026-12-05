@@ -19,7 +19,7 @@ Writes a standalone HTML file. No server needed, just open in any browser. Usefu
 
 !!! warning "Requires the `export` optional dependency"
 
-    PNG and SVG export use Selenium with a headless browser. Install the extra:
+    PNG export uses Selenium with a headless browser. Install the extra:
 
     ```bash
     pip install mapyta[export]
