@@ -8,9 +8,9 @@ from mapyta import Map
 
 m = Map(title="Hello Utrecht")
 m.add_point(
-    point=Point(5.121311, 52.090648),
+    point=Point(5.1214, 52.0906),  # the Dom Tower
     tooltip="**Utrecht**",
-    popup="**Utrecht**\n THe most beatiful Dutch city :-)\nPopulation: ~350k",
+    popup="**Utrecht**\nThe most beautiful Dutch city :-)\nPopulation: ~374k",
     caption="UTR",
 )
 
@@ -23,9 +23,9 @@ Open `hello.html` and you'll see an interactive OpenStreetMap centered on Amster
 
 ## How it works
 
-**`Map(title="Hello Amsterdam")`** creates a new map. The `title` shows as a floating label at the top. You didn't pass a `center`, that's fine. Map auto-fits the viewport to whatever geometries you add.
+**`Map(title="Hello Utrecht")`** creates a new map. The `title` shows as a floating label at the top. You didn't pass a `center`, that's fine. Map auto-fits the viewport to whatever geometries you add.
 
-**`add_point()`** takes a Shapely `Point(longitude, latitude)`. The `tooltip` parameter accepts Markdown, so `**Amsterdam**` renders as bold text.
+**`add_point()`** takes a Shapely `Point(longitude, latitude)`. The `tooltip` parameter accepts Markdown, so `**Utrecht**` renders as bold text.
 
 **`caption`** places a small text label just below the marker.
 
@@ -40,7 +40,7 @@ Open `hello.html` and you'll see an interactive OpenStreetMap centered on Amster
     from mapyta import Map
 
     m = Map(title="Chained")
-    m.add_point(Point(5.1218, 52.09334), marker="📍").add_point(Point(5.1, 52.09), marker="🏠").to_html("chained.html")
+    m.add_point(Point(5.1214, 52.0906), marker="📍").add_point(Point(5.1089, 52.0908), marker="🚉").to_html("chained.html")
 
     print(m.to_html()) # markdown-exec: hide
     ```

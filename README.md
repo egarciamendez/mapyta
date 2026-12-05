@@ -90,9 +90,9 @@ from mapyta import Map
 
 m = Map(title="Hello Utrecht")
 m.add_point(
-    point=Point(5.121311, 52.090648),
+    point=Point(5.1214, 52.0906),  # the Dom Tower
     tooltip="**Utrecht**",
-    popup="**Utrecht**\nCity in the Netherlands\nPopulation: ~350k",
+    popup="**Utrecht**\nCity in the Netherlands\nPopulation: ~374k",
     caption="UTR",
 )
 m.to_html("hello.html")

@@ -111,7 +111,8 @@ def _record(fixture: Path, response: Response, method: str, key: str) -> None:
         "url": response.url,
         "body": response.text,
     }
-    fixture.write_bytes(gzip.compress(json.dumps(payload).encode("utf-8"), 9))
+    # mtime=0 keeps the file byte-identical when the response is, so an unchanged upstream gives no diff
+    fixture.write_bytes(gzip.compress(json.dumps(payload).encode("utf-8"), 9, mtime=0))
 
     index = json.loads(INDEX_FILE.read_text(encoding="utf-8")) if INDEX_FILE.exists() else {}
     index[key] = f"{method} {response.url}"

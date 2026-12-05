@@ -27,6 +27,14 @@ jobs:
         name: Install docs dependencies
         run: uv sync --group docs
 
+      # The examples download docs/_data from main, where files this pull request adds or changes are not yet
+      - if: github.event.action != 'closed'
+        name: Point the examples at this pull request's example data
+        env:
+          ON_MAIN: raw.githubusercontent.com/${{ github.repository }}/main/docs/_data/
+          ON_THIS_COMMIT: raw.githubusercontent.com/${{ github.event.pull_request.head.repo.full_name }}/${{ github.event.pull_request.head.sha }}/docs/_data/
+        run: grep -rlF "$ON_MAIN" docs --include='*.md' | xargs -r sed -i "s#$ON_MAIN#$ON_THIS_COMMIT#g"
+
       - if: github.event.action != 'closed'
         name: Build docs
         run: uv run zensical build --clean --strict

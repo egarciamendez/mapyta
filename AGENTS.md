@@ -43,6 +43,10 @@ uv run pytest tests/test_docs_examples.py
 
 # Re-record the PDOK/CBS responses used by the tutorial examples
 MAPYTA_DOCS_REFRESH=1 uv run pytest tests/test_docs_examples.py --no-cov
+
+# Rebuild the GeoJSON files in docs/_data from their open-data sources (all, or the named datasets)
+uv run --group docs python scripts/build_docs_data.py
+uv run --group docs python scripts/build_docs_data.py cpts monuments
 ```
 
 ## Architecture
@@ -105,6 +109,17 @@ test suite never depends on an upstream service being reachable or stable.
 
 The weekly `docs-upstream-check` workflow re-records against the live services and fails when a response changed — that is the
 signal to refresh the fixtures and update the affected example.
+
+### Documentation example data
+
+The examples show real places. Coordinates typed out in an example were looked up in Dutch open data (PDOK Locatieserver, BAG, CBS, TOP10NL), so
+do not invent or estimate a coordinate for a named place: look it up. Examples that need more data than fits in a code block download a GeoJSON
+file from `docs/_data/` through its raw GitHub URL on `main`. `scripts/build_docs_data.py` builds those files from their sources (BRO, RCE, CBS,
+ProRail, TOP10NL, BAG); `docs/tutorial/index.md` lists the sources for readers.
+
+Those downloads are recorded in `docs/_fixtures/` like the PDOK and CBS calls. A new or changed data file only exists at its raw URL once it is
+on `main`, so on the branch that adds it, write its fixture from the local file instead of recording it. The docs preview build points the
+examples at the pull request's own commit for the same reason.
 
 The examples write files such as `m.to_html("provincies.html")`. The tests run them in a temporary directory; a docs build writes them to the
 repository root, where `.gitignore` keeps them out of git.
