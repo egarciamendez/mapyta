@@ -2129,7 +2129,7 @@ but rather to provide a simple way to create interactive maps without needing to
 <li>📊 <strong><a href="tutorial/geodataframe/">GeoPandas integration</a></strong> — <code>Map.from_geodataframe()</code> one-liner</li>
 <li>🗂️ <strong><a href="tutorial/dataframe/">DataFrame support</a></strong> — <code>add_dataframe()</code> works with any Pandas or Polars DataFrame with a WKT geometry column</li>
 <li>🌐 <strong><a href="tutorial/coordinates/">Auto CRS detection</a></strong> — RD New (EPSG:28992) coordinates transform automatically</li>
-<li>📤 <strong><a href="tutorial/export/">Export anywhere</a></strong> — HTML, PNG, SVG, GeoJSON, async variants, and <code>BytesIO</code> buffers</li>
+<li>📤 <strong><a href="tutorial/export/">Export anywhere</a></strong> — HTML, PNG, GeoJSON, async variants, and <code>BytesIO</code> buffers</li>
 <li>🧩 <strong><a href="tutorial/layers/">Feature groups</a></strong> — toggleable layers with a built-in layer control</li>
 <li>🔌 <strong><a href="tutorial/configuration/">Set of tile providers</a></strong> — OpenStreetMap, CartoDB, Esri, Stamen, and Kadaster</li>
 <li>🤖 <strong><a href="agents/">Ready for AI agents</a></strong> — a guide your coding agent can read, and an MCP server for maps without code</li>
@@ -2164,7 +2164,7 @@ Everything below this fold explains each piece step by step.</p>
             &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot; /&gt;
             &lt;style&gt;
-                #map_505146f0a5598f59ef300d67f972f9bc {
+                #map_90fd2e6ab9405b4342474de3607fd41d {
                     position: relative;
                     width: 100.0%;
                     height: 100.0%;
@@ -2210,14 +2210,14 @@ Everything below this fold explains each piece step by step.</p>
     
     &lt;div style=&quot;position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:1000;background:rgba(255,255,255,0.9);padding:8px 20px;border-radius:6px;font-family:Arial,sans-serif;font-size:16px;font-weight:bold;box-shadow:0 2px 6px rgba(0,0,0,0.3);pointer-events:none;&quot;&gt;Amsterdam Overview&lt;/div&gt;
     
-            &lt;div class=&quot;folium-map&quot; id=&quot;map_505146f0a5598f59ef300d67f972f9bc&quot; &gt;&lt;/div&gt;
+            &lt;div class=&quot;folium-map&quot; id=&quot;map_90fd2e6ab9405b4342474de3607fd41d&quot; &gt;&lt;/div&gt;
         
 &lt;/body&gt;
 &lt;script&gt;
     
     
-            var map_505146f0a5598f59ef300d67f972f9bc = L.map(
-                &quot;map_505146f0a5598f59ef300d67f972f9bc&quot;,
+            var map_90fd2e6ab9405b4342474de3607fd41d = L.map(
+                &quot;map_90fd2e6ab9405b4342474de3607fd41d&quot;,
                 {
                     center: [0.0, 0.0],
                     crs: L.CRS.EPSG3857,
@@ -2229,13 +2229,13 @@ Everything below this fold explains each piece step by step.</p>
 
                 }
             );
-            L.control.scale().addTo(map_505146f0a5598f59ef300d67f972f9bc);
+            L.control.scale().addTo(map_90fd2e6ab9405b4342474de3607fd41d);
 
             
 
         
     
-            var tile_layer_a5900ac6423fb991bc4b34be3ebda6bd = L.tileLayer(
+            var tile_layer_a9b26120016747755fb0db4a91eee814 = L.tileLayer(
                 &quot;https://tile.openstreetmap.org/{z}/{x}/{y}.png&quot;,
                 {
   &quot;minZoom&quot;: 0,
@@ -2252,10 +2252,10 @@ Everything below this fold explains each piece step by step.</p>
             );
         
     
-            tile_layer_a5900ac6423fb991bc4b34be3ebda6bd.addTo(map_505146f0a5598f59ef300d67f972f9bc);
+            tile_layer_a9b26120016747755fb0db4a91eee814.addTo(map_90fd2e6ab9405b4342474de3607fd41d);
         
     
-            var tile_layer_b83d1e63c9def88da92d68dbca2cafd3 = L.tileLayer(
+            var tile_layer_c47f3f0b397e88a564bd2116f2ed4c31 = L.tileLayer(
                 &quot;https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}&quot;,
                 {
   &quot;minZoom&quot;: 0,
@@ -2279,15 +2279,15 @@ Everything below this fold explains each piece step by step.</p>
   &quot;titleCancel&quot;: &quot;Exit Full Screen&quot;,
   &quot;forceSeparateButton&quot;: false,
 }
-            ).addTo(map_505146f0a5598f59ef300d67f972f9bc);
+            ).addTo(map_90fd2e6ab9405b4342474de3607fd41d);
         
     
-            var tile_layer_f75622f79f91528ea33d93cc58ba9887 = L.tileLayer(
+            var tile_layer_eba3e3d02b1a4aa82d44657e7e244773 = L.tileLayer(
                 &quot;https://tile.openstreetmap.org/{z}/{x}/{y}.png&quot;,
                 {&quot;attribution&quot;: &quot;\u0026copy; \u003ca href=\&quot;https://www.openstreetmap.org/copyright\&quot;\u003eOpenStreetMap\u003c/a\u003e contributors&quot;, &quot;detect_retina&quot;: false, &quot;max_native_zoom&quot;: 19, &quot;max_zoom&quot;: 19, &quot;min_zoom&quot;: 0, &quot;no_wrap&quot;: false, &quot;opacity&quot;: 1, &quot;subdomains&quot;: &quot;abc&quot;, &quot;tms&quot;: false}
             );
-            var mini_map_30799429081117f5c2e079774a7b5b3b = new L.Control.MiniMap(
-                tile_layer_f75622f79f91528ea33d93cc58ba9887,
+            var mini_map_c7c0016f3cb764fdb2ac84eb43fa2839 = new L.Control.MiniMap(
+                tile_layer_eba3e3d02b1a4aa82d44657e7e244773,
                 {
   &quot;position&quot;: &quot;bottomright&quot;,
   &quot;width&quot;: 150,
@@ -2302,10 +2302,10 @@ Everything below this fold explains each piece step by step.</p>
   &quot;minimized&quot;: false,
 }
             );
-            map_505146f0a5598f59ef300d67f972f9bc.addControl(mini_map_30799429081117f5c2e079774a7b5b3b);
+            map_90fd2e6ab9405b4342474de3607fd41d.addControl(mini_map_c7c0016f3cb764fdb2ac84eb43fa2839);
         
     
-            var measure_control_69ce5cf578ac32b2d57e098d7e25a8e8 = new L.Control.Measure(
+            var measure_control_13b9731304e7b82124afb9515f34c438 = new L.Control.Measure(
                 {
   &quot;position&quot;: &quot;topright&quot;,
   &quot;primaryLengthUnit&quot;: &quot;meters&quot;,
@@ -2313,7 +2313,7 @@ Everything below this fold explains each piece step by step.</p>
   &quot;primaryAreaUnit&quot;: &quot;sqmeters&quot;,
   &quot;secondaryAreaUnit&quot;: &quot;acres&quot;,
 });
-            map_505146f0a5598f59ef300d67f972f9bc.addControl(measure_control_69ce5cf578ac32b2d57e098d7e25a8e8);
+            map_90fd2e6ab9405b4342474de3607fd41d.addControl(measure_control_13b9731304e7b82124afb9515f34c438);
 
             // Workaround for using this plugin with Leaflet&gt;=1.8.0
             // https://github.com/ljagis/leaflet-measure/issues/171
@@ -2332,7 +2332,7 @@ Everything below this fold explains each piece step by step.</p>
 
         
     
-            var mouse_position_fba545733d326ba1cefef9de7dd50024 = new L.Control.MousePosition(
+            var mouse_position_67cfc611dc1c819a3e9eb702cd2df598 = new L.Control.MousePosition(
                 {
   &quot;position&quot;: &quot;bottomleft&quot;,
   &quot;separator&quot;: &quot; | &quot;,
@@ -2342,27 +2342,27 @@ Everything below this fold explains each piece step by step.</p>
   &quot;prefix&quot;: &quot;&quot;,
 }
             );
-            mouse_position_fba545733d326ba1cefef9de7dd50024.options[&quot;latFormatter&quot;] =
+            mouse_position_67cfc611dc1c819a3e9eb702cd2df598.options[&quot;latFormatter&quot;] =
                 undefined;
-            mouse_position_fba545733d326ba1cefef9de7dd50024.options[&quot;lngFormatter&quot;] =
+            mouse_position_67cfc611dc1c819a3e9eb702cd2df598.options[&quot;lngFormatter&quot;] =
                 undefined;
-            map_505146f0a5598f59ef300d67f972f9bc.addControl(mouse_position_fba545733d326ba1cefef9de7dd50024);
+            map_90fd2e6ab9405b4342474de3607fd41d.addControl(mouse_position_67cfc611dc1c819a3e9eb702cd2df598);
         
     
-            var feature_group_1a61ee5392ff9f965ab47634812dffb4 = L.featureGroup(
+            var feature_group_eab22f019cc7a52dd137711bb580aa0e = L.featureGroup(
                 {
 }
             );
         
     
-            var marker_89f6aa57c028d71d9057331c29f93a07 = L.marker(
+            var marker_c1a754ec885dae3ef7d00be5433b568e = L.marker(
                 [52.3676, 4.9041],
                 {
 }
-            ).addTo(feature_group_1a61ee5392ff9f965ab47634812dffb4);
+            ).addTo(feature_group_eab22f019cc7a52dd137711bb580aa0e);
         
     
-            var div_icon_5334b6b937cb2009fe60fe22cfadc360 = L.divIcon({
+            var div_icon_7d2f891527f72922e1234e70ea2dca1d = L.divIcon({
   &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\ud83c\udfdb\ufe0f\u003c/div\u003e\u003c/div\u003e&quot;,
   &quot;iconSize&quot;: [26, 26],
   &quot;iconAnchor&quot;: [13, 13],
@@ -2370,24 +2370,24 @@ Everything below this fold explains each piece step by step.</p>
 });
         
     
-        var popup_5cbeaeebc8ab2ab7f7826a1e3f747003 = L.popup({
+        var popup_7b7dbbb844902582842d3995ea457e7c = L.popup({
   &quot;maxWidth&quot;: 300,
 });
 
         
             
-                var i_frame_3353489f19081a2da63a5fbfe70f15dd = $(`&lt;iframe src=&quot;data:text/html;charset=utf-8;base64,CiAgICA8c3Ryb25nPlJveWFsIFBhbGFjZTwvc3Ryb25nPgpEYW0gU3F1YXJlLCBBbXN0ZXJkYW08YnI+QnVpbHQ6IDE2NjU=&quot; width=&quot;300&quot; style=&quot;border:none !important;&quot; height=&quot;120&quot;&gt;&lt;/iframe&gt;`)[0];
-                popup_5cbeaeebc8ab2ab7f7826a1e3f747003.setContent(i_frame_3353489f19081a2da63a5fbfe70f15dd);
+                var i_frame_6095a8911280a251bf804ec22e5e2187 = $(`&lt;iframe src=&quot;data:text/html;charset=utf-8;base64,CiAgICA8c3Ryb25nPlJveWFsIFBhbGFjZTwvc3Ryb25nPgpEYW0gU3F1YXJlLCBBbXN0ZXJkYW08YnI+QnVpbHQ6IDE2NjU=&quot; width=&quot;300&quot; style=&quot;border:none !important;&quot; height=&quot;120&quot;&gt;&lt;/iframe&gt;`)[0];
+                popup_7b7dbbb844902582842d3995ea457e7c.setContent(i_frame_6095a8911280a251bf804ec22e5e2187);
             
         
 
-        marker_89f6aa57c028d71d9057331c29f93a07.bindPopup(popup_5cbeaeebc8ab2ab7f7826a1e3f747003)
+        marker_c1a754ec885dae3ef7d00be5433b568e.bindPopup(popup_7b7dbbb844902582842d3995ea457e7c)
         ;
 
         
     
     
-            marker_89f6aa57c028d71d9057331c29f93a07.bindTooltip(
+            marker_c1a754ec885dae3ef7d00be5433b568e.bindTooltip(
                 `&lt;div&gt;
                      &lt;strong&gt;Royal Palace&lt;/strong&gt;
                  &lt;/div&gt;`,
@@ -2397,17 +2397,17 @@ Everything below this fold explains each piece step by step.</p>
             );
         
     
-                marker_89f6aa57c028d71d9057331c29f93a07.setIcon(div_icon_5334b6b937cb2009fe60fe22cfadc360);
+                marker_c1a754ec885dae3ef7d00be5433b568e.setIcon(div_icon_7d2f891527f72922e1234e70ea2dca1d);
             
     
-            var marker_b1e6ee92c7fd5c08292614c441bbf88b = L.marker(
+            var marker_036fc9901746999f70b31c2b7eea3948 = L.marker(
                 [52.37521, 4.884335],
                 {
 }
-            ).addTo(feature_group_1a61ee5392ff9f965ab47634812dffb4);
+            ).addTo(feature_group_eab22f019cc7a52dd137711bb580aa0e);
         
     
-            var div_icon_3a5624e0f6db91606551d361795b2d5a = L.divIcon({
+            var div_icon_bb6a047ff09309a1943347b775090d1c = L.divIcon({
   &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;\u003e\u003cdiv style=\&quot;font-size:16px;color:black;text-align:center;line-height:1\&quot;\u003e\ud83d\udcd6\u003c/div\u003e\u003c/div\u003e&quot;,
   &quot;iconSize&quot;: [26, 26],
   &quot;iconAnchor&quot;: [13, 13],
@@ -2415,24 +2415,24 @@ Everything below this fold explains each piece step by step.</p>
 });
         
     
-        var popup_87dce0c326ba7a00d3883002b5e9bceb = L.popup({
+        var popup_892372aa29eb4562c5b24f1b53000840 = L.popup({
   &quot;maxWidth&quot;: 300,
 });
 
         
             
-                var i_frame_0eac11317f83260e85d5969dc04c6021 = $(`&lt;iframe src=&quot;data:text/html;charset=utf-8;base64,CiAgICA8c3Ryb25nPkFubmUgRnJhbmsgSG91c2U8L3N0cm9uZz4KUHJpbnNlbmdyYWNodCAyNjM8YnI+VmlzaXRvcnMveWVhcjogfjEuMyBtaWxsaW9u&quot; width=&quot;300&quot; style=&quot;border:none !important;&quot; height=&quot;120&quot;&gt;&lt;/iframe&gt;`)[0];
-                popup_87dce0c326ba7a00d3883002b5e9bceb.setContent(i_frame_0eac11317f83260e85d5969dc04c6021);
+                var i_frame_19259e53c9983f8a9d1114bc3c84e84e = $(`&lt;iframe src=&quot;data:text/html;charset=utf-8;base64,CiAgICA8c3Ryb25nPkFubmUgRnJhbmsgSG91c2U8L3N0cm9uZz4KUHJpbnNlbmdyYWNodCAyNjM8YnI+VmlzaXRvcnMveWVhcjogfjEuMyBtaWxsaW9u&quot; width=&quot;300&quot; style=&quot;border:none !important;&quot; height=&quot;120&quot;&gt;&lt;/iframe&gt;`)[0];
+                popup_892372aa29eb4562c5b24f1b53000840.setContent(i_frame_19259e53c9983f8a9d1114bc3c84e84e);
             
         
 
-        marker_b1e6ee92c7fd5c08292614c441bbf88b.bindPopup(popup_87dce0c326ba7a00d3883002b5e9bceb)
+        marker_036fc9901746999f70b31c2b7eea3948.bindPopup(popup_892372aa29eb4562c5b24f1b53000840)
         ;
 
         
     
     
-            marker_b1e6ee92c7fd5c08292614c441bbf88b.bindTooltip(
+            marker_036fc9901746999f70b31c2b7eea3948.bindTooltip(
                 `&lt;div&gt;
                      &lt;strong&gt;Anne Frank House&lt;/strong&gt;
                  &lt;/div&gt;`,
@@ -2442,17 +2442,17 @@ Everything below this fold explains each piece step by step.</p>
             );
         
     
-                marker_b1e6ee92c7fd5c08292614c441bbf88b.setIcon(div_icon_3a5624e0f6db91606551d361795b2d5a);
+                marker_036fc9901746999f70b31c2b7eea3948.setIcon(div_icon_bb6a047ff09309a1943347b775090d1c);
             
     
-            var marker_e948ab3f899c1ecd60a5d4623c83ecec = L.marker(
+            var marker_d705e44a4bc37ff0c30c9d3ae3ba5cd1 = L.marker(
                 [52.36, 4.8795],
                 {
 }
-            ).addTo(feature_group_1a61ee5392ff9f965ab47634812dffb4);
+            ).addTo(feature_group_eab22f019cc7a52dd137711bb580aa0e);
         
     
-            var div_icon_22bb516ff5b9be006855dc08ed1a5995 = L.divIcon({
+            var div_icon_e220c3a27976f0ffb0b0b0dc57120106 = L.divIcon({
   &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:24px;height:24px;overflow:visible;line-height:1;\&quot;\u003e\u003ci class=\&quot;fa-solid fa-landmark\&quot; style=\&quot;font-size:24px;color:green;line-height:1;vertical-align:top;\&quot;\u003e\u003c/i\u003e\u003c/div\u003e&quot;,
   &quot;iconSize&quot;: [24, 24],
   &quot;iconAnchor&quot;: [12, 12],
@@ -2460,24 +2460,24 @@ Everything below this fold explains each piece step by step.</p>
 });
         
     
-        var popup_d4b52b83ed583533a8f8a3d66a2ac2a2 = L.popup({
+        var popup_c9bd39d1de55c8af6a092b496922ffb2 = L.popup({
   &quot;maxWidth&quot;: 300,
 });
 
         
             
-                var i_frame_18a7b5a7ffd6323eb212be22b028448e = $(`&lt;iframe src=&quot;data:text/html;charset=utf-8;base64,CiAgICA8c3Ryb25nPlJpamtzbXVzZXVtPC9zdHJvbmc+CkR1dGNoIGFydCBhbmQgaGlzdG9yeSBzaW5jZSAxODAw&quot; width=&quot;300&quot; style=&quot;border:none !important;&quot; height=&quot;150&quot;&gt;&lt;/iframe&gt;`)[0];
-                popup_d4b52b83ed583533a8f8a3d66a2ac2a2.setContent(i_frame_18a7b5a7ffd6323eb212be22b028448e);
+                var i_frame_7a211f09833161537e1c45614e33cd6e = $(`&lt;iframe src=&quot;data:text/html;charset=utf-8;base64,CiAgICA8c3Ryb25nPlJpamtzbXVzZXVtPC9zdHJvbmc+CkR1dGNoIGFydCBhbmQgaGlzdG9yeSBzaW5jZSAxODAw&quot; width=&quot;300&quot; style=&quot;border:none !important;&quot; height=&quot;150&quot;&gt;&lt;/iframe&gt;`)[0];
+                popup_c9bd39d1de55c8af6a092b496922ffb2.setContent(i_frame_7a211f09833161537e1c45614e33cd6e);
             
         
 
-        marker_e948ab3f899c1ecd60a5d4623c83ecec.bindPopup(popup_d4b52b83ed583533a8f8a3d66a2ac2a2)
+        marker_d705e44a4bc37ff0c30c9d3ae3ba5cd1.bindPopup(popup_c9bd39d1de55c8af6a092b496922ffb2)
         ;
 
         
     
     
-            marker_e948ab3f899c1ecd60a5d4623c83ecec.bindTooltip(
+            marker_d705e44a4bc37ff0c30c9d3ae3ba5cd1.bindTooltip(
                 `&lt;div&gt;
                      &lt;strong&gt;Rijksmuseum&lt;/strong&gt;
                  &lt;/div&gt;`,
@@ -2487,42 +2487,42 @@ Everything below this fold explains each piece step by step.</p>
             );
         
     
-                marker_e948ab3f899c1ecd60a5d4623c83ecec.setIcon(div_icon_22bb516ff5b9be006855dc08ed1a5995);
+                marker_d705e44a4bc37ff0c30c9d3ae3ba5cd1.setIcon(div_icon_e220c3a27976f0ffb0b0b0dc57120106);
             
     
-            feature_group_1a61ee5392ff9f965ab47634812dffb4.addTo(map_505146f0a5598f59ef300d67f972f9bc);
+            feature_group_eab22f019cc7a52dd137711bb580aa0e.addTo(map_90fd2e6ab9405b4342474de3607fd41d);
         
     
-            var feature_group_6ee3276230dfd5b41aa5ac808d59cd54 = L.featureGroup(
+            var feature_group_e4857fd78198a587102406e46a5d0fbc = L.featureGroup(
                 {
 }
             );
         
     
-            var polygon_51b908bc47b1893b50ca212cf89c2595 = L.polygon(
+            var polygon_f375235578e54a106509e6f942ef26d8 = L.polygon(
                 [[[52.372, 4.876], [52.372, 4.889], [52.38, 4.889], [52.38, 4.876], [52.372, 4.876]]],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;blue&quot;, &quot;fillOpacity&quot;: 0.15, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;noClip&quot;: false, &quot;opacity&quot;: 1.0, &quot;smoothFactor&quot;: 1.0, &quot;stroke&quot;: true, &quot;weight&quot;: 2}
-            ).addTo(feature_group_6ee3276230dfd5b41aa5ac808d59cd54);
+            ).addTo(feature_group_e4857fd78198a587102406e46a5d0fbc);
         
     
-        var popup_c45c34850edd686d4df20b43460a913e = L.popup({
+        var popup_837717f4ee6c864bd2180fba378f379c = L.popup({
   &quot;maxWidth&quot;: 300,
 });
 
         
             
-                var i_frame_af966ce4bd3f1efa690b3cd582eb3630 = $(`&lt;iframe src=&quot;data:text/html;charset=utf-8;base64,CiAgICA8c3Ryb25nPkRlIEpvcmRhYW48L3N0cm9uZz4KCjx1bD48bGk+TmFycm93IHN0cmVldHM8L2xpPgo8bGk+SW5kZXBlbmRlbnQgZ2FsbGVyaWVzPC9saT4KPGxpPkJyb3duIGNhZsOpczwvbGk+PC91bD4=&quot; width=&quot;300&quot; style=&quot;border:none !important;&quot; height=&quot;180&quot;&gt;&lt;/iframe&gt;`)[0];
-                popup_c45c34850edd686d4df20b43460a913e.setContent(i_frame_af966ce4bd3f1efa690b3cd582eb3630);
+                var i_frame_33f772a15b407e544f37e98a2175acb5 = $(`&lt;iframe src=&quot;data:text/html;charset=utf-8;base64,CiAgICA8c3Ryb25nPkRlIEpvcmRhYW48L3N0cm9uZz4KCjx1bD48bGk+TmFycm93IHN0cmVldHM8L2xpPgo8bGk+SW5kZXBlbmRlbnQgZ2FsbGVyaWVzPC9saT4KPGxpPkJyb3duIGNhZsOpczwvbGk+PC91bD4=&quot; width=&quot;300&quot; style=&quot;border:none !important;&quot; height=&quot;180&quot;&gt;&lt;/iframe&gt;`)[0];
+                popup_837717f4ee6c864bd2180fba378f379c.setContent(i_frame_33f772a15b407e544f37e98a2175acb5);
             
         
 
-        polygon_51b908bc47b1893b50ca212cf89c2595.bindPopup(popup_c45c34850edd686d4df20b43460a913e)
+        polygon_f375235578e54a106509e6f942ef26d8.bindPopup(popup_837717f4ee6c864bd2180fba378f379c)
         ;
 
         
     
     
-            polygon_51b908bc47b1893b50ca212cf89c2595.bindTooltip(
+            polygon_f375235578e54a106509e6f942ef26d8.bindTooltip(
                 `&lt;div&gt;
                      &lt;strong&gt;De Jordaan&lt;/strong&gt;
 Historic neighbourhood
@@ -2533,13 +2533,13 @@ Historic neighbourhood
             );
         
     
-            var poly_line_a310a4d2b11b351a5a78410e2d2acbde = L.polyline(
+            var poly_line_290219f74aea4cdc1a10f9ebc2789749 = L.polyline(
                 [[52.3702, 4.8852], [52.3663, 4.891], [52.3631, 4.8932], [52.3569, 4.884]],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;red&quot;, &quot;dashArray&quot;: &quot;10 6&quot;, &quot;dashOffset&quot;: null, &quot;fill&quot;: false, &quot;fillColor&quot;: &quot;red&quot;, &quot;fillOpacity&quot;: 0.2, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;noClip&quot;: false, &quot;opacity&quot;: 1.0, &quot;smoothFactor&quot;: 1.0, &quot;stroke&quot;: true, &quot;weight&quot;: 4}
-            ).addTo(feature_group_6ee3276230dfd5b41aa5ac808d59cd54);
+            ).addTo(feature_group_e4857fd78198a587102406e46a5d0fbc);
         
     
-            poly_line_a310a4d2b11b351a5a78410e2d2acbde.bindTooltip(
+            poly_line_290219f74aea4cdc1a10f9ebc2789749.bindTooltip(
                 `&lt;div&gt;
                      &lt;strong&gt;Walking route&lt;/strong&gt;
 &lt;em&gt;Centraal → Leidseplein&lt;/em&gt;
@@ -2550,16 +2550,16 @@ Historic neighbourhood
             );
         
     
-            feature_group_6ee3276230dfd5b41aa5ac808d59cd54.addTo(map_505146f0a5598f59ef300d67f972f9bc);
+            feature_group_e4857fd78198a587102406e46a5d0fbc.addTo(map_90fd2e6ab9405b4342474de3607fd41d);
         
     
-            var circle_marker_80285f39072d9892656ccd19bc63814e = L.circleMarker(
+            var circle_marker_8d9fd2594f368bce840154712eb89b12 = L.circleMarker(
                 [52.3584, 4.8812],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;green&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;orange&quot;, &quot;fillOpacity&quot;: 0.5, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;opacity&quot;: 1.0, &quot;radius&quot;: 12, &quot;stroke&quot;: true, &quot;weight&quot;: 2}
-            ).addTo(map_505146f0a5598f59ef300d67f972f9bc);
+            ).addTo(map_90fd2e6ab9405b4342474de3607fd41d);
         
     
-            circle_marker_80285f39072d9892656ccd19bc63814e.bindTooltip(
+            circle_marker_8d9fd2594f368bce840154712eb89b12.bindTooltip(
                 `&lt;div&gt;
                      &lt;strong&gt;Van Gogh Museum&lt;/strong&gt;
                  &lt;/div&gt;`,
@@ -2569,35 +2569,35 @@ Historic neighbourhood
             );
         
     
-            var layer_control_70fa99f8df66a6da2b8884595ede90b2_layers = {
+            var layer_control_ec6a0715e95f3224ad860c237210c0b6_layers = {
                 base_layers : {
-                    &quot;OpenStreetMap&quot; : tile_layer_a5900ac6423fb991bc4b34be3ebda6bd,
-                    &quot;Esri Gray&quot; : tile_layer_b83d1e63c9def88da92d68dbca2cafd3,
+                    &quot;OpenStreetMap&quot; : tile_layer_a9b26120016747755fb0db4a91eee814,
+                    &quot;Esri Gray&quot; : tile_layer_c47f3f0b397e88a564bd2116f2ed4c31,
                 },
                 overlays :  {
-                    &quot;\ud83c\udfdb\ufe0f Landmarks&quot; : feature_group_1a61ee5392ff9f965ab47634812dffb4,
-                    &quot;\ud83d\udccd Areas of Interest&quot; : feature_group_6ee3276230dfd5b41aa5ac808d59cd54,
+                    &quot;\ud83c\udfdb\ufe0f Landmarks&quot; : feature_group_eab22f019cc7a52dd137711bb580aa0e,
+                    &quot;\ud83d\udccd Areas of Interest&quot; : feature_group_e4857fd78198a587102406e46a5d0fbc,
                 },
             };
-            let layer_control_70fa99f8df66a6da2b8884595ede90b2 = L.control.layers(
-                layer_control_70fa99f8df66a6da2b8884595ede90b2_layers.base_layers,
-                layer_control_70fa99f8df66a6da2b8884595ede90b2_layers.overlays,
+            let layer_control_ec6a0715e95f3224ad860c237210c0b6 = L.control.layers(
+                layer_control_ec6a0715e95f3224ad860c237210c0b6_layers.base_layers,
+                layer_control_ec6a0715e95f3224ad860c237210c0b6_layers.overlays,
                 {
   &quot;position&quot;: &quot;topright&quot;,
   &quot;collapsed&quot;: false,
   &quot;autoZIndex&quot;: true,
 }
-            ).addTo(map_505146f0a5598f59ef300d67f972f9bc);
+            ).addTo(map_90fd2e6ab9405b4342474de3607fd41d);
 
         
     
-            map_505146f0a5598f59ef300d67f972f9bc.fitBounds(
+            map_90fd2e6ab9405b4342474de3607fd41d.fitBounds(
                 [[52.3519, 4.871], [52.385000000000005, 4.9091]],
                 {}
             );
         
     
-            map_505146f0a5598f59ef300d67f972f9bc.fitBounds(
+            map_90fd2e6ab9405b4342474de3607fd41d.fitBounds(
                 [[52.3676, 4.9041], [52.3676, 4.9041], [52.37521, 4.884335], [52.37521, 4.884335], [52.36, 4.8795], [52.36, 4.8795], [52.372, 4.876], [52.38, 4.889], [52.3569, 4.884], [52.3702, 4.8932], [52.3584, 4.8812], [52.3584, 4.8812]],
                 {}
             );
@@ -2706,7 +2706,7 @@ pip<span class="w"> </span>install<span class="w"> </span>mapyta
             &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot; /&gt;
             &lt;style&gt;
-                #map_11cc60c5c55ae39b192448e1a4455003 {
+                #map_c002cd6e17c96c486dc84a9bf3baafff {
                     position: relative;
                     width: 100.0%;
                     height: 100.0%;
@@ -2746,14 +2746,14 @@ pip<span class="w"> </span>install<span class="w"> </span>mapyta
     
     &lt;div style=&quot;position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:1000;background:rgba(255,255,255,0.9);padding:8px 20px;border-radius:6px;font-family:Arial,sans-serif;font-size:16px;font-weight:bold;box-shadow:0 2px 6px rgba(0,0,0,0.3);pointer-events:none;&quot;&gt;Hello Utrecht&lt;/div&gt;
     
-            &lt;div class=&quot;folium-map&quot; id=&quot;map_11cc60c5c55ae39b192448e1a4455003&quot; &gt;&lt;/div&gt;
+            &lt;div class=&quot;folium-map&quot; id=&quot;map_c002cd6e17c96c486dc84a9bf3baafff&quot; &gt;&lt;/div&gt;
         
 &lt;/body&gt;
 &lt;script&gt;
     
     
-            var map_11cc60c5c55ae39b192448e1a4455003 = L.map(
-                &quot;map_11cc60c5c55ae39b192448e1a4455003&quot;,
+            var map_c002cd6e17c96c486dc84a9bf3baafff = L.map(
+                &quot;map_c002cd6e17c96c486dc84a9bf3baafff&quot;,
                 {
                     center: [0.0, 0.0],
                     crs: L.CRS.EPSG3857,
@@ -2765,13 +2765,13 @@ pip<span class="w"> </span>install<span class="w"> </span>mapyta
 
                 }
             );
-            L.control.scale().addTo(map_11cc60c5c55ae39b192448e1a4455003);
+            L.control.scale().addTo(map_c002cd6e17c96c486dc84a9bf3baafff);
 
             
 
         
     
-            var tile_layer_c26a507506e0117748ee8a16a26cbfba = L.tileLayer(
+            var tile_layer_1c6482434743d5cf78dbe57adc43f5d1 = L.tileLayer(
                 &quot;https://tile.openstreetmap.org/{z}/{x}/{y}.png&quot;,
                 {
   &quot;minZoom&quot;: 0,
@@ -2788,10 +2788,10 @@ pip<span class="w"> </span>install<span class="w"> </span>mapyta
             );
         
     
-            tile_layer_c26a507506e0117748ee8a16a26cbfba.addTo(map_11cc60c5c55ae39b192448e1a4455003);
+            tile_layer_1c6482434743d5cf78dbe57adc43f5d1.addTo(map_c002cd6e17c96c486dc84a9bf3baafff);
         
     
-            var mouse_position_de5cd10556bbdc2df870137cd9e72a64 = new L.Control.MousePosition(
+            var mouse_position_f8e269830924c837aca3daec79103264 = new L.Control.MousePosition(
                 {
   &quot;position&quot;: &quot;bottomleft&quot;,
   &quot;separator&quot;: &quot; | &quot;,
@@ -2801,21 +2801,21 @@ pip<span class="w"> </span>install<span class="w"> </span>mapyta
   &quot;prefix&quot;: &quot;&quot;,
 }
             );
-            mouse_position_de5cd10556bbdc2df870137cd9e72a64.options[&quot;latFormatter&quot;] =
+            mouse_position_f8e269830924c837aca3daec79103264.options[&quot;latFormatter&quot;] =
                 undefined;
-            mouse_position_de5cd10556bbdc2df870137cd9e72a64.options[&quot;lngFormatter&quot;] =
+            mouse_position_f8e269830924c837aca3daec79103264.options[&quot;lngFormatter&quot;] =
                 undefined;
-            map_11cc60c5c55ae39b192448e1a4455003.addControl(mouse_position_de5cd10556bbdc2df870137cd9e72a64);
+            map_c002cd6e17c96c486dc84a9bf3baafff.addControl(mouse_position_f8e269830924c837aca3daec79103264);
         
     
-            var marker_8dd03ba1e8190636318e0dfceb029290 = L.marker(
+            var marker_e22721676e552c128396ca8961f673d8 = L.marker(
                 [52.090648, 5.121311],
                 {
 }
-            ).addTo(map_11cc60c5c55ae39b192448e1a4455003);
+            ).addTo(map_c002cd6e17c96c486dc84a9bf3baafff);
         
     
-            var div_icon_5c2921a66b0ff481a86a893ed9ecaec7 = L.divIcon({
+            var div_icon_1ffe49e3cb01723a52e16a0d532be8e6 = L.divIcon({
   &quot;html&quot;: &quot;\u003cdiv style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:20px;height:20px;overflow:visible;line-height:1;\&quot;\u003e\u003ci class=\&quot;glyphicon glyphicon-arrow-down\&quot; style=\&quot;font-size:20px;color:#002855;line-height:1;vertical-align:top;\&quot;\u003e\u003c/i\u003e\u003cdiv style=\&quot;font-size:12px;font-family:Arial, sans-serif;color:#333333;font-weight:bold;background-color:transparent;border:none;padding:2px 6px;white-space:nowrap;text-align:center;position:absolute;left:50%;top:22px;transform:translateX(-50%)\&quot;\u003eUTR\u003c/div\u003e\u003c/div\u003e&quot;,
   &quot;iconSize&quot;: [20, 20],
   &quot;iconAnchor&quot;: [10, 10],
@@ -2823,24 +2823,24 @@ pip<span class="w"> </span>install<span class="w"> </span>mapyta
 });
         
     
-        var popup_ea0ccc5548983c4425745d14846fb190 = L.popup({
+        var popup_e1d39ae950c16c77fa6a09a8bf9d12e4 = L.popup({
   &quot;maxWidth&quot;: 300,
 });
 
         
             
-                var i_frame_cd9e730dff44a4a1328fb356a63e75ba = $(`&lt;iframe src=&quot;data:text/html;charset=utf-8;base64,CiAgICA8c3Ryb25nPlV0cmVjaHQ8L3N0cm9uZz4KQ2l0eSBpbiB0aGUgTmV0aGVybGFuZHM8YnI+UG9wdWxhdGlvbjogfjM1MGs=&quot; width=&quot;300&quot; style=&quot;border:none !important;&quot; height=&quot;150&quot;&gt;&lt;/iframe&gt;`)[0];
-                popup_ea0ccc5548983c4425745d14846fb190.setContent(i_frame_cd9e730dff44a4a1328fb356a63e75ba);
+                var i_frame_f685795c52f9917f31720bf280aadea0 = $(`&lt;iframe src=&quot;data:text/html;charset=utf-8;base64,CiAgICA8c3Ryb25nPlV0cmVjaHQ8L3N0cm9uZz4KQ2l0eSBpbiB0aGUgTmV0aGVybGFuZHM8YnI+UG9wdWxhdGlvbjogfjM1MGs=&quot; width=&quot;300&quot; style=&quot;border:none !important;&quot; height=&quot;150&quot;&gt;&lt;/iframe&gt;`)[0];
+                popup_e1d39ae950c16c77fa6a09a8bf9d12e4.setContent(i_frame_f685795c52f9917f31720bf280aadea0);
             
         
 
-        marker_8dd03ba1e8190636318e0dfceb029290.bindPopup(popup_ea0ccc5548983c4425745d14846fb190)
+        marker_e22721676e552c128396ca8961f673d8.bindPopup(popup_e1d39ae950c16c77fa6a09a8bf9d12e4)
         ;
 
         
     
     
-            marker_8dd03ba1e8190636318e0dfceb029290.bindTooltip(
+            marker_e22721676e552c128396ca8961f673d8.bindTooltip(
                 `&lt;div&gt;
                      &lt;strong&gt;Utrecht&lt;/strong&gt;
                  &lt;/div&gt;`,
@@ -2850,22 +2850,22 @@ pip<span class="w"> </span>install<span class="w"> </span>mapyta
             );
         
     
-                marker_8dd03ba1e8190636318e0dfceb029290.setIcon(div_icon_5c2921a66b0ff481a86a893ed9ecaec7);
+                marker_e22721676e552c128396ca8961f673d8.setIcon(div_icon_1ffe49e3cb01723a52e16a0d532be8e6);
             
     
-            map_11cc60c5c55ae39b192448e1a4455003.fitBounds(
+            map_c002cd6e17c96c486dc84a9bf3baafff.fitBounds(
                 [[52.090648, 5.121311], [52.090648, 5.121311]],
                 {}
             );
         
     
-            tile_layer_c26a507506e0117748ee8a16a26cbfba.addTo(map_11cc60c5c55ae39b192448e1a4455003);
+            tile_layer_1c6482434743d5cf78dbe57adc43f5d1.addTo(map_c002cd6e17c96c486dc84a9bf3baafff);
         
     
-                marker_8dd03ba1e8190636318e0dfceb029290.setIcon(div_icon_5c2921a66b0ff481a86a893ed9ecaec7);
+                marker_e22721676e552c128396ca8961f673d8.setIcon(div_icon_1ffe49e3cb01723a52e16a0d532be8e6);
             
     
-            map_11cc60c5c55ae39b192448e1a4455003.fitBounds(
+            map_c002cd6e17c96c486dc84a9bf3baafff.fitBounds(
                 [[52.090648, 5.121311], [52.090648, 5.121311]],
                 {}
             );
