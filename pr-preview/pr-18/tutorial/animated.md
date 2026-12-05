@@ -14,7 +14,7 @@ from shapely.geometry import shape
 from mapyta import Map
 
 # The railway from Amsterdam Centraal to Eindhoven Centraal via Utrecht and 's-Hertogenbosch, from ProRail
-URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/7bf43c1de4674d8a45bd16e0c7d6def0f8cb2ab2/docs/_data/intercity-amsterdam-eindhoven.geojson"
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/e7885fe9c2e9200f36a1db89146773141f1129bb/docs/_data/intercity-amsterdam-eindhoven.geojson"
 route = shape(requests.get(URL, timeout=30).json()["features"][0]["geometry"])
 
 m = Map(title="Intercity route — Amsterdam to Eindhoven")
@@ -61,7 +61,7 @@ from shapely.geometry import shape
 from mapyta import Map
 
 # One in every 60 buildings in Utrecht with its year of construction, from the BAG
-URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/7bf43c1de4674d8a45bd16e0c7d6def0f8cb2ab2/docs/_data/utrecht-buildings.geojson"
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/e7885fe9c2e9200f36a1db89146773141f1129bb/docs/_data/utrecht-buildings.geojson"
 buildings = requests.get(URL, timeout=30).json()["features"]
 
 periods = {"Before 1900": 1899, "1900–1945": 1945, "1946–1970": 1970, "1971–1995": 1995, "1996–2010": 2010, "After 2010": 9999}
@@ -118,7 +118,7 @@ import requests
 from mapyta import Map
 
 # A ride from Utrecht Centraal to the Science Park, one position every 30 seconds
-URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/7bf43c1de4674d8a45bd16e0c7d6def0f8cb2ab2/docs/_data/utrecht-bike-commute.geojson"
+URL = "https://raw.githubusercontent.com/egarciamendez/mapyta/e7885fe9c2e9200f36a1db89146773141f1129bb/docs/_data/utrecht-bike-commute.geojson"
 geojson = requests.get(URL, timeout=30).json()
 
 m = Map(title="Bike commute replay")
