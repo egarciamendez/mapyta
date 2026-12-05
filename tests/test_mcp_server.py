@@ -45,6 +45,8 @@ class TestTools:
         assert sorted(tools) == ["create_map", "inspect_data_file", "list_map_options"]
         assert all(tool.description for tool in tools.values())
         schema = str(tools["create_map"].input_schema)
+        assert tools["create_map"].input_schema["required"] == ["layers"]
+        assert tools["create_map"].input_schema["properties"]["title"]["description"] == "Title shown at the top of the map."
         assert all(kind in schema for kind in ("markers", "shapes", "geojson", "choropleth", "heatmap", "labels"))
 
     def test_create_map_writes_html_and_reports_it(self, tmp_path: Path) -> None:
@@ -55,7 +57,7 @@ class TestTools:
         When: create_map is called
         Then: The HTML file exists and the reply names it and summarises the layers
         """
-        result = _call(tmp_path, "create_map", {"spec": SPEC})
+        result = _call(tmp_path, "create_map", SPEC)
 
         html_path = tmp_path.resolve() / "map.html"
         assert not result.is_error
@@ -64,6 +66,7 @@ class TestTools:
         text = result.content[0].text
         assert f"Map written to {html_path}" in text
         assert "- markers: 1 points" in text
+        assert "Extent (WGS84): longitude 4.9000 to 4.9000, latitude 52.3700 to 52.3700" in text
         assert "Notes:" not in text
 
     def test_create_map_returns_the_png_as_an_image(self, tmp_path: Path) -> None:
@@ -80,7 +83,7 @@ class TestTools:
             return path
 
         with patch.object(Map, "to_image", fake_to_image):
-            result = _call(tmp_path, "create_map", {"spec": {**SPEC, "png": True}})
+            result = _call(tmp_path, "create_map", {**SPEC, "png": True})
 
         assert [content.type for content in result.content] == ["text", "image"]
         assert result.content[1].mime_type == "image/png"
@@ -94,7 +97,7 @@ class TestTools:
         When: create_map is called
         Then: The reply ends with a note
         """
-        result = _call(tmp_path, "create_map", {"spec": {**SPEC, "zoom": 14}})
+        result = _call(tmp_path, "create_map", {**SPEC, "zoom": 14})
 
         assert "Notes:\n- 'zoom' was ignored" in result.content[0].text
 
@@ -106,7 +109,7 @@ class TestTools:
         When: create_map is called
         Then: The reply is an error that carries the reason
         """
-        result = _call(tmp_path, "create_map", {"spec": {"layers": [{"type": "markers", "file": {"path": "nope.csv"}}]}})
+        result = _call(tmp_path, "create_map", {"layers": [{"type": "markers", "file": {"path": "nope.csv"}}]})
 
         assert result.is_error
         assert "File 'nope.csv' not found" in result.content[0].text
@@ -120,7 +123,7 @@ class TestTools:
         Then: The reply is an error that names the exception instead of hiding it
         """
         with patch.object(Map, "to_html", side_effect=OSError("disk full")):
-            result = _call(tmp_path, "create_map", {"spec": SPEC})
+            result = _call(tmp_path, "create_map", SPEC)
 
         assert result.is_error
         assert "The map could not be built: OSError: disk full" in result.content[0].text
@@ -133,7 +136,7 @@ class TestTools:
         When: create_map is called
         Then: The reply is an error that lists the layer types
         """
-        result = _call(tmp_path, "create_map", {"spec": {"layers": [{"type": "bubbles"}]}})
+        result = _call(tmp_path, "create_map", {"layers": [{"type": "bubbles"}]})
 
         assert result.is_error
         assert "'markers'" in result.content[0].text

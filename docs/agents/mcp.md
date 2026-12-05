@@ -140,6 +140,9 @@ Once the server is connected, ask for a map in your own words:
 
 Every call to `create_map` writes a complete map. To change a map, the agent sends the full specification again.
 
+The reply names the HTML file, summarises each layer and states the extent of the map in longitude and latitude. That last line is
+how an agent notices swapped coordinates or a wrong CRS without having to look at the map.
+
 ### An example
 
 This is a specification as an agent sends it, and the map the server builds from it:
@@ -190,7 +193,8 @@ Coordinates are always `x` before `y`: longitude then latitude, or easting then 
 automatically; any other CRS is named in `source_crs`. Tooltips and popups accept Markdown.
 
 Small data goes inline. Larger data is passed as a file, so it never has to pass through the model: GeoJSON, CSV (with `x`/`y`,
-`lon`/`lat` or WKT columns), GeoPackage, Shapefile and other vector formats are read, in whatever CRS they are stored.
+`lon`/`lat` or WKT columns), GeoPackage, Shapefile and other vector formats are read, in whatever CRS they are stored. CSV files may be
+separated by commas, semicolons or tabs, and numbers written with a decimal comma (`155000,5`) are read as numbers.
 
 The tables below are generated from the server's own schema.
 

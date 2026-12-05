@@ -220,6 +220,50 @@ class TestFileLoading:
         assert [f["properties"]["naam"] for f in features] == ["Amsterdam", "Utrecht"]
         assert features[0]["geometry"] == {"type": "Point", "coordinates": (4.9, 52.37)}
 
+    def test_csv_with_decimal_commas(self, tmp_path: Path) -> None:
+        """
+        Scenario: A Dutch export writes its numbers with a decimal comma.
+
+        Given: A semicolon-separated CSV in RD New with decimal commas, a text column and a row without coordinates
+        When: It is loaded
+        Then: The coordinates and the other numbers are read as numbers, and text stays text
+        """
+        (tmp_path / "boringen.csv").write_text(
+            "Naam;X;Y;Status;Diepte\nB-01;155000,5;463000,2;gereed;12,5\nB-02;155420,0;463250,7;gepland;30,0\nB-04;;;vervallen;\n", encoding="utf-8"
+        )
+
+        features = load_features(FileSource(path="boringen.csv"), tmp_path)
+
+        assert len(features) == 2
+        assert features[0]["geometry"]["coordinates"][0] == pytest.approx(5.387, abs=0.01)
+        assert features[0]["properties"]["Diepte"] == 12.5
+        assert features[0]["properties"]["Status"] == "gereed"
+
+    def test_comma_separated_csv_keeps_quoted_numbers_as_text(self, tmp_path: Path) -> None:
+        """
+        Scenario: A comma-separated file holds a quoted value with a comma in it.
+
+        Given: A comma-separated CSV with a quoted "1,5" in a text column
+        When: It is loaded
+        Then: The value is left as text, because the comma may be a thousands separator
+        """
+        (tmp_path / "en.csv").write_text('name,lon,lat,code\nA,4.9,52.37,"1,5"\n', encoding="utf-8")
+
+        assert load_features(FileSource(path="en.csv"), tmp_path)[0]["properties"]["code"] == "1,5"
+
+    def test_csv_without_any_located_row_shows_the_first_row(self, tmp_path: Path) -> None:
+        """
+        Scenario: The coordinate columns are found but hold nothing usable.
+
+        Given: A CSV whose x and y columns hold text
+        When: It is loaded
+        Then: A MapSpecError names the columns and shows the first row
+        """
+        (tmp_path / "text.csv").write_text("name,x,y\nA,east,north\n", encoding="utf-8")
+
+        with pytest.raises(MapSpecError, match=r"No row of 'text\.csv' has a usable geometry in 'x' and 'y'\. First row: \{'name': 'A'"):
+            load_features(FileSource(path="text.csv"), tmp_path)
+
     def test_csv_with_named_columns_and_crs(self, tmp_path: Path) -> None:
         """
         Scenario: A CSV has its own column names and a CRS that cannot be detected.
@@ -415,6 +459,8 @@ class TestInspectFile:
         info = inspect_file(csv_file.name, tmp_path)
 
         assert info["features"] == 2
+        assert info["rows"] == 3
+        assert info["note"] == "1 rows have no coordinates and will not be drawn"
         assert info["geometry_types"] == ["Point"]
         assert info["bounds_wgs84"] == {"min_lon": 4.9, "min_lat": 52.09, "max_lon": 5.12, "max_lat": 52.37}
         assert info["columns"] == {"naam": "Amsterdam", "lon": 4.9, "lat": 52.37, "kleur": "red", "gewicht": 3}
@@ -953,6 +999,7 @@ class TestRendering:
         result = render_map(_spec(self.SPEC, output="maps/steden"), tmp_path)
 
         assert result.html_path == tmp_path.resolve() / "maps" / "steden.html"
+        assert result.extent == (4.9, 52.37, 4.9, 52.37)
         assert "Amsterdam" in result.html_path.read_text(encoding="utf-8")
         assert result.png_path is None
 

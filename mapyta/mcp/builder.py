@@ -6,6 +6,7 @@ what makes the server a thin layer and this module testable without one. All fil
 
 import json
 import os
+import re
 import warnings
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -46,6 +47,7 @@ _Y_NAMES = ("y", "lat", "latitude", "northing")
 _WKT_NAMES = ("wkt", "geometry", "geom")
 _GEOMETRY_TYPES = {"Point", "MultiPoint", "LineString", "MultiLineString", "Polygon", "MultiPolygon", "GeometryCollection"}
 _JOIN_KEY = "_mapyta_id"
+_DECIMAL_COMMA = re.compile(r"-?\d+,\d+")
 
 
 class MapSpecError(ValueError):
@@ -64,6 +66,9 @@ class RenderResult:
         One line per layer, describing what was drawn.
     notes : list[str]
         Things the caller should know: skipped features, a PNG that could not be made.
+    extent : tuple[float, float, float, float]
+        What the map covers, as ``(min_lon, min_lat, max_lon, max_lat)`` in WGS84. A caller that knows where the data should be can
+        tell swapped or unprojected coordinates from it.
     png_path : Path | None
         The PNG file, when one was asked for and could be made.
     png_bytes : bytes | None
@@ -72,6 +77,7 @@ class RenderResult:
 
     html_path: Path
     layers: list[str]
+    extent: tuple[float, float, float, float]
     notes: list[str] = field(default_factory=list)
     png_path: Path | None = None
     png_bytes: bytes | None = None
@@ -178,8 +184,30 @@ def _find_column(columns: list[str], wanted: str | None, candidates: tuple[str, 
 
 
 def _read_table(path: Path) -> list[dict[str, Any]]:
-    """Read a delimited text file into plain records, sniffing the delimiter."""
+    """Read a delimited text file into plain records.
+
+    The delimiter is sniffed. In a file that is not comma-separated, a column of numbers written with a decimal comma (``155000,5``, as
+    Dutch and most other European exports have them) is read as numbers rather than left as text.
+
+    Parameters
+    ----------
+    path : Path
+        The file to read.
+
+    Returns
+    -------
+    list[dict[str, Any]]
+        One dict per row, with missing cells as ``None``.
+    """
     table = pd.read_csv(path, sep=None, engine="python")
+    with path.open(encoding="utf-8", errors="ignore") as handle:
+        header = handle.readline()
+    if header.count(",") <= max(header.count(";"), header.count("\t")):
+        for name in table.columns:
+            values = table[name].dropna()
+            if values.empty or not all(isinstance(value, str) and _DECIMAL_COMMA.fullmatch(value) for value in values):
+                continue
+            table[name] = table[name].str.replace(",", ".", regex=False).astype(float)
     return json.loads(table.to_json(orient="records", date_format="iso") or "[]")
 
 
@@ -201,7 +229,7 @@ def _table_features(records: list[dict[str, Any]], source: FileSource) -> list[d
     Raises
     ------
     MapSpecError
-        If the geometry columns cannot be found or a WKT value cannot be parsed.
+        If the geometry columns cannot be found, a WKT value cannot be parsed, or no row at all has a geometry.
     """
     columns = list(records[0]) if records else []
     wkt_column = _find_column(columns, source.wkt_column, ())
@@ -228,6 +256,9 @@ def _table_features(records: list[dict[str, Any]], source: FileSource) -> list[d
                 continue
             geometry = Point(x, y)
         features.append({"type": "Feature", "properties": record, "geometry": mapping(geometry)})
+    if records and not features:
+        used = f"'{wkt_column}'" if wkt_column is not None else f"'{x_column}' and '{y_column}'"
+        raise MapSpecError(f"No row of '{source.path}' has a usable geometry in {used}. First row: {records[0]}")
     return to_wgs84_features({"type": "FeatureCollection", "features": features}, source.crs)
 
 
@@ -310,8 +341,10 @@ def inspect_file(path: str, root: Path) -> dict[str, Any]:
             features = _table_features(records, FileSource(path=path))
         except MapSpecError as exc:
             return {"path": path, "rows": len(records), "columns": _examples(records), "geometry": str(exc)}
+        rows = len(records)
     else:
         features = load_features(FileSource(path=path), root)
+        rows = None
 
     bounds = None
     if features:
@@ -322,8 +355,12 @@ def inspect_file(path: str, root: Path) -> dict[str, Any]:
             "max_lon": max(box[2] for box in boxes),
             "max_lat": max(box[3] for box in boxes),
         }
+    description: dict[str, Any] = {"path": path}
+    if rows is not None and rows != len(features):
+        description["rows"] = rows
+        description["note"] = f"{rows - len(features)} rows have no coordinates and will not be drawn"
     return {
-        "path": path,
+        **description,
         "features": len(features),
         "geometry_types": sorted({feature["geometry"]["type"] for feature in features}),
         "bounds_wgs84": bounds,
@@ -646,6 +683,15 @@ def _output_path(spec: MapSpec, root: Path) -> Path:
     return path
 
 
+def _extent(m: Map) -> tuple[float, float, float, float]:
+    """Return the bounding box of everything on the map as ``(min_lon, min_lat, max_lon, max_lat)``.
+
+    Every layer type leaves at least one feature on the map, and a specification has at least one layer, so there is always a box.
+    """
+    boxes = [shape(feature["geometry"]).bounds for feature in m.to_geojson()["features"]]
+    return (min(box[0] for box in boxes), min(box[1] for box in boxes), max(box[2] for box in boxes), max(box[3] for box in boxes))
+
+
 def render_map(spec: MapSpec, root: Path) -> RenderResult:
     """Build the map a specification describes and write it to disk.
 
@@ -670,7 +716,7 @@ def render_map(spec: MapSpec, root: Path) -> RenderResult:
     m, summary, notes = build_map(spec, root)
     html_path.parent.mkdir(parents=True, exist_ok=True)
     m.to_html(html_path)
-    result = RenderResult(html_path=html_path, layers=summary, notes=notes)
+    result = RenderResult(html_path=html_path, layers=summary, notes=notes, extent=_extent(m))
 
     if spec.png:
         png_path = html_path.with_suffix(".png")

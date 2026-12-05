@@ -90,7 +90,8 @@ the guide when the public API changes.
 `scripts/build_llms_txt.py` runs after `zensical build` in the docs workflows and writes `llms.txt`, `llms-full.txt` and a Markdown copy
 of every page into `site/`.
 
-The MCP server takes one declarative specification per map (`mapyta/mcp/spec.py`) rather than mirroring the `Map` API method by method.
+The MCP server takes one declarative specification per map (`mapyta/mcp/spec.py`) rather than mirroring the `Map` API method by method. The fields of
+`MapSpec` are the arguments of the `create_map` tool.
 Keep it that way: a new capability is a new field or layer type on the specification, handled in `mcp/builder.py`. The field descriptions
 are what the agent sees, and the reference tables on the "MCP server" page are generated from them. A specification that cannot be built
 raises `MapSpecError` with a message written for the agent, because the server passes it on verbatim. Tests drive the server through an
