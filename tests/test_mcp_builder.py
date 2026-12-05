@@ -769,7 +769,7 @@ class TestLayers:
         m, summary, _ = build_map(_spec(layer), tmp_path)
 
         html = m.get_standalone_html()
-        assert summary == ["markers: 4 points colored by 'status' (gereed, gepland)"]
+        assert summary == ["markers: 4 points colored by 'status' (gereed #27ae60, gepland #1f77b4)"]
         assert html.count("#27ae60") >= 3
         assert "#1f77b4" in html
         assert "gepland" in html
@@ -790,7 +790,7 @@ class TestLayers:
 
         html = m.get_standalone_html()
         legend = dict(re.findall(r'style="background:(#[0-9a-f]{6});"></span>(type-\d+)<', html))
-        assert "type-0, type-1" in summary[0]
+        assert "type-0 #1f77b4, type-1 #ff7f0e" in summary[0]
         assert sorted(legend.values()) == sorted(f"type-{i}" for i in range(12))
         assert len(legend) == 12
         assert all(html.count(color) >= 2 for color in legend)
@@ -859,6 +859,27 @@ class TestLayers:
             build_map(_spec(layer, {**layer, "color_by": "naam"}, legend=legend), tmp_path)
 
         assert [call.kwargs["position"] for call in add_legend.call_args_list] == ["topright", "topleft", "bottomright"]
+
+    def test_a_colored_layer_without_a_free_corner_gets_no_legend(self, tmp_path: Path) -> None:
+        """
+        Scenario: A map has more layers colored by a column than corners for their legends.
+
+        Given: Four markers layers with color_by
+        When: The map is built
+        Then: Three get a legend, none of them bottom left, and the summary of the fourth says it has none and names its colors
+        """
+        (tmp_path / "punten.csv").write_text(self.STATUS_CSV, encoding="utf-8")
+        layer = {"type": "markers", "file": {"path": "punten.csv"}, "color_by": "status"}
+
+        with patch.object(Map, "add_legend", autospec=True, side_effect=Map.add_legend) as add_legend:
+            _, summary, _ = build_map(_spec(layer, layer, layer, layer), tmp_path)
+
+        assert [call.kwargs["position"] for call in add_legend.call_args_list] == ["bottomright", "topright", "topleft"]
+        assert "without a legend" not in summary[2]
+        assert summary[3] == (
+            "markers: 4 points colored by 'status' (gereed #1f77b4, gepland #ff7f0e), "
+            "without a legend: the corners of the map are taken by the legends of other layers"
+        )
 
     def test_color_by_refuses_a_column_that_is_not_a_category(self, tmp_path: Path) -> None:
         """

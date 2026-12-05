@@ -72,8 +72,8 @@ _CATEGORY_COLORS = (
     "#ad494a",
 )
 """Colors handed out to the values of a ``color_by`` column, in order of appearance."""
-_LEGEND_CORNERS = ("bottomright", "topright", "topleft", "bottomleft")
-"""Corners for the legends of ``color_by`` layers, in order of preference; the scale bar and the coordinates sit in the last one."""
+_LEGEND_CORNERS = ("bottomright", "topright", "topleft")
+"""Corners for the legends of ``color_by`` layers, in order of preference. Bottom left is left out: the scale bar and the coordinates sit there."""
 _MAX_CATEGORIES = len(_CATEGORY_COLORS)
 """More values than this is not a category, and there is a distinct color for each of them."""
 _PNG_END = b"\x00\x00\x00\x00IEND\xaeB`\x82"
@@ -498,11 +498,12 @@ def _points_only(features: list[dict[str, Any]], layer_type: str, notes: list[st
     return points
 
 
-def _legend_corner(layer: MarkersLayer, spec: MapSpec) -> str:
-    """Corner for the legend of a ``color_by`` layer: one per such layer, and not the corner of the map's own legend."""
+def _legend_corner(layer: MarkersLayer, spec: MapSpec) -> str | None:
+    """Corner for the legend of a ``color_by`` layer: one per such layer, not the corner of the map's own legend, ``None`` when all are taken."""
     corners = [corner for corner in _LEGEND_CORNERS if spec.legend is None or corner != spec.legend.position]
     colored = [other for other in spec.layers if isinstance(other, MarkersLayer) and other.color_by is not None]
-    return corners[next(index for index, other in enumerate(colored) if other is layer) % len(corners)]
+    index = next(index for index, other in enumerate(colored) if other is layer)
+    return corners[index] if index < len(corners) else None
 
 
 def _category_colors(m: Map, features: list[dict[str, Any]], layer: MarkersLayer, spec: MapSpec) -> tuple[list[str], str]:
@@ -530,9 +531,14 @@ def _category_colors(m: Map, features: list[dict[str, Any]], layer: MarkersLayer
     taken = {color.lower() for color in chosen.values()}
     free = (color for color in _CATEGORY_COLORS if color not in taken)
     colors = {category: chosen.get(category) or next(free) for category in categories}
-    if colors:
-        m.add_legend([(color, category) for category, color in colors.items()], title=column, position=_legend_corner(layer, spec))
-    remark = f" colored by '{column}' ({', '.join(categories)})" if colors else f"; '{column}' is empty, so all have the default color"
+    if not colors:
+        return ["" for _ in values], f"; '{column}' is empty, so all have the default color"
+    remark = f" colored by '{column}' ({', '.join(f'{category} {color}' for category, color in colors.items())})"
+    corner = _legend_corner(layer, spec)
+    if corner is None:
+        remark += ", without a legend: the corners of the map are taken by the legends of other layers"
+    else:
+        m.add_legend([(color, category) for category, color in colors.items()], title=column, position=corner)
     return ["" if value is None else colors[str(value)] for value in values], remark
 
 
