@@ -31,7 +31,7 @@ but rather to provide a simple way to create interactive maps without needing to
 - 📊 **[GeoPandas integration](tutorial/geodataframe.md)** — `Map.from_geodataframe()` one-liner
 - 🗂️ **[DataFrame support](tutorial/dataframe.md)** — `add_dataframe()` works with any Pandas or Polars DataFrame with a WKT geometry column
 - 🌐 **[Auto CRS detection](tutorial/coordinates.md)** — RD New (EPSG:28992) coordinates transform automatically
-- 📤 **[Export anywhere](tutorial/export.md)** — HTML, PNG, SVG, GeoJSON, async variants, and `BytesIO` buffers
+- 📤 **[Export anywhere](tutorial/export.md)** — HTML, PNG, GeoJSON, async variants, and `BytesIO` buffers
 - 🧩 **[Feature groups](tutorial/layers.md)** — toggleable layers with a built-in layer control
 - 🔌 **[Set of tile providers](tutorial/configuration.md)** — OpenStreetMap, CartoDB, Esri, Stamen, and Kadaster
 - 🤖 **[Ready for AI agents](agents/index.md)** — a guide your coding agent can read, and an MCP server for maps without code

@@ -1,4 +1,4 @@
-"""Map export functionality (HTML, PNG, SVG)."""
+"""Map export functionality (HTML, PNG)."""
 
 import shutil
 import sys

@@ -6,7 +6,7 @@ interface to Leaflet.js and OpenStreetMap tiles.
 Provides a high-level API for creating interactive OpenStreetMap visualizations
 with support for Shapely geometries, GeoPandas DataFrames, emoji/icon markers,
 text annotations, markdown tooltip text, choropleth coloring, heatmaps,
-and export to HTML, PNG, and SVG formats.
+and export to HTML, PNG, and GeoJSON.
 
 Examples
 --------

@@ -54,7 +54,7 @@ but rather to provide a simple way to create interactive maps without needing to
 - 📊 **[GeoPandas integration](https://egarciamendez.github.io/mapyta/tutorial/geodataframe/)** — `Map.from_geodataframe()` one-liner
 - 🗂️ **[DataFrame support](https://egarciamendez.github.io/mapyta/tutorial/dataframe/)** — `add_dataframe()` works with any Pandas or Polars DataFrame with a WKT geometry column
 - 🌐 **[Auto CRS detection](https://egarciamendez.github.io/mapyta/tutorial/coordinates/)** — RD New (EPSG:28992) coordinates transform automatically
-- 📤 **[Export anywhere](https://egarciamendez.github.io/mapyta/tutorial/export/)** — HTML, PNG, SVG, GeoJSON, async variants, and `BytesIO` buffers
+- 📤 **[Export anywhere](https://egarciamendez.github.io/mapyta/tutorial/export/)** — HTML, PNG, GeoJSON, async variants, and `BytesIO` buffers
 - 🧩 **[Feature groups](https://egarciamendez.github.io/mapyta/tutorial/layers/)** — toggleable layers with a built-in layer control
 - 🔌 **[Set of tile providers](https://egarciamendez.github.io/mapyta/tutorial/configuration/)** — OpenStreetMap, CartoDB, Esri, Stamen, and Kadaster
 - 🤖 **[Ready for AI agents](https://egarciamendez.github.io/mapyta/agents/)** — a guide your coding agent can read, and an MCP server for maps without code
@@ -71,7 +71,7 @@ uv add mapyta
 pip install mapyta
 ```
 
-Exporting maps to **PNG/SVG images** additionally needs a headless browser (Chrome,
+Exporting maps to **PNG images** additionally needs a headless browser (Chrome,
 Chromium, or Edge) and the `export` extra:
 
 ```bash
