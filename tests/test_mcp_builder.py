@@ -1,6 +1,9 @@
 """BDD-style tests for building a map from a declarative specification."""
 
 import json
+import re
+import struct
+import zlib
 from pathlib import Path
 from typing import Any
 from unittest.mock import patch
@@ -31,6 +34,32 @@ ZONES = {
         {"type": "Feature", "properties": {"name": "B", "score": 5.0}, "geometry": SQUARE},
     ],
 }
+
+
+_IHDR = struct.pack(">IIBBBBB", 1, 1, 8, 0, 0, 0, 0)
+_IDAT = zlib.compress(b"\x00\x00")
+
+
+def _png(pixels: bytes | None = None) -> bytes:
+    """A PNG file of one pixel, as the browser export would return it."""
+    chunks = [(b"IHDR", _IHDR), (b"IDAT", _IDAT if pixels is None else zlib.compress(pixels)), (b"IEND", b"")]
+    return b"\x89PNG\r\n\x1a\n" + b"".join(
+        struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data)) for kind, data in chunks
+    )
+
+
+def _png_chunks(png: bytes) -> list[tuple[bytes, bytes]]:
+    """The chunks of a PNG file, after checking its signature, the checksum of every chunk and that nothing follows the last one."""
+    assert png[:8] == b"\x89PNG\r\n\x1a\n"
+    chunks, position = [], 8
+    while position < len(png):
+        (length,) = struct.unpack(">I", png[position : position + 4])
+        kind, data = png[position + 4 : position + 8], png[position + 8 : position + 8 + length]
+        assert struct.unpack(">I", png[position + 8 + length : position + 12 + length])[0] == zlib.crc32(kind + data)
+        chunks.append((kind, data))
+        position += 12 + length
+    assert position == len(png)
+    return chunks
 
 
 def _spec(*layers: dict[str, Any], **options: Any) -> MapSpec:  # noqa: ANN401
@@ -752,15 +781,67 @@ class TestLayers:
 
         Given: A CSV with twelve different types
         When: A markers layer is colored by type
-        Then: The map is built and every type is named in the summary
+        Then: Every type has a color of its own, in the legend and on a marker
         """
         rows = "".join(f"{4.9 + i / 100},52.37,type-{i}\n" for i in range(12))
         (tmp_path / "punten.csv").write_text("lon,lat,type\n" + rows, encoding="utf-8")
 
-        _, summary, _ = build_map(_spec({"type": "markers", "file": {"path": "punten.csv"}, "color_by": "type"}), tmp_path)
+        m, summary, _ = build_map(_spec({"type": "markers", "file": {"path": "punten.csv"}, "color_by": "type"}), tmp_path)
 
+        html = m.get_standalone_html()
+        legend = dict(re.findall(r'style="background:(#[0-9a-f]{6});"></span>(type-\d+)<', html))
         assert "type-0, type-1" in summary[0]
-        assert "type-11" in summary[0]
+        assert sorted(legend.values()) == sorted(f"type-{i}" for i in range(12))
+        assert len(legend) == 12
+        assert all(html.count(color) >= 2 for color in legend)
+
+    def test_color_map_entries_for_absent_values_reserve_no_color(self, tmp_path: Path) -> None:
+        """
+        Scenario: color_map names a value the file does not have.
+
+        Given: A CSV with two statuses and a color map that gives the first palette color to a third status
+        When: A markers layer is colored by status
+        Then: The first palette color is still handed out, and the absent status is not in the legend
+        """
+        (tmp_path / "punten.csv").write_text(self.STATUS_CSV, encoding="utf-8")
+        layer = {"type": "markers", "file": {"path": "punten.csv"}, "color_by": "status", "color_map": {"vervallen": "#1F77B4"}}
+
+        m, _, _ = build_map(_spec(layer), tmp_path)
+
+        html = m.get_standalone_html()
+        assert "#1f77b4" in html
+        assert "vervallen" not in html
+
+    def test_color_map_color_is_not_handed_out_twice(self, tmp_path: Path) -> None:
+        """
+        Scenario: color_map gives a value a color from the default palette, written in capitals.
+
+        Given: A CSV with two statuses and a color map that gives the second one the first palette color
+        When: A markers layer is colored by status
+        Then: The other status gets the next palette color
+        """
+        (tmp_path / "punten.csv").write_text(self.STATUS_CSV, encoding="utf-8")
+        layer = {"type": "markers", "file": {"path": "punten.csv"}, "color_by": "status", "color_map": {"gepland": "#1F77B4"}}
+
+        m, _, _ = build_map(_spec(layer), tmp_path)
+
+        html = m.get_standalone_html()
+        assert "#ff7f0e" in html
+        assert "#1f77b4" not in html
+
+    def test_color_by_an_empty_column_draws_the_markers_without_a_legend(self, tmp_path: Path) -> None:
+        """
+        Scenario: The color_by column has no value on any row.
+
+        Given: A CSV whose status column is empty
+        When: A markers layer is colored by status
+        Then: The markers are drawn and the summary says the column is empty
+        """
+        (tmp_path / "punten.csv").write_text("naam,lon,lat,status\nA,4.90,52.37,\nB,5.12,52.09,\n", encoding="utf-8")
+
+        _, summary, _ = build_map(_spec({"type": "markers", "file": {"path": "punten.csv"}, "color_by": "status"}), tmp_path)
+
+        assert summary == ["markers: 2 points; 'status' is empty, so all have the default color"]
 
     def test_color_by_refuses_a_column_that_is_not_a_category(self, tmp_path: Path) -> None:
         """
@@ -1286,14 +1367,33 @@ class TestRendering:
         When: The map is rendered with png set to true
         Then: The PNG sits next to the HTML and its bytes are returned
         """
-        with patch.object(Map, "to_image", return_value=b"\x89PNG\r\n\x1a\n" + b"\x00\x00\x00\x00IEND\xaeB`\x82"):
+        with patch.object(Map, "to_image", return_value=_png()):
             result = render_map(_spec(self.SPEC, png=True), tmp_path)
 
         assert result.png_path == tmp_path.resolve() / "map.png"
         assert result.png_bytes is not None
-        assert result.png_bytes.startswith(b"\x89PNG")
-        assert result.png_bytes.endswith(b"IEND\xaeB`\x82")
+        assert _png_chunks(result.png_bytes) == [(b"IHDR", _IHDR), (b"IDAT", _IDAT), (b"tEXt", b"Software\x00mapyta-mcp"), (b"IEND", b"")]
         assert result.png_path.read_bytes() == result.png_bytes
+
+    def test_a_leftover_temporary_file_is_not_written_through(self, tmp_path: Path) -> None:
+        """
+        Scenario: The folder holds a link with the name of a temporary file, pointing outside the working directory.
+
+        Given: A link named like the temporary file of the map, to a file elsewhere
+        When: The map is rendered
+        Then: The map is written and the file elsewhere is untouched
+        """
+        root = tmp_path / "project"
+        root.mkdir()
+        outside = tmp_path / "elsewhere.txt"
+        outside.write_text("keep me", encoding="utf-8")
+        (root / ".map.html.tmp").symlink_to(outside)
+
+        result = render_map(_spec(self.SPEC), root)
+
+        assert result.html_path.is_file()
+        assert outside.read_text(encoding="utf-8") == "keep me"
+        assert sorted(path.name for path in root.iterdir()) == [".map.html.tmp", "map.html"]
 
     def test_png_of_a_regenerated_map_is_replaced(self, tmp_path: Path) -> None:
         """
@@ -1303,12 +1403,13 @@ class TestRendering:
         When: The map is rendered again with png set to true
         Then: The PNG is replaced
         """
-        with patch.object(Map, "to_image", side_effect=[b"first", b"second"]):
+        with patch.object(Map, "to_image", side_effect=[_png(b"first"), _png(b"second")]):
             render_map(_spec(self.SPEC, png=True), tmp_path)
             result = render_map(_spec(self.SPEC, png=True), tmp_path)
 
         assert result.png_bytes is not None
-        assert result.png_bytes.startswith(b"second")
+        assert result.png_path is not None
+        assert _png_chunks(result.png_path.read_bytes())[1] == (b"IDAT", zlib.compress(b"second"))
         assert result.notes == []
 
     def test_existing_image_is_not_overwritten(self, tmp_path: Path) -> None:

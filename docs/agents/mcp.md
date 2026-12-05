@@ -209,7 +209,7 @@ separated by commas, semicolons or tabs, and in a semicolon or tab separated fil
 read as numbers.
 
 Markers read from a file can be colored by a category: `color_by` names the column, every value gets its own color and the map gets a
-legend. `color_map` picks the color of a value yourself.
+legend. The column can hold at most 12 different values; more than that is refused. `color_map` picks the color of a value yourself.
 
 The tables below are generated from the server's own schema.
 

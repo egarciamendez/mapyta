@@ -34,6 +34,7 @@ HIDDEN_LINE = re.compile(r"^.*# markdown-exec: hide[ \t]*\n", re.MULTILINE)
 # A block that is executed and shows only its output, as the generated reference tables on the MCP server page are
 OUTPUT_ONLY_BLOCK = re.compile(r'^```python exec="true"\n(?P<code>.*?)^```\n', re.MULTILINE | re.DOTALL)
 RELATIVE_LINK = re.compile(r"\]\((?![a-z][a-z0-9+.-]*:|#|/)([^)\s]+)\)")
+INLINE_CODE = re.compile(r"(`+)(?:(?!\1).)+\1")
 SNIPPET = re.compile(r'^--8<-- "(?P<path>[^"]+)"[ \t]*$', re.MULTILINE)
 
 
@@ -105,6 +106,18 @@ def nav_pages(entries: list[Any], section: str = "") -> list[tuple[str, str, str
     return pages
 
 
+def _rebase_line(line: str, base: str) -> str:
+    """Make the relative links of one line of Markdown absolute, leaving its inline code as it is."""
+    parts, end = [], 0
+    for code in [*INLINE_CODE.finditer(line), None]:
+        text = line[end : code.start() if code else len(line)]
+        parts.append(RELATIVE_LINK.sub(lambda match: f"]({urljoin(base, match.group(1))})", text))
+        if code:
+            parts.append(code.group())
+            end = code.end()
+    return "".join(parts)
+
+
 def absolute_links(text: str, page: str, site_url: str) -> str:
     """Make the relative links of a page absolute, so they still work once the page is part of one combined file.
 
@@ -120,13 +133,13 @@ def absolute_links(text: str, page: str, site_url: str) -> str:
     Returns
     -------
     str
-        The Markdown with every relative link outside a code block pointing at its page on the site.
+        The Markdown with every relative link outside a code block or inline code pointing at its page on the site.
     """
     lines, in_code = [], False
     for line in text.split("\n"):
         if line.lstrip().startswith("```"):
             in_code = not in_code
-        lines.append(line if in_code else RELATIVE_LINK.sub(lambda match: f"]({urljoin(site_url + page, match.group(1))})", line))
+        lines.append(line if in_code else _rebase_line(line, site_url + page))
     return "\n".join(lines)
 
 

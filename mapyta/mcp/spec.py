@@ -84,7 +84,7 @@ class MarkersLayer(_Layer):
     color_column: str | None = Field(default=None, description="File only: column with a CSS color per marker.")
     color_by: str | None = Field(
         default=None,
-        description="File only: column with a category per marker, e.g. a status. Each value gets its own color and the map gets a legend.",
+        description="File only: column with a category per marker, e.g. a status. Each of at most 12 values gets a color, with a legend.",
     )
     color_map: dict[str, str] | None = Field(
         default=None,

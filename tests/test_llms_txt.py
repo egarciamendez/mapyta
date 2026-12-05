@@ -133,6 +133,15 @@ def test_absolute_links_rebases_relative_links_outside_code() -> None:
     assert "a[0](b.md)" in result
 
 
+def test_absolute_links_leaves_inline_code_alone() -> None:
+    """Test that link syntax shown as inline code is not rewritten, while a real link on the same line is."""
+    line = "Write `[links](url)` or ``[a](b.md)``, see [formatting](text.md)."
+
+    result = SCRIPT.absolute_links(line, "tutorial/geometries.md", "https://docs.example/mapyta/")
+
+    assert result == "Write `[links](url)` or ``[a](b.md)``, see [formatting](https://docs.example/mapyta/tutorial/text.md)."
+
+
 def test_llms_full_txt_has_no_relative_links(site: Path) -> None:
     """Test that the links of the tutorial pages still resolve from the combined file."""
     text = (site / "llms-full.txt").read_text(encoding="utf-8")

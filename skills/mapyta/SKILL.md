@@ -54,7 +54,7 @@ Without a `center`, the map fits its data.
    `cluster=ClusterStyle()`.
 7. **Feature groups are stateful.** After `create_feature_group("Name")`, every `add_*` call that draws data lands in that group until the
    next `create_feature_group`, `set_feature_group` or `reset_target()`; basemaps from `add_tile_layer` always go on the map itself. Call
-   `add_layer_control()` once, at the end.
+   `reset_target()` before `add_timestamped_geojson`, which cannot be drawn inside a group. Call `add_layer_control()` once, at the end.
 8. **PNG export needs the `export` extra and a browser.** Prefer `to_html` unless an image was asked for.
 9. **Do not reach for Folium first.** `m.folium_map` is the escape hatch for what Mapyta does not offer, not the starting point.
 
