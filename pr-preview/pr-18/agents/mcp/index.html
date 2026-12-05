@@ -2629,7 +2629,7 @@ mapyta-mcp<span class="w"> </span>--root<span class="w"> </span>/path/to/your/fo
 <p>Without it the server still writes the HTML map and says that no image was made.</p>
 <h2 id="the-working-directory">The working directory</h2>
 <p>The server reads data files from one folder and writes maps into that same folder, and nowhere else. A path that leaves it is refused, and
-an existing file is only overwritten when it is itself a map.</p>
+an existing file is only overwritten when it is a map this server made earlier.</p>
 <p>The folder is, in this order: the <code>--root</code> argument, the <code>MAPYTA_MCP_ROOT</code> environment variable, or the directory the client starts the
 server in, which for coding agents and editors is your project.</p>
 <p>The server fetches nothing from the internet. The map it writes loads its background tiles in the browser, as every Mapyta map does.</p>
@@ -2692,7 +2692,7 @@ how an agent notices swapped coordinates or a wrong CRS without having to look a
             &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no&quot; /&gt;
             &lt;style&gt;
-                #map_c07c3ddf4e7c227a147425ded8f77ed5 {
+                #map_3322b7ced1bcd1d921353b5298f721f6 {
                     position: relative;
                     width: 100.0%;
                     height: 100.0%;
@@ -2731,16 +2731,16 @@ how an agent notices swapped coordinates or a wrong CRS without having to look a
 &lt;body&gt;
     
     &lt;div style=&quot;position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:1000;background:rgba(255,255,255,0.9);padding:8px 20px;border-radius:6px;font-family:Arial,sans-serif;font-size:16px;font-weight:bold;box-shadow:0 2px 6px rgba(0,0,0,0.3);pointer-events:none;&quot;&gt;Utrecht&lt;/div&gt;
-    &lt;style&gt;.legend_6a98345bbc5d420{display:flex;flex-direction:row;align-items:center;margin-top:4px;}.legend_6a98345bbc5d420s{width:14px;height:14px;flex:none;border-radius:2px;border:1px solid rgba(0,0,0,0.25);margin-right:8px;}&lt;/style&gt;&lt;div style=&quot;position:fixed;bottom:10px;right:10px;z-index:1000;background:rgba(255,255,255,0.92);padding:8px 12px;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,0.3);font-family:Arial,sans-serif;font-size:12px;color:#333;pointer-events:none;&quot;&gt;&lt;div class=&quot;legend_6a98345bbc5d420&quot;&gt;&lt;span class=&quot;legend_6a98345bbc5d420s&quot; style=&quot;background:#e74c3c;&quot;&gt;&lt;/span&gt;Walk&lt;/div&gt;&lt;div class=&quot;legend_6a98345bbc5d420&quot;&gt;&lt;span class=&quot;legend_6a98345bbc5d420s&quot; style=&quot;background:#2ecc71;&quot;&gt;&lt;/span&gt;Park&lt;/div&gt;&lt;/div&gt;
+    &lt;style&gt;.legend_ff1b7bf269414a1{display:flex;flex-direction:row;align-items:center;margin-top:4px;}.legend_ff1b7bf269414a1s{width:14px;height:14px;flex:none;border-radius:2px;border:1px solid rgba(0,0,0,0.25);margin-right:8px;}&lt;/style&gt;&lt;div style=&quot;position:fixed;bottom:10px;right:10px;z-index:1000;background:rgba(255,255,255,0.92);padding:8px 12px;border-radius:6px;box-shadow:0 2px 6px rgba(0,0,0,0.3);font-family:Arial,sans-serif;font-size:12px;color:#333;pointer-events:none;&quot;&gt;&lt;div class=&quot;legend_ff1b7bf269414a1&quot;&gt;&lt;span class=&quot;legend_ff1b7bf269414a1s&quot; style=&quot;background:#e74c3c;&quot;&gt;&lt;/span&gt;Walk&lt;/div&gt;&lt;div class=&quot;legend_ff1b7bf269414a1&quot;&gt;&lt;span class=&quot;legend_ff1b7bf269414a1s&quot; style=&quot;background:#2ecc71;&quot;&gt;&lt;/span&gt;Park&lt;/div&gt;&lt;/div&gt;
     
-            &lt;div class=&quot;folium-map&quot; id=&quot;map_c07c3ddf4e7c227a147425ded8f77ed5&quot; &gt;&lt;/div&gt;
+            &lt;div class=&quot;folium-map&quot; id=&quot;map_3322b7ced1bcd1d921353b5298f721f6&quot; &gt;&lt;/div&gt;
         
 &lt;/body&gt;
 &lt;script&gt;
     
     
-            var map_c07c3ddf4e7c227a147425ded8f77ed5 = L.map(
-                &quot;map_c07c3ddf4e7c227a147425ded8f77ed5&quot;,
+            var map_3322b7ced1bcd1d921353b5298f721f6 = L.map(
+                &quot;map_3322b7ced1bcd1d921353b5298f721f6&quot;,
                 {
                     center: [0.0, 0.0],
                     crs: L.CRS.EPSG3857,
@@ -2752,13 +2752,13 @@ how an agent notices swapped coordinates or a wrong CRS without having to look a
 
                 }
             );
-            L.control.scale().addTo(map_c07c3ddf4e7c227a147425ded8f77ed5);
+            L.control.scale().addTo(map_3322b7ced1bcd1d921353b5298f721f6);
 
             
 
         
     
-            var tile_layer_26c49749fe0d369af75435948120ebf0 = L.tileLayer(
+            var tile_layer_da388f121e93929ff3b23a84606e94a6 = L.tileLayer(
                 &quot;https://tile.openstreetmap.org/{z}/{x}/{y}.png&quot;,
                 {
   &quot;minZoom&quot;: 0,
@@ -2775,10 +2775,10 @@ how an agent notices swapped coordinates or a wrong CRS without having to look a
             );
         
     
-            tile_layer_26c49749fe0d369af75435948120ebf0.addTo(map_c07c3ddf4e7c227a147425ded8f77ed5);
+            tile_layer_da388f121e93929ff3b23a84606e94a6.addTo(map_3322b7ced1bcd1d921353b5298f721f6);
         
     
-            var mouse_position_f6eb037d982fd2fb9c2aa55323c950ab = new L.Control.MousePosition(
+            var mouse_position_09118676dd48f6ed9413373a92a02709 = new L.Control.MousePosition(
                 {
   &quot;position&quot;: &quot;bottomleft&quot;,
   &quot;separator&quot;: &quot; | &quot;,
@@ -2788,20 +2788,20 @@ how an agent notices swapped coordinates or a wrong CRS without having to look a
   &quot;prefix&quot;: &quot;&quot;,
 }
             );
-            mouse_position_f6eb037d982fd2fb9c2aa55323c950ab.options[&quot;latFormatter&quot;] =
+            mouse_position_09118676dd48f6ed9413373a92a02709.options[&quot;latFormatter&quot;] =
                 undefined;
-            mouse_position_f6eb037d982fd2fb9c2aa55323c950ab.options[&quot;lngFormatter&quot;] =
+            mouse_position_09118676dd48f6ed9413373a92a02709.options[&quot;lngFormatter&quot;] =
                 undefined;
-            map_c07c3ddf4e7c227a147425ded8f77ed5.addControl(mouse_position_f6eb037d982fd2fb9c2aa55323c950ab);
+            map_3322b7ced1bcd1d921353b5298f721f6.addControl(mouse_position_09118676dd48f6ed9413373a92a02709);
         
     
-            var feature_group_a76e35fec79029045fb38d9354e24e9b = L.featureGroup(
+            var feature_group_69b226266f8f88711e9266eecd00fcbc = L.featureGroup(
                 {
 }
             );
         
     
-        function geo_json_7372f4154fcbb63c1fa688aba1385500_pointToLayer(feature, latlng) {
+        function geo_json_d114c82ea199fe37647e9f4993c12cdc_pointToLayer(feature, latlng) {
             var opts = {
 };
             
@@ -2814,48 +2814,48 @@ how an agent notices swapped coordinates or a wrong CRS without having to look a
             return new L.Marker(latlng, opts)
         }
 
-        function geo_json_7372f4154fcbb63c1fa688aba1385500_onEachFeature(feature, layer) {
+        function geo_json_d114c82ea199fe37647e9f4993c12cdc_onEachFeature(feature, layer) {
             (function(feature, layer) { var p = feature.properties; var color = p.color ? &#x27;;color:&#x27; + p.color : &#x27;&#x27;; var caption = p.caption ? &quot;&lt;div style=\&quot;font-size:12px;font-family:Arial, sans-serif;color:#333333;font-weight:bold;background-color:transparent;border:none;padding:2px 6px;white-space:nowrap;text-align:center;position:absolute;left:50%;top:18px;transform:translateX(-50%)\&quot;&gt;&quot; + p.caption + &#x27;&lt;/div&gt;&#x27; : &#x27;&#x27;; layer.setIcon(L.divIcon({html: &quot;&lt;div style=\&quot;position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;overflow:visible;line-height:1;\&quot;&gt;&quot; + &quot;&lt;div style=\&quot;font-size:16px;color:black;text-align:center;line-height:1&quot; + color + &quot;\&quot;&gt;\ud83c\udfdb\ufe0f&lt;/div&gt;&quot; + caption + &#x27;&lt;/div&gt;&#x27;, iconSize: [26, 26], iconAnchor: [13, 13], className: &#x27;empty&#x27;})); if (p.tooltip) { layer.bindTooltip(&quot;&lt;div&gt;&quot; + p.tooltip + &#x27;&lt;/div&gt;&#x27;, {sticky: true}); } if (p.popup) { layer.bindPopup(p.popup, {maxWidth: 300}); }})(feature, layer);
 
             layer.on({
             });
         };
-        var geo_json_7372f4154fcbb63c1fa688aba1385500 = L.geoJson(null, {
-                onEachFeature: geo_json_7372f4154fcbb63c1fa688aba1385500_onEachFeature,
+        var geo_json_d114c82ea199fe37647e9f4993c12cdc = L.geoJson(null, {
+                onEachFeature: geo_json_d114c82ea199fe37647e9f4993c12cdc_onEachFeature,
             
-                pointToLayer: geo_json_7372f4154fcbb63c1fa688aba1385500_pointToLayer,
+                pointToLayer: geo_json_d114c82ea199fe37647e9f4993c12cdc_pointToLayer,
             ...{
 }
         });
 
-        function geo_json_7372f4154fcbb63c1fa688aba1385500_add (data) {
-            geo_json_7372f4154fcbb63c1fa688aba1385500
+        function geo_json_d114c82ea199fe37647e9f4993c12cdc_add (data) {
+            geo_json_d114c82ea199fe37647e9f4993c12cdc
                 .addData(data);
         }
-            geo_json_7372f4154fcbb63c1fa688aba1385500_add({&quot;features&quot;: [{&quot;geometry&quot;: {&quot;coordinates&quot;: [5.1178, 52.0865], &quot;type&quot;: &quot;Point&quot;}, &quot;properties&quot;: {&quot;caption&quot;: &quot;Centraal Museum&quot;, &quot;tooltip&quot;: &quot;\u003cstrong\u003eCentraal Museum\u003c/strong\u003e&quot;}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;geometry&quot;: {&quot;coordinates&quot;: [5.1197, 52.082], &quot;type&quot;: &quot;Point&quot;}, &quot;properties&quot;: {&quot;caption&quot;: &quot;Spoorwegmuseum&quot;, &quot;tooltip&quot;: &quot;\u003cstrong\u003eSpoorwegmuseum\u003c/strong\u003e&quot;}, &quot;type&quot;: &quot;Feature&quot;}], &quot;type&quot;: &quot;FeatureCollection&quot;});
-        geo_json_7372f4154fcbb63c1fa688aba1385500.setStyle(function(feature) {return feature.properties.style;});
+            geo_json_d114c82ea199fe37647e9f4993c12cdc_add({&quot;features&quot;: [{&quot;geometry&quot;: {&quot;coordinates&quot;: [5.1178, 52.0865], &quot;type&quot;: &quot;Point&quot;}, &quot;properties&quot;: {&quot;caption&quot;: &quot;Centraal Museum&quot;, &quot;tooltip&quot;: &quot;\u003cstrong\u003eCentraal Museum\u003c/strong\u003e&quot;}, &quot;type&quot;: &quot;Feature&quot;}, {&quot;geometry&quot;: {&quot;coordinates&quot;: [5.1197, 52.082], &quot;type&quot;: &quot;Point&quot;}, &quot;properties&quot;: {&quot;caption&quot;: &quot;Spoorwegmuseum&quot;, &quot;tooltip&quot;: &quot;\u003cstrong\u003eSpoorwegmuseum\u003c/strong\u003e&quot;}, &quot;type&quot;: &quot;Feature&quot;}], &quot;type&quot;: &quot;FeatureCollection&quot;});
+        geo_json_d114c82ea199fe37647e9f4993c12cdc.setStyle(function(feature) {return feature.properties.style;});
 
         
     
-            geo_json_7372f4154fcbb63c1fa688aba1385500.addTo(feature_group_a76e35fec79029045fb38d9354e24e9b);
+            geo_json_d114c82ea199fe37647e9f4993c12cdc.addTo(feature_group_69b226266f8f88711e9266eecd00fcbc);
         
     
-            feature_group_a76e35fec79029045fb38d9354e24e9b.addTo(map_c07c3ddf4e7c227a147425ded8f77ed5);
+            feature_group_69b226266f8f88711e9266eecd00fcbc.addTo(map_3322b7ced1bcd1d921353b5298f721f6);
         
     
-            var feature_group_fa8720864c6976185bb88e27dccf9310 = L.featureGroup(
+            var feature_group_ec9837fff10f90a77a0b2799f8487abd = L.featureGroup(
                 {
 }
             );
         
     
-            var poly_line_13997e405c6c6aba11bad9e95fb0701e = L.polyline(
+            var poly_line_656595c1155a790425c37533eae1f78d = L.polyline(
                 [[52.0865, 5.1178], [52.0908, 5.1213], [52.082, 5.1197]],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;#e74c3c&quot;, &quot;dashArray&quot;: &quot;6 8&quot;, &quot;dashOffset&quot;: null, &quot;fill&quot;: false, &quot;fillColor&quot;: &quot;#e74c3c&quot;, &quot;fillOpacity&quot;: 0.2, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;noClip&quot;: false, &quot;opacity&quot;: 1.0, &quot;smoothFactor&quot;: 1.0, &quot;stroke&quot;: true, &quot;weight&quot;: 4.0}
-            ).addTo(feature_group_fa8720864c6976185bb88e27dccf9310);
+            ).addTo(feature_group_ec9837fff10f90a77a0b2799f8487abd);
         
     
-            poly_line_13997e405c6c6aba11bad9e95fb0701e.bindTooltip(
+            poly_line_656595c1155a790425c37533eae1f78d.bindTooltip(
                 `&lt;div&gt;
                      A short walk
                  &lt;/div&gt;`,
@@ -2865,16 +2865,16 @@ how an agent notices swapped coordinates or a wrong CRS without having to look a
             );
         
     
-            feature_group_fa8720864c6976185bb88e27dccf9310.addTo(map_c07c3ddf4e7c227a147425ded8f77ed5);
+            feature_group_ec9837fff10f90a77a0b2799f8487abd.addTo(map_3322b7ced1bcd1d921353b5298f721f6);
         
     
-            var polygon_419ba20988bded79859259be64c72ade = L.polygon(
+            var polygon_b4badb0565de60722f5eb0a13684d9c4 = L.polygon(
                 [[[52.088378624802786, 5.128946654321714], [52.08839126323751, 5.13478290709396], [52.091537046996976, 5.134765158875854], [52.091524407409494, 5.128928495485579], [52.088378624802786, 5.128946654321714]]],
                 {&quot;bubblingMouseEvents&quot;: true, &quot;color&quot;: &quot;#27ae60&quot;, &quot;dashArray&quot;: null, &quot;dashOffset&quot;: null, &quot;fill&quot;: true, &quot;fillColor&quot;: &quot;#2ecc71&quot;, &quot;fillOpacity&quot;: 0.25, &quot;fillRule&quot;: &quot;evenodd&quot;, &quot;lineCap&quot;: &quot;round&quot;, &quot;lineJoin&quot;: &quot;round&quot;, &quot;noClip&quot;: false, &quot;opacity&quot;: 1.0, &quot;smoothFactor&quot;: 1.0, &quot;stroke&quot;: true, &quot;weight&quot;: 2.0}
-            ).addTo(map_c07c3ddf4e7c227a147425ded8f77ed5);
+            ).addTo(map_3322b7ced1bcd1d921353b5298f721f6);
         
     
-            polygon_419ba20988bded79859259be64c72ade.bindTooltip(
+            polygon_b4badb0565de60722f5eb0a13684d9c4.bindTooltip(
                 `&lt;div&gt;
                      Wilhelminapark
                  &lt;/div&gt;`,
@@ -2884,28 +2884,28 @@ how an agent notices swapped coordinates or a wrong CRS without having to look a
             );
         
     
-            var layer_control_615da57a3511745296cb4bc302ebf103_layers = {
+            var layer_control_07d0945672d03e06851e5c6d37159883_layers = {
                 base_layers : {
-                    &quot;OpenStreetMap&quot; : tile_layer_26c49749fe0d369af75435948120ebf0,
+                    &quot;OpenStreetMap&quot; : tile_layer_da388f121e93929ff3b23a84606e94a6,
                 },
                 overlays :  {
-                    &quot;Museums&quot; : feature_group_a76e35fec79029045fb38d9354e24e9b,
-                    &quot;Walk&quot; : feature_group_fa8720864c6976185bb88e27dccf9310,
+                    &quot;Museums&quot; : feature_group_69b226266f8f88711e9266eecd00fcbc,
+                    &quot;Walk&quot; : feature_group_ec9837fff10f90a77a0b2799f8487abd,
                 },
             };
-            let layer_control_615da57a3511745296cb4bc302ebf103 = L.control.layers(
-                layer_control_615da57a3511745296cb4bc302ebf103_layers.base_layers,
-                layer_control_615da57a3511745296cb4bc302ebf103_layers.overlays,
+            let layer_control_07d0945672d03e06851e5c6d37159883 = L.control.layers(
+                layer_control_07d0945672d03e06851e5c6d37159883_layers.base_layers,
+                layer_control_07d0945672d03e06851e5c6d37159883_layers.overlays,
                 {
   &quot;position&quot;: &quot;topright&quot;,
   &quot;collapsed&quot;: true,
   &quot;autoZIndex&quot;: true,
 }
-            ).addTo(map_c07c3ddf4e7c227a147425ded8f77ed5);
+            ).addTo(map_3322b7ced1bcd1d921353b5298f721f6);
 
         
     
-            map_c07c3ddf4e7c227a147425ded8f77ed5.fitBounds(
+            map_3322b7ced1bcd1d921353b5298f721f6.fitBounds(
                 [[52.082, 5.1178], [52.0865, 5.1197], [52.082, 5.1178], [52.0908, 5.1213], [52.088378624802786, 5.128928495485579], [52.091537046996976, 5.13478290709396]],
                 {}
             );
@@ -2958,7 +2958,7 @@ how an agent notices swapped coordinates or a wrong CRS without having to look a
 <p>Coordinates are always <code>x</code> before <code>y</code>: longitude then latitude, or easting then northing. Dutch RD New (EPSG:28992) is detected
 automatically; any other CRS is named in <code>source_crs</code>. Tooltips and popups accept Markdown.</p>
 <p>Small data goes inline. Larger data is passed as a file, so it never has to pass through the model: GeoJSON, CSV (with <code>x</code>/<code>y</code>,
-<code>lon</code>/<code>lat</code> or WKT columns), GeoPackage, Shapefile and other vector formats are read, in whatever CRS they are stored. CSV files may be
+<code>lon</code>/<code>lat</code> or WKT columns), GeoPackage, Shapefile, FlatGeobuf, KML, GPX and GML are read, in whatever CRS they are stored. CSV files may be
 separated by commas, semicolons or tabs, and numbers written with a decimal comma (<code>155000,5</code>) are read as numbers.</p>
 <p>The tables below are generated from the server's own schema.</p>
 <p><h4 id="exec-2--the-map">The map</h4>
@@ -3375,7 +3375,7 @@ separated by commas, semicolons or tabs, and numbers written with a decimal comm
 <tr>
 <td><code>path</code> <em>(required)</em></td>
 <td><code>str</code></td>
-<td>File path, relative to the server's working directory. GeoJSON, CSV, GeoPackage, Shapefile or another vector file.</td>
+<td>File path, relative to the server's working directory. GeoJSON, CSV, GeoPackage, Shapefile, FlatGeobuf, KML, GPX or GML.</td>
 </tr>
 <tr>
 <td><code>x_column</code></td>

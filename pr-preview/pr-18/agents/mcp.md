@@ -115,7 +115,7 @@ Without it the server still writes the HTML map and says that no image was made.
 ## The working directory
 
 The server reads data files from one folder and writes maps into that same folder, and nowhere else. A path that leaves it is refused, and
-an existing file is only overwritten when it is itself a map.
+an existing file is only overwritten when it is a map this server made earlier.
 
 The folder is, in this order: the `--root` argument, the `MAPYTA_MCP_ROOT` environment variable, or the directory the client starts the
 server in, which for coding agents and editors is your project.
@@ -192,47 +192,198 @@ Coordinates are always `x` before `y`: longitude then latitude, or easting then 
 automatically; any other CRS is named in `source_crs`. Tooltips and popups accept Markdown.
 
 Small data goes inline. Larger data is passed as a file, so it never has to pass through the model: GeoJSON, CSV (with `x`/`y`,
-`lon`/`lat` or WKT columns), GeoPackage, Shapefile and other vector formats are read, in whatever CRS they are stored. CSV files may be
+`lon`/`lat` or WKT columns), GeoPackage, Shapefile, FlatGeobuf, KML, GPX and GML are read, in whatever CRS they are stored. CSV files may be
 separated by commas, semicolons or tabs, and numbers written with a decimal comma (`155000,5`) are read as numbers.
 
 The tables below are generated from the server's own schema.
 
-```python
-from typing import get_args
+#### The map
 
-from mapyta.mcp import spec
+| Field | Type | Description |
+|-------|------|-------------|
+| `layers` *(required)* | `list of layers` | What to draw, bottom layer first. |
+| `title` | `str \| None` | Title shown at the top of the map. |
+| `output` | `str` | HTML file to write, relative to the server's working directory. |
+| `png` | `bool` | Also render a PNG and return it as an image. Needs the 'export' extra and Chrome. |
+| `basemap` | `basemap key, or a list of them` | Background map. A list gives the reader a choice. See list_map_options. |
+| `source_crs` | `str \| None` | CRS of all inline coordinates, e.g. 'EPSG:28992'. When omitted, Dutch RD New is detected and anything else is read as WGS84. |
+| `center` | `Center \| None` | Map center. The map fits its data when omitted. |
+| `zoom` | `int \| None` | Initial zoom level. Only used together with center. |
+| `legend` | `Legend \| None` | A legend of named colors, for the colors of markers and shapes. |
+| `layer_control` | `bool \| None` | Show the layer toggle. On by default when the map has groups or several basemaps. |
+| `fullscreen` | `bool` | Add a fullscreen button. |
+| `minimap` | `bool` | Add an overview inset. |
+| `measure_control` | `bool` | Add a distance and area measuring tool. |
+| `home_button` | `bool` | Add a button that returns to the opening view. |
 
+#### Layer `markers`
 
-def describe(name: str, annotation: object) -> str:
-    if name == "layers":
-        return "list of layers"
-    if name == "basemap":
-        return "basemap key, or a list of them"
-    text = str(annotation).replace("typing.", "").replace("mapyta.mcp.spec.", "").replace("NoneType", "None")
-    return text.replace("<class '", "").replace("'>", "").replace("|", "\\|")
+Markers, given inline or read from a file with point geometries. Selected with `"type": "markers"`.
 
+| Field | Type | Description |
+|-------|------|-------------|
+| `group` | `str \| None` | Name of a toggleable group. Layers that share a group are switched on and off together in the layer control. |
+| `points` | `list[MarkerPoint] \| None` | Inline markers. Use this or 'file'. |
+| `file` | `FileSource \| None` | Read the markers from a file. Use this or 'points'. |
+| `crs` | `str \| None` | CRS of the inline points. Defaults to the map's source_crs. |
+| `caption_column` | `str \| None` | File only: column shown below each marker. |
+| `tooltip_column` | `str \| None` | File only: column shown on hover. |
+| `popup_column` | `str \| None` | File only: column shown on click. |
+| `color_column` | `str \| None` | File only: column with a CSS color per marker. |
+| `marker` | `str \| None` | Symbol for every marker: an emoji ('📍'), a Font Awesome name ('fa-house') or a Glyphicon name ('home'). |
+| `cluster` | `bool` | Group nearby markers into bubbles. Turn on above a few thousand markers. |
+| `name` | `str \| None` | Layer name in the layer control. |
 
-def table(model: type) -> str:
-    rows = ["| Field | Type | Description |", "|-------|------|-------------|"]
-    for name, info in model.model_fields.items():
-        if name == "type":
-            continue
-        required = " *(required)*" if info.is_required() else ""
-        rows.append(f"| `{name}`{required} | `{describe(name, info.annotation)}` | {info.description or ''} |")
-    return "\n".join(rows)
+#### Layer `shapes`
 
+Hand-written lines and polygons, each with its own text and style. Selected with `"type": "shapes"`.
 
-print("#### The map\n")
-print(table(spec.MapSpec))
-for layer in get_args(get_args(spec.Layer)[0]):
-    kind = get_args(layer.model_fields["type"].annotation)[0]
-    print(f"\n#### Layer `{kind}`\n\n{layer.__doc__} Selected with `\"type\": \"{kind}\"`.\n")
-    print(table(layer))
-print("\n#### Shared objects")
-for model in (spec.FileSource, spec.MarkerPoint, spec.Shape, spec.Label, spec.Stroke, spec.Fill, spec.Legend, spec.LegendEntry, spec.Center):
-    print(f"\n**`{model.__name__}`**: {model.__doc__}\n")
-    print(table(model))
-```
+| Field | Type | Description |
+|-------|------|-------------|
+| `group` | `str \| None` | Name of a toggleable group. Layers that share a group are switched on and off together in the layer control. |
+| `shapes` *(required)* | `list[Shape]` | The geometries to draw. |
+| `crs` | `str \| None` | CRS of the WKT coordinates. Defaults to the map's source_crs. |
+| `stroke` | `Stroke \| None` | Stroke for every shape without its own. |
+| `fill` | `Fill \| None` | Fill for every polygon without its own. |
+
+#### Layer `geojson`
+
+A dataset drawn in one style, with property values on hover. Selected with `"type": "geojson"`.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `group` | `str \| None` | Name of a toggleable group. Layers that share a group are switched on and off together in the layer control. |
+| `data` | `dict[str, Any] \| None` | Inline GeoJSON: a FeatureCollection, a Feature or a bare geometry. |
+| `file` | `FileSource \| None` | Read the features from a file instead of passing them inline. |
+| `crs` | `str \| None` | CRS of the inline coordinates. Defaults to the map's source_crs. |
+| `hover_fields` | `list[str] \| None` | Property names shown on hover. |
+| `stroke` | `Stroke \| None` | Line and border style of every feature. |
+| `fill` | `Fill \| None` | Fill of every polygon. |
+
+#### Layer `choropleth`
+
+Polygons colored by the value of one property, with a legend. Selected with `"type": "choropleth"`.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `group` | `str \| None` | Name of a toggleable group. Layers that share a group are switched on and off together in the layer control. |
+| `data` | `dict[str, Any] \| None` | Inline GeoJSON: a FeatureCollection, a Feature or a bare geometry. |
+| `file` | `FileSource \| None` | Read the features from a file instead of passing them inline. |
+| `crs` | `str \| None` | CRS of the inline coordinates. Defaults to the map's source_crs. |
+| `value_column` *(required)* | `str` | Property that decides the color. Numbers give a color scale, strings give a color per category. |
+| `legend_name` | `str \| None` | Legend title. Defaults to value_column. |
+| `palette` | `str \| list[str] \| None` | Palette name (see list_map_options) or a list of CSS colors from low to high. Defaults to yellow-red. |
+| `categorical` | `bool \| None` | Force categories (true) or a numeric scale (false). Detected when omitted. |
+| `vmin` | `float \| None` | Lower end of the numeric color scale. |
+| `vmax` | `float \| None` | Upper end of the numeric color scale. |
+| `fill_opacity` | `float` | Opacity of the colored areas. |
+| `hover_fields` | `list[str] \| None` | Property names shown on hover. |
+
+#### Layer `heatmap`
+
+Point density as a heatmap. Selected with `"type": "heatmap"`.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `group` | `str \| None` | Name of a toggleable group. Layers that share a group are switched on and off together in the layer control. |
+| `points` | `list[list[float]] \| None` | Inline points as [x, y] or [x, y, intensity]; a point without an intensity counts as 1. Use this or 'file'. |
+| `file` | `FileSource \| None` | Read the points from a file. Use this or 'points'. |
+| `crs` | `str \| None` | CRS of the inline points. Defaults to the map's source_crs. |
+| `intensity_column` | `str \| None` | File only: numeric column that weighs each point. |
+| `radius` | `int` | Radius of each point in pixels. |
+| `blur` | `int` | Blur in pixels. |
+| `min_opacity` | `float` | Opacity where the density is lowest. |
+| `name` | `str \| None` | Layer name in the layer control. |
+
+#### Layer `labels`
+
+Text placed on the map without a marker. Selected with `"type": "labels"`.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `group` | `str \| None` | Name of a toggleable group. Layers that share a group are switched on and off together in the layer control. |
+| `labels` *(required)* | `list[Label]` | The texts to place. |
+| `crs` | `str \| None` | CRS of the label positions. Defaults to the map's source_crs. |
+| `css` | `dict[str, str] \| None` | CSS overrides, e.g. {'font-size': '14px', 'color': '#c0392b'}. |
+
+#### Shared objects
+
+**`FileSource`**: A data file inside the server's working directory.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `path` *(required)* | `str` | File path, relative to the server's working directory. GeoJSON, CSV, GeoPackage, Shapefile, FlatGeobuf, KML, GPX or GML. |
+| `x_column` | `str \| None` | CSV only: column with x / longitude. Detected from common names when omitted. |
+| `y_column` | `str \| None` | CSV only: column with y / latitude. Detected from common names when omitted. |
+| `wkt_column` | `str \| None` | CSV only: column with WKT geometries, used instead of x and y columns. |
+| `crs` | `str \| None` | CRS of the coordinates, e.g. 'EPSG:28992'. Overrides the CRS stored in the file. |
+
+**`MarkerPoint`**: One marker.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `x` *(required)* | `float` | Longitude, or easting in the source CRS. |
+| `y` *(required)* | `float` | Latitude, or northing in the source CRS. |
+| `caption` | `str \| None` | Short text shown below the marker. |
+| `tooltip` | `str \| None` | Hover text. Markdown is supported. |
+| `popup` | `str \| None` | Click text. Markdown is supported. |
+| `color` | `str \| None` | CSS color of the marker symbol. |
+
+**`Shape`**: One line, polygon or other geometry.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `wkt` *(required)* | `str` | Geometry as WKT, e.g. 'LINESTRING (4.9 52.37, 5.12 52.09)' or 'POLYGON ((...))'. |
+| `tooltip` | `str \| None` | Hover text. Markdown is supported. |
+| `popup` | `str \| None` | Click text. Markdown is supported. |
+| `stroke` | `Stroke \| None` | Overrides the layer's stroke for this shape. |
+| `fill` | `Fill \| None` | Overrides the layer's fill for this shape. |
+
+**`Label`**: One text label.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `x` *(required)* | `float` | Longitude, or easting in the source CRS. |
+| `y` *(required)* | `float` | Latitude, or northing in the source CRS. |
+| `text` *(required)* | `str` | The text to show. |
+
+**`Stroke`**: Line and border style.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `color` | `str` | CSS color. |
+| `weight` | `float` | Width in pixels. |
+| `opacity` | `float` | From 0 (invisible) to 1 (solid). |
+| `dash_array` | `str \| None` | SVG dash pattern, e.g. '5 10'. |
+
+**`Fill`**: Polygon fill style.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `color` | `str` | CSS color. |
+| `opacity` | `float` | From 0 (invisible) to 1 (solid). |
+
+**`Legend`**: A legend of named colors. A choropleth draws its own legend; this is for the colors of markers and shapes.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `entries` *(required)* | `list[LegendEntry]` | The swatches, top to bottom. |
+| `title` | `str \| None` | Heading of the legend. |
+| `position` | `Literal['topleft', 'topright', 'bottomleft', 'bottomright']` | Corner of the map. |
+
+**`LegendEntry`**: One swatch of a legend.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `color` *(required)* | `str` | CSS color. |
+| `label` *(required)* | `str` | What the color stands for. |
+
+**`Center`**: Map center in WGS84.
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `lat` *(required)* | `float` | Latitude. |
+| `lon` *(required)* | `float` | Longitude. |
 
 ## Configuration
 

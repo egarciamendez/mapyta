@@ -2323,11 +2323,13 @@ pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"mapy
 <span class="n">m</span><span class="o">.</span><span class="n">add_polygon</span><span class="p">(</span><span class="n">Polygon</span><span class="p">([(</span><span class="mf">5.11</span><span class="p">,</span> <span class="mf">52.08</span><span class="p">),</span> <span class="p">(</span><span class="mf">5.13</span><span class="p">,</span> <span class="mf">52.08</span><span class="p">),</span> <span class="p">(</span><span class="mf">5.13</span><span class="p">,</span> <span class="mf">52.10</span><span class="p">),</span> <span class="p">(</span><span class="mf">5.11</span><span class="p">,</span> <span class="mf">52.10</span><span class="p">)]),</span> <span class="n">fill</span><span class="o">=</span><span class="p">{</span><span class="s2">"color"</span><span class="p">:</span> <span class="s2">"#2ecc71"</span><span class="p">,</span> <span class="s2">"opacity"</span><span class="p">:</span> <span class="mf">0.2</span><span class="p">})</span>
 <span class="n">m</span><span class="o">.</span><span class="n">to_html</span><span class="p">(</span><span class="s2">"utrecht.html"</span><span class="p">)</span>
 </code></pre></div>
-<p>Every <code>add_*</code> method returns the map, so calls can be chained. Without a <code>center</code>, the map fits its data.</p>
+<p>Every <code>add_*</code> method returns the map, so calls can be chained; the one exception is <code>add_colorbar</code>, which returns the color scale.
+Without a <code>center</code>, the map fits its data.</p>
 <h2 id="rules-that-prevent-the-usual-mistakes">Rules that prevent the usual mistakes</h2>
 <ol>
 <li><strong>Coordinates are <code>(x, y)</code>: longitude first, then latitude.</strong> <code>Point(5.12, 52.09)</code> is Utrecht; <code>Point(52.09, 5.12)</code> is in the Indian Ocean.
-   The only exceptions take <code>(lat, lon)</code> tuples and say so: <code>Map(center=(lat, lon))</code> and the tuple form of <code>add_heatmap</code> and <code>add_text</code>.</li>
+   The only exceptions take <code>(lat, lon)</code> tuples and say so: <code>Map(center=(lat, lon))</code> and the tuple form of <code>add_heatmap</code>,
+   <code>add_heatmap_with_time</code> and <code>add_text</code>. Shapely Points are <code>(lon, lat)</code> everywhere.</li>
 <li><strong>Do not reproject Dutch RD New (EPSG:28992).</strong> It is detected from the coordinate range and transformed for you: <code>Point(155_000, 463_000)</code>
    just works. For any other CRS pass <code>Map(source_crs="EPSG:...")</code>.</li>
 <li><strong><code>add_geojson</code>, <code>add_choropleth</code> and <code>add_dataframe</code> expect WGS84</strong> and do not transform. Reproject a GeoDataFrame first
@@ -2442,7 +2444,7 @@ pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"mapy
 </tbody>
 </table>
 <p>Output: <code>to_html(path)</code> writes a file and <code>to_html()</code> returns the HTML string. <code>to_image(path)</code>, <code>to_bytesio()</code> and <code>await to_image_async()</code>
-render a PNG and need the <code>export</code> extra. <code>to_geojson()</code> returns everything on the map as a FeatureCollection. In a notebook, leave
+render a PNG and need the <code>export</code> extra. <code>to_geojson()</code> returns the features on the map as a FeatureCollection (animated heatmaps are not included). In a notebook, leave
 the map as the last expression of a cell to display it.</p>
 <h2 id="map-configuration">Map configuration</h2>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">mapyta</span><span class="w"> </span><span class="kn">import</span> <span class="n">Map</span><span class="p">,</span> <span class="n">MapConfig</span>
