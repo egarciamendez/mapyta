@@ -1,0 +1,232 @@
+# MCP server
+
+The Mapyta MCP server lets an AI agent build a map without writing Python. The agent sends one declarative specification, the layers and
+how the map is framed, and the server writes a standalone HTML file. [MCP](https://modelcontextprotocol.io) (Model Context Protocol) is the
+standard through which chat apps and coding agents call tools like this one.
+
+!!! tip "Writing Python anyway?"
+
+    A coding agent that works in your project does not need this server. Give it the [agent guide](index.md#agent-instructions) and it
+    writes Mapyta code you can read, change and commit.
+
+## Install
+
+The server is part of the package, behind the `mcp` extra. With [uv](https://docs.astral.sh/uv/) installed there is nothing to install by
+hand: the client starts the server with `uvx`, which fetches it on first use.
+
+=== "Claude Code"
+
+    ```bash
+    claude mcp add mapyta -- uvx --from "mapyta[mcp]" mapyta-mcp
+    ```
+
+=== "Claude Desktop"
+
+    Add the server to `claude_desktop_config.json` (Settings → Developer → Edit Config). Claude Desktop does not start servers in a
+    project folder, so name the folder that holds your data with `--root`:
+
+    ```json
+    {
+      "mcpServers": {
+        "mapyta": {
+          "command": "uvx",
+          "args": ["--from", "mapyta[mcp]", "mapyta-mcp", "--root", "/path/to/your/folder"]
+        }
+      }
+    }
+    ```
+
+=== "Cursor"
+
+    Add the server to `.cursor/mcp.json` in your project:
+
+    ```json
+    {
+      "mcpServers": {
+        "mapyta": {
+          "command": "uvx",
+          "args": ["--from", "mapyta[mcp]", "mapyta-mcp"]
+        }
+      }
+    }
+    ```
+
+=== "VS Code"
+
+    Add the server to `.vscode/mcp.json` in your project:
+
+    ```json
+    {
+      "servers": {
+        "mapyta": {
+          "type": "stdio",
+          "command": "uvx",
+          "args": ["--from", "mapyta[mcp]", "mapyta-mcp"]
+        }
+      }
+    }
+    ```
+
+=== "Without uv"
+
+    Install the extra into an environment and point your client at the command it provides:
+
+    ```bash
+    pip install "mapyta[mcp]"
+    mapyta-mcp --root /path/to/your/folder
+    ```
+
+    `python -m mapyta mcp` starts the same server.
+
+The server speaks MCP over stdio, so any client that can start a local server can use it.
+
+### PNG output
+
+To let the agent see the map it made, install the `export` extra as well and have Chrome, Chromium or Edge on the machine:
+
+```bash
+uvx --from "mapyta[mcp,export]" mapyta-mcp
+```
+
+Without it the server still writes the HTML map and says that no image was made.
+
+## The working directory
+
+The server reads data files from one folder and writes maps into that same folder, and nowhere else. A path that leaves it is refused, and
+an existing file is only overwritten when it is itself a map.
+
+The folder is, in this order: the `--root` argument, the `MAPYTA_MCP_ROOT` environment variable, or the directory the client starts the
+server in, which for coding agents and editors is your project.
+
+The server fetches nothing from the internet. The map it writes loads its background tiles in the browser, as every Mapyta map does.
+
+## What to ask
+
+Once the server is connected, ask for a map in your own words:
+
+- *"Put these five addresses on a map and label them."*
+- *"Make a map of `boreholes.csv`, colored by the `status` column, with a legend."*
+- *"Color the municipalities in `gemeenten.gpkg` by population density, on a satellite background."*
+
+## Tools
+
+| Tool | Purpose |
+|------|---------|
+| `create_map` | Build a map from a specification and write it as HTML, optionally with a PNG |
+| `inspect_data_file` | Describe a data file: feature count, geometry types, bounds, and every column with an example value |
+| `list_map_options` | List the basemaps and color palettes, the working directory, and whether PNG output is available |
+
+Every call to `create_map` writes a complete map. To change a map, the agent sends the full specification again.
+
+### An example
+
+This is a specification as an agent sends it, and the map the server builds from it:
+
+```python
+from pathlib import Path
+
+from mapyta.mcp.builder import build_map
+from mapyta.mcp.spec import MapSpec
+
+spec = {
+    "title": "Utrecht",
+    "layers": [
+        {
+            "type": "markers",
+            "group": "Museums",
+            "marker": "🏛️",
+            "points": [
+                {"x": 5.1178, "y": 52.0865, "caption": "Centraal Museum", "tooltip": "**Centraal Museum**"},
+                {"x": 5.1197, "y": 52.0820, "caption": "Spoorwegmuseum", "tooltip": "**Spoorwegmuseum**"},
+            ],
+        },
+        {
+            "type": "shapes",
+            "group": "Walk",
+            "stroke": {"color": "#e74c3c", "weight": 4, "dash_array": "6 8"},
+            "shapes": [{"wkt": "LINESTRING (5.1178 52.0865, 5.1213 52.0908, 5.1197 52.0820)", "tooltip": "A short walk"}],
+        },
+        {
+            "type": "shapes",
+            "fill": {"color": "#2ecc71", "opacity": 0.25},
+            "stroke": {"color": "#27ae60", "weight": 2},
+            # RD New coordinates are detected and transformed
+            "shapes": [{"wkt": "POLYGON ((137300 455600, 137700 455600, 137700 455950, 137300 455950, 137300 455600))", "tooltip": "Wilhelminapark"}],
+        },
+    ],
+    "legend": {"entries": [{"color": "#e74c3c", "label": "Walk"}, {"color": "#2ecc71", "label": "Park"}]},
+}
+
+m, layers, notes = build_map(MapSpec.model_validate(spec), root=Path.cwd())
+
+```
+
+### The specification
+
+Coordinates are always `x` before `y`: longitude then latitude, or easting then northing. Dutch RD New (EPSG:28992) is detected
+automatically; any other CRS is named in `source_crs`. Tooltips and popups accept Markdown.
+
+Small data goes inline. Larger data is passed as a file, so it never has to pass through the model: GeoJSON, CSV (with `x`/`y`,
+`lon`/`lat` or WKT columns), GeoPackage, Shapefile and other vector formats are read, in whatever CRS they are stored.
+
+The tables below are generated from the server's own schema.
+
+```python
+from typing import get_args
+
+from mapyta.mcp import spec
+
+
+def describe(name: str, annotation: object) -> str:
+    if name == "layers":
+        return "list of layers"
+    if name == "basemap":
+        return "basemap key, or a list of them"
+    text = str(annotation).replace("typing.", "").replace("mapyta.mcp.spec.", "").replace("NoneType", "None")
+    return text.replace("<class '", "").replace("'>", "").replace("|", "\\|")
+
+
+def table(model: type) -> str:
+    rows = ["| Field | Type | Description |", "|-------|------|-------------|"]
+    for name, info in model.model_fields.items():
+        if name == "type":
+            continue
+        required = " *(required)*" if info.is_required() else ""
+        rows.append(f"| `{name}`{required} | `{describe(name, info.annotation)}` | {info.description or ''} |")
+    return "\n".join(rows)
+
+
+print("#### The map\n")
+print(table(spec.MapSpec))
+for layer in get_args(get_args(spec.Layer)[0]):
+    kind = get_args(layer.model_fields["type"].annotation)[0]
+    print(f"\n#### Layer `{kind}`\n\n{layer.__doc__} Selected with `\"type\": \"{kind}\"`.\n")
+    print(table(layer))
+print("\n#### Shared objects")
+for model in (spec.FileSource, spec.MarkerPoint, spec.Shape, spec.Label, spec.Stroke, spec.Fill, spec.Legend, spec.LegendEntry, spec.Center):
+    print(f"\n**`{model.__name__}`**: {model.__doc__}\n")
+    print(table(model))
+```
+
+## Configuration
+
+| Setting | Purpose |
+|---------|---------|
+| `--root` or `MAPYTA_MCP_ROOT` | The [working directory](#the-working-directory) |
+| `MAPYTA_CARTO_API_KEY` | API key for the `cartodb_*` basemaps, which show a watermark without one ([get a free key](https://carto.com/basemaps/apikey)) |
+
+## From Python
+
+The server is a thin layer over two modules that work without it. `mapyta.mcp.spec` holds the specification as Pydantic models and
+`mapyta.mcp.builder` turns one into a map, which is useful when a map has to be described as data, in a configuration file for example:
+
+```python
+from pathlib import Path
+
+from mapyta.mcp.builder import render_map
+from mapyta.mcp.spec import MapSpec
+
+spec = MapSpec.model_validate({"layers": [{"type": "markers", "points": [{"x": 5.1213, "y": 52.0908, "caption": "Dom"}]}]})
+result = render_map(spec, root=Path.cwd())
+print(result.html_path)
+```
